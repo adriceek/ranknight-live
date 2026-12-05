@@ -51,21 +51,21 @@ body{
 .role-button{
   position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;
   width:100%;min-height:62px;padding:17px 24px;border:1px solid rgba(185,135,39,.45);
-  border-radius:14px;background:linear-gradient(135deg,#f6df9a 0%,#d6ad4e 48%,#b98727 100%);
-  color:#17243a;text-decoration:none;font-family:var(--font-premium);font-size:clamp(14px,2.4vw,17px);
-  font-weight:700;letter-spacing:.015em;box-shadow:0 12px 30px rgba(190,145,47,.28),inset 0 1px 0 rgba(255,255,255,.55);
+  border-radius:14px;background:linear-gradient(135deg,#a96d43 0%,#87502b 48%,#633719 100%);
+  color:#fff;text-decoration:none;font-family:var(--font-premium);font-size:clamp(14px,2.4vw,17px);
+  font-weight:700;letter-spacing:.015em;box-shadow:0 8px 20px rgba(135,80,43,.28),inset 0 1px 0 rgba(255,255,255,.2);
   transition:transform .2s ease,filter .2s ease,box-shadow .2s ease;
 }
 .role-button:after{
   content:"";position:absolute;z-index:-1;top:-45%;left:-75%;width:42%;height:190%;
   pointer-events:none;transform:skewX(-22deg);
-  background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.18) 28%,rgba(255,232,164,.96) 50%,rgba(255,255,255,.24) 72%,transparent 100%);
+  background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.14) 28%,rgba(255,235,216,.8) 50%,rgba(255,255,255,.2) 72%,transparent 100%);
   opacity:0;
 }
-.role-button:hover{transform:translateY(-3px);filter:brightness(1.06);box-shadow:0 16px 34px rgba(190,145,47,.36),inset 0 1px 0 rgba(255,255,255,.6)}
-.role-button:hover:after,.role-button:focus-visible:after{opacity:1;animation:goldSweep .85s ease-out both}
+.role-button:hover{transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 13px 28px rgba(135,80,43,.36),inset 0 1px 0 rgba(255,255,255,.24)}
+.role-button:hover:after,.role-button:focus-visible:after{opacity:1;animation:bronzeSweep .85s ease-out both}
 .role-button:active{transform:translateY(0)}
-@keyframes goldSweep{from{left:-75%}to{left:145%}}
+@keyframes bronzeSweep{from{left:-75%}to{left:145%}}
 .online-button{
   display:inline-block;margin:22px auto 0;padding:4px 2px;
   color:#987022;text-decoration:none;
