@@ -209,6 +209,19 @@ body{
 #gamePlayers .player-state-mark.placed{color:#23835a}
 #gamePlayers .player-state-mark.waiting{color:#b94a4a}
 
+
+/* Ranknight Live – two-column ranking and explicit confirmation */
+.game-head-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.refresh-page-btn{font-size:11px!important;min-height:36px!important;padding:8px 12px!important}
+#rankGrid.rank-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(8,minmax(54px,auto));grid-auto-flow:column;gap:8px;align-items:stretch}
+#rankGrid .rank{min-width:0;min-height:54px;padding:8px 6px;border:1px solid rgba(135,80,43,.25);border-radius:12px;background:rgba(255,255,255,.82);color:#6b482d;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;cursor:pointer}
+#rankGrid .rank strong{font:700 16px var(--font-dynamic)}
+#rankGrid .rank span{font:500 10px var(--font-regular)}
+#rankGrid .rank.selected{border:2px solid #b98727;background:#f8e6b5;box-shadow:0 0 0 3px rgba(214,173,78,.2)}
+#rankGrid .rank.filled{background:#ead8ae;border-color:#c49b4e;cursor:not-allowed;opacity:.8}
+#rankGrid #confirmRank{grid-column:2;grid-row:8;min-width:0;width:100%;min-height:54px;margin:0;padding:7px 8px;font-size:12px;white-space:normal}
+#rankGrid #confirmRank:disabled{opacity:.42;cursor:not-allowed}
+@media(max-width:520px){#rankGrid.rank-grid{grid-template-rows:repeat(8,minmax(48px,auto));gap:6px}#rankGrid .rank{min-height:48px}#rankGrid #confirmRank{min-height:48px}.game-head-actions{gap:7px}}
 </style>
 </head>
 <body>
@@ -279,7 +292,7 @@ body{
 
 <section id="gameView" class="hidden">
   <div class="panel">
-    <div class="session-head"><div><div class="eyebrow">Ranknight Live · prebiehajúca hra</div><h2 class="section-title" id="gameSetName">Tvoje poradie</h2><p class="sub" id="gameProgress">Položka 1 z 15</p></div><div style="text-align:right"><div class="small">ZOSTÁVAJÚCI ČAS</div><div class="timer" id="timer">05:00</div></div></div>
+    <div class="session-head"><div><div class="eyebrow">Ranknight Live · prebiehajúca hra</div><h2 class="section-title" id="gameSetName">Tvoje poradie</h2><p class="sub" id="gameProgress">Položka 1 z 15</p></div><div class="game-head-actions"><div style="text-align:right"><div class="small">ZOSTÁVAJÚCI ČAS</div><div class="timer" id="timer">05:00</div></div><button type="button" class="btn secondary refresh-page-btn" id="playerRefreshBtn">Obnoviť stránku</button></div></div>
     <div class="players" id="gamePlayers"></div>
     <div style="height:1px;background:var(--line);margin:16px 0"></div>
     <p class="small" style="text-align:center;margin:0">Zaraď aktuálnu položku do svojho rebríčka výberom voľného miesta.</p>
@@ -307,7 +320,7 @@ body{
   const SUPABASE_ANON_KEY = "sb_publishable_RwUdbya4V7mWPh9JufZA1Q_-lwZV-DC";
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
   const $ = id => document.getElementById(id);
-  let currentSession = null, deviceToken = null, pollHandle = null, tickHandle = null, heartbeatHandle = null, lastState = null;
+  let currentSession = null, deviceToken = null, pollHandle = null, tickHandle = null, heartbeatHandle = null, lastState = null, selectedRank = null, lastRenderedItemNo = null;
   let isGuest = false, endingGuestSession = false, guestNickname = localStorage.getItem("ranknight_live_guest_nickname") || "";
   const screens = ["authView","joinView","lobbyView","gameView","resultsView"];
   function show(id){screens.forEach(x=>$(x).classList.toggle("hidden",x!==id));$("logoutBtn").classList.toggle("hidden",id==="authView");$("logoutBtn").textContent=isGuest?"Ukončiť hosťa":"Odhlásiť sa";$("historyBtn").classList.toggle("hidden",id!=="joinView"||isGuest);$("historyOpenBtn").classList.toggle("hidden",isGuest);}
@@ -333,6 +346,7 @@ body{
     else if(data.status==="cancelled"){stopPolling();localStorage.removeItem("ranknight_live_session_id");if(isGuest)await endGuestSession(true);else{show("joinView");notice("joinNotice","Moderátor túto hru zrušil.");}}
   }
   function renderGame(data){
+    if(lastRenderedItemNo!==data.current_item_no){selectedRank=null;lastRenderedItemNo=data.current_item_no;}
     $("gameSetName").textContent=data.set_name;$("gameProgress").textContent=`Položka ${data.current_item_no} z 15`;
     $("currentItem").textContent=data.current_item||"Čaká sa na ďalšiu položku…";
     $("gamePlayers").innerHTML="";
@@ -345,15 +359,23 @@ body{
     });
     const placed=new Map((data.my_placements||[]).map(p=>[Number(p.rank),p]));
     const autoPlaced=(data.my_placements||[]).filter(p=>p.source==="timeout_auto").sort((a,b)=>b.item_no-a.item_no)[0];
-    if(autoPlaced){const msg=document.createElement("div");msg.className="notice show";msg.textContent=`Položka „${autoPlaced.item}“ bola po uplynutí času automaticky umiestnená na ${autoPlaced.rank}. miesto.`;const noticeHost=$("gameNotice");noticeHost.replaceWith(msg);msg.id="gameNotice";} 
+    if(autoPlaced){const msg=document.createElement("div");msg.className="notice show";msg.textContent=`Položka „${autoPlaced.item}“ bola po uplynutí času automaticky umiestnená na ${autoPlaced.rank}. miesto.`;const noticeHost=$("gameNotice");noticeHost.replaceWith(msg);msg.id="gameNotice";}
     const grid=$("rankGrid");grid.innerHTML="";
-    for(let n=1;n<=15;n++){const p=placed.get(n),b=document.createElement("button");b.type="button";b.className="rank"+(p?" filled":" available");b.disabled=!!p||data.my_placed_current_item||data.status!=="active";const strong=document.createElement("strong");strong.textContent=`${n}. MIESTO`;b.append(strong);const span=document.createElement("span");span.textContent=p?p.item:"Voľné";b.append(span);if(!p){b.addEventListener("click",()=>placeItem(n));}grid.append(b);}
+    for(let n=1;n<=15;n++){
+      const p=placed.get(n),b=document.createElement("button");b.type="button";b.className="rank"+(p?" filled":"")+(selectedRank===n?" selected":"");b.disabled=!!p||!!data.my_placed_current_item||data.status!=="active";
+      const strong=document.createElement("strong");strong.textContent=`${n}.`;b.append(strong);
+      if(p){const span=document.createElement("span");span.textContent=p.item;b.append(span);}
+      if(!p)b.addEventListener("click",()=>selectRank(n));
+      grid.append(b);
+    }
+    const confirm=document.createElement("button");confirm.type="button";confirm.id="confirmRank";confirm.className="btn";confirm.textContent="Potvrdiť pozíciu";confirm.disabled=selectedRank===null||!!data.my_placed_current_item||data.status!=="active";confirm.addEventListener("click",()=>{if(selectedRank!==null)placeItem(selectedRank)});grid.append(confirm);
     $("waitNotice").classList.toggle("hidden",!data.my_placed_current_item);
     if(data.my_placed_current_item)$("currentItem").textContent="Umiestnenie uložené";
     updateTimer(data.deadline_at,data.server_now,data.status);
   }
+  function selectRank(rank){if(!lastState||lastState.my_placed_current_item||lastState.status!=="active")return;selectedRank=rank;renderGame(lastState);}
   function updateTimer(deadline,serverNow,status){const t=$("timer");if(status==="paused"){t.textContent="PAUZA";return;}if(!deadline){t.textContent="--:--";return;}const end=new Date(deadline).getTime(),offset=new Date(serverNow).getTime()-Date.now();const sec=Math.max(0,Math.ceil((end-(Date.now()+offset))/1000));t.textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");}
-  async function placeItem(rank){if(!lastState||lastState.my_placed_current_item)return;const {data,error}=await db.rpc("live_place_item",{p_session_id:currentSession,p_device_token:deviceToken,p_rank_position:rank});if(error){notice("gameNotice",errText(error),"error");return;}clearNotice("gameNotice");await refreshState();}
+  async function placeItem(rank){if(!lastState||lastState.my_placed_current_item||rank==null)return;const {data,error}=await db.rpc("live_place_item",{p_session_id:currentSession,p_device_token:deviceToken,p_rank_position:rank});if(error){notice("gameNotice",errText(error),"error");return;}selectedRank=null;clearNotice("gameNotice");await refreshState();}
   async function renderOwnResults(state){
     const host=$("resultsContent");host.innerHTML="";
     const {data,error}=await db.rpc("live_get_completed_results",{p_session_id:currentSession});
@@ -368,7 +390,9 @@ body{
   async function endGuestSession(showAuth){endingGuestSession=true;isGuest=false;guestNickname="";localStorage.removeItem("ranknight_live_guest_nickname");await db.auth.signOut();endingGuestSession=false;if(showAuth){show("authView");notice("authNotice","Moderátor túto hru zrušil.");}}
   async function loadMyHistory(){const host=$("historyContent");host.textContent="Načítavam históriu…";const {data,error}=await db.rpc("live_get_my_history");if(error){host.textContent="Históriu sa nepodarilo načítať: "+errText(error);return;}if(!data.length){host.textContent="Zatiaľ nemáš žiadnu dokončenú hru.";return;}host.innerHTML="";data.forEach(g=>{const d=document.createElement("details");d.style.cssText="border:1px solid #eaddec;border-radius:12px;padding:10px;margin:9px 0;background:#fff";const sum=document.createElement("summary");sum.style.cursor="pointer";sum.textContent=g.set_name+" · "+new Date(g.completed_at).toLocaleDateString("sk-SK")+" · "+g.my_total_points+" bodov";d.append(sum);const h=document.createElement("h4");h.textContent="Moje umiestnenia";d.append(h);const ol=document.createElement("ol");(g.my_placements||[]).forEach(x=>{const li=document.createElement("li");li.textContent=x.item+" — "+x.points+" bodov";ol.append(li);});d.append(ol);const h2=document.createElement("h4");h2.textContent="Kolektívne poradie";d.append(h2);const all=document.createElement("ol");(g.overall||[]).forEach(x=>{const li=document.createElement("li");li.textContent=x.item+" — "+x.total_points+" bodov";all.append(li);});d.append(all);host.append(d);});}
   $("historyOpenBtn").addEventListener("click",loadMyHistory);$("historyBtn").addEventListener("click",loadMyHistory);
-  async function startPolling(){stopPolling();await refreshState();pollHandle=setInterval(refreshState,2500);heartbeatHandle=setInterval(async()=>{if(!currentSession||!deviceToken)return;await db.rpc("live_heartbeat",{p_session_id:currentSession,p_device_token:deviceToken});},10000);}
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&currentSession)refreshState();});
+  $("playerRefreshBtn")?.addEventListener("click",()=>{const b=$("playerRefreshBtn");b.disabled=true;b.textContent="Obnovujem…";window.location.reload();});
+  async function startPolling(){stopPolling();await refreshState();pollHandle=setInterval(refreshState,2000);heartbeatHandle=setInterval(async()=>{if(!currentSession||!deviceToken)return;await db.rpc("live_heartbeat",{p_session_id:currentSession,p_device_token:deviceToken});},10000);}
   if(guestNickname)$("guestNickname").value=guestNickname;
   function setAuthArea(buttonId,areaId,open){const button=$(buttonId),area=$(areaId);button.setAttribute("aria-expanded",String(open));if(open){area.classList.add("is-open");area.style.maxHeight="0px";requestAnimationFrame(()=>{area.style.maxHeight=(area.scrollHeight+48)+"px";});}else{area.style.maxHeight=area.scrollHeight+"px";requestAnimationFrame(()=>{area.style.maxHeight="0px";area.classList.remove("is-open");});}}
   function toggleAuthArea(buttonId,areaId,otherButtonId,otherAreaId){const open=$(buttonId).getAttribute("aria-expanded")!=="true";setAuthArea(otherButtonId,otherAreaId,false);setAuthArea(buttonId,areaId,open);}
