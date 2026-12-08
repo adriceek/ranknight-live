@@ -1334,5 +1334,76 @@ button.primary, .primary-btn {
 }
 </style>
 
+
+<style id="ranknight-final-history-set-button-fix">
+/* FINAL FIX: override the broad primary-button gradient only on expandable cards. */
+#moderatorPanel #app .history-card-head > button.history-expand:not(.tab-btn):not(.room-filter):not(.secondary),
+#moderatorPanel #app .history-card-head > button.history-expand:not(.tab-btn):not(.room-filter):not(.secondary):hover,
+#moderatorPanel #app .history-card-head > button.history-expand:not(.tab-btn):not(.room-filter):not(.secondary):focus,
+#moderatorPanel #app .history-card-head > button.history-expand:not(.tab-btn):not(.room-filter):not(.secondary):active,
+#moderatorPanel #app button.set-expand:not(.tab-btn):not(.room-filter):not(.secondary),
+#moderatorPanel #app button.set-expand:not(.tab-btn):not(.room-filter):not(.secondary):hover,
+#moderatorPanel #app button.set-expand:not(.tab-btn):not(.room-filter):not(.secondary):focus,
+#moderatorPanel #app button.set-expand:not(.tab-btn):not(.room-filter):not(.secondary):active {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: #8f2548 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+}
+#moderatorPanel #app .history-card-head > button.history-expand::before,
+#moderatorPanel #app .history-card-head > button.history-expand::after,
+#moderatorPanel #app button.set-expand::before,
+#moderatorPanel #app button.set-expand::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+#moderatorPanel #app .history-expand .history-code,
+#moderatorPanel #app .history-expand .history-set,
+#moderatorPanel #app .set-expand strong { color: #8f2548 !important; }
+#moderatorPanel #app .history-expand .history-meta,
+#moderatorPanel #app .set-expand small { color: rgba(23,36,58,.62) !important; }
+#moderatorPanel #app .history-expand .history-chevron,
+#moderatorPanel #app .set-expand .set-chevron { color: #8f2548 !important; }
+
+/* History delete and set Edit/Delete: tertiary controls like Log out. */
+#moderatorPanel #app .history-card-head > button.history-delete,
+#moderatorPanel #app .set-actions-row .set-actions-main > button.set-edit-btn,
+#moderatorPanel #app .set-actions-row .set-actions-main > button.set-delete-btn,
+#moderatorPanel #app button.set-edit-btn,
+#moderatorPanel #app button.set-delete-btn {
+  min-height: 30px !important;
+  padding: 6px 12px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: rgba(205,133,63,.16) !important;
+  background-color: rgba(205,133,63,.16) !important;
+  background-image: none !important;
+  color: #8f2548 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  font-family: var(--font-regular) !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+}
+#moderatorPanel #app .history-card-head > button.history-delete:hover,
+#moderatorPanel #app .set-actions-row .set-actions-main > button.set-edit-btn:hover,
+#moderatorPanel #app .set-actions-row .set-actions-main > button.set-delete-btn:hover,
+#moderatorPanel #app button.set-edit-btn:hover,
+#moderatorPanel #app button.set-delete-btn:hover {
+  background: rgba(205,133,63,.26) !important;
+  background-image: none !important;
+  color: #8f2548 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+}
+</style>
+
 </body>
 </html>
