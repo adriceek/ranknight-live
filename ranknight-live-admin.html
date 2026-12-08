@@ -1405,5 +1405,143 @@ button.primary, .primary-btn {
 }
 </style>
 
+
+<style id="ranknight-admin-refinements-20261208-v2">
+/* 1–2. Formulár novej sady */
+#moderatorPanel #app [data-panel="new"] #saveSet{
+  border-radius:999px!important;
+  padding:10px 20px!important;
+  min-height:40px!important;
+  line-height:1.15!important;
+}
+#moderatorPanel #app [data-panel="new"] #setName{
+  font-size:15px!important;
+}
+/* 3. Navigácia: užší obal, zachovaná veľkosť textu */
+#moderatorPanel #app nav.moderator-tabs{
+  width:calc(100% - 28px)!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  gap:5px!important;
+  padding:4px!important;
+}
+/* 4. Moje sady */
+#moderatorPanel #app button.set-create-btn{
+  min-height:36px!important;
+  padding:8px 15px!important;
+  font-size:10px!important;
+  border-radius:999px!important;
+}
+#moderatorPanel #app .set-actions-main button.set-edit-btn,
+#moderatorPanel #app .set-actions-main button.set-delete-btn{
+  min-height:29px!important;
+  padding:6px 11px!important;
+  font:500 10px var(--font-regular)!important;
+}
+#moderatorPanel #app .set-actions-main button.set-delete-btn{
+  color:#B22222!important;
+  background:rgba(178,34,34,.075)!important;
+  background-image:none!important;
+}
+#moderatorPanel #app .set-actions-main button.set-delete-btn:hover{
+  color:#9d1d1d!important;
+  background:rgba(178,34,34,.14)!important;
+}
+/* 5. História – kompaktnejšie riadky a rovnaké decentné tlačidlo */
+#moderatorPanel #app .history-card{
+  padding:7px 0!important;
+}
+#moderatorPanel #app .history-card-head{
+  gap:9px!important;
+}
+#moderatorPanel #app .history-expand{
+  gap:9px!important;
+  padding:3px 0!important;
+  min-height:34px!important;
+}
+#moderatorPanel #app .history-cancelled-main{
+  padding:2px 0!important;
+  gap:7px 10px!important;
+}
+#moderatorPanel #app .history-card-head > button.history-delete{
+  min-height:29px!important;
+  padding:6px 11px!important;
+  border:0!important;
+  border-radius:999px!important;
+  color:#B22222!important;
+  background:rgba(178,34,34,.075)!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  font:500 10px var(--font-regular)!important;
+}
+#moderatorPanel #app .history-card-head > button.history-delete:hover{
+  background:rgba(178,34,34,.14)!important;
+  color:#9d1d1d!important;
+  transform:none!important;
+}
+/* 6. Výsledková tabuľka – hutnejšia, ale čitateľnejšia hierarchia */
+#moderatorPanel #app .history-results{padding:7px 0 4px!important}
+#moderatorPanel #app .history-table{border-spacing:0!important}
+#moderatorPanel #app .history-table th{padding:5px 6px!important}
+#moderatorPanel #app .history-table tbody td{padding:4px 6px!important;vertical-align:middle!important}
+#moderatorPanel #app .history-table .rank-cell{
+  font:700 13px var(--font-premium)!important;
+  color:#B22222!important;
+}
+#moderatorPanel #app .history-table .history-item-cell{min-width:175px!important}
+#moderatorPanel #app .history-item-title{
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:nowrap!important;
+  gap:7px!important;
+}
+#moderatorPanel #app .history-item-title>strong,
+#moderatorPanel #app .history-table .history-item-cell>div>strong{
+  font:700 12px var(--font-premium)!important;
+  color:#30223a!important;
+  line-height:1.25!important;
+}
+#moderatorPanel #app .history-item-badges{
+  display:inline-flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:4px!important;
+  margin:0!important;
+  white-space:nowrap!important;
+}
+#moderatorPanel #app .history-item-badges .rank-badge{
+  display:inline-flex!important;
+  align-items:center!important;
+  padding:3px 6px!important;
+  font-size:8px!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+}
+#moderatorPanel #app .history-table .player-score{
+  font:600 12px var(--font-dynamic)!important;
+  color:#403746!important;
+}
+#moderatorPanel #app .history-table .average-cell{
+  font:800 14px var(--font-premium)!important;
+  color:#87502b!important;
+}
+/* 7. Nadpis miestností má rovnakú farbu ako ostatné sekcie */
+#moderatorPanel #app .rooms-heading h2{color:#B22222!important}
+/* 8. Odhlásenie rozmerovo zjednotené s Upraviť */
+#moderatorPanel #app .tertiary-logout{
+  min-height:29px!important;
+  padding:6px 11px!important;
+  font:500 10px var(--font-regular)!important;
+  border-radius:999px!important;
+}
+@media(max-width:620px){
+  #moderatorPanel #app .history-table .history-item-cell{min-width:165px!important}
+  #moderatorPanel #app .history-item-title{flex-wrap:wrap!important}
+  #moderatorPanel #app .history-card-head{gap:7px!important}
+}
+</style>
+
 </body>
 </html>
