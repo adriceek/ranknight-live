@@ -110,6 +110,13 @@ input:focus{border-color:#a52d78;box-shadow:0 0 0 3px rgba(165,45,120,.12)}
       <div class="auth-actions"><button class="btn login-submit" type="submit">Prihlásiť sa</button><button id="forgotBtn" class="forgot-btn" type="button">Zabudnuté heslo</button></div>
     </form>
     <button id="registerToggle" class="register-toggle" type="button" aria-expanded="false" aria-controls="registerArea">Registrácia</button>
+    <div class="register-area" style="margin-top:14px;padding-top:16px">
+      <div class="section-title">Alebo pokračuj bez účtu</div>
+      <form id="guestForm">
+        <div class="field"><label for="guestNickname">Prezývka hosťa</label><input id="guestNickname" minlength="2" maxlength="24" autocomplete="nickname" required></div>
+        <button class="btn login-submit register-submit" type="submit">Pokračovať ako hosť</button>
+      </form>
+    </div>
     <div id="registerArea" class="register-area" hidden>
       <h2 class="section-title">Registrácia</h2>
       <form id="registerForm">
@@ -177,29 +184,30 @@ input:focus{border-color:#a52d78;box-shadow:0 0 0 3px rgba(165,45,120,.12)}
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
   const $ = id => document.getElementById(id);
   let currentSession = null, deviceToken = null, pollHandle = null, tickHandle = null, heartbeatHandle = null, lastState = null;
+  let isGuest = false, endingGuestSession = false, guestNickname = localStorage.getItem("ranknight_live_guest_nickname") || "";
   const screens = ["authView","joinView","lobbyView","gameView","resultsView"];
-  function show(id){screens.forEach(x=>$(x).classList.toggle("hidden",x!==id));$("logoutBtn").classList.toggle("hidden",id==="authView");$("historyBtn").classList.toggle("hidden",id!=="joinView");}
+  function show(id){screens.forEach(x=>$(x).classList.toggle("hidden",x!==id));$("logoutBtn").classList.toggle("hidden",id==="authView");$("logoutBtn").textContent=isGuest?"Ukončiť hosťa":"Odhlásiť sa";$("historyBtn").classList.toggle("hidden",id!=="joinView"||isGuest);$("historyOpenBtn").classList.toggle("hidden",isGuest);}
   function notice(id,msg,type=""){const el=$(id);el.textContent=msg;el.className="notice show "+type;}
   function clearNotice(id){const el=$(id);el.className="notice";el.textContent="";}
   function getDeviceToken(){let t=localStorage.getItem("ranknight_live_device_token");if(!t){const b=new Uint8Array(32);crypto.getRandomValues(b);t=Array.from(b,x=>x.toString(16).padStart(2,"0")).join("");localStorage.setItem("ranknight_live_device_token",t);}return t;}
   function stopPolling(){if(pollHandle)clearInterval(pollHandle);if(tickHandle)clearInterval(tickHandle);if(heartbeatHandle)clearInterval(heartbeatHandle);pollHandle=tickHandle=heartbeatHandle=null;}
   function errText(e){return e?.message||"Nastala neočakávaná chyba."}
   async function loadProfile(){const {data:{user}}=await db.auth.getUser();if(!user)return null;const {data,error}=await db.from("live_profiles").select("nickname").eq("user_id",user.id).maybeSingle();if(error)throw error;return data;}
-  async function resumeSavedSession(){const id=localStorage.getItem("ranknight_live_session_id");if(!id)return false;deviceToken=getDeviceToken();const {data,error}=await db.rpc("live_reconnect_session",{p_session_id:id,p_device_token:deviceToken});if(error){localStorage.removeItem("ranknight_live_session_id");return false;}currentSession=id;await refreshState();return true;}
+  async function resumeSavedSession(){const {data:{user}}=await db.auth.getUser();isGuest=!!user?.is_anonymous;if(isGuest)guestNickname=localStorage.getItem("ranknight_live_guest_nickname")||guestNickname;const id=localStorage.getItem("ranknight_live_session_id");if(!id)return false;deviceToken=getDeviceToken();const {data,error}=await db.rpc("live_reconnect_session",{p_session_id:id,p_device_token:deviceToken});if(error){localStorage.removeItem("ranknight_live_session_id");return false;}currentSession=id;await refreshState();return true;}
   async function refreshState(){
     if(!currentSession)return;
     const {data,error}=await db.rpc("live_get_my_session_state",{p_session_id:currentSession,p_device_token:deviceToken});
     if(error){notice(lastState?.status==="lobby"?"lobbyNotice":"gameNotice",errText(error),"error");return;}
     lastState=data;
-    if(data.status==="lobby"){show("lobbyView");$("lobbyCode").textContent=data.session_code;$("lobbySetName").textContent=data.set_name;$("lobbyPlayers").innerHTML="";(data.roster||[]).filter(p=>!p.removed).forEach(p=>{const s=document.createElement("span");s.className="player"+(p.is_me?" me":"");s.textContent=p.nickname+(p.is_me?" · ty":"");$("lobbyPlayers").append(s);});}
+    if(data.status==="lobby"){show("lobbyView");$("lobbyCode").textContent=data.session_code;$("lobbySetName").textContent=data.set_name;$("lobbyPlayers").innerHTML="";(data.roster||[]).filter(p=>!p.removed).forEach(p=>{const s=document.createElement("span");s.className="player"+(p.is_me?" me":"");s.textContent=p.nickname+(p.is_guest?" · hosť":"")+(p.is_me?" · ty":"");$("lobbyPlayers").append(s);});}
     else if(data.status==="active"||data.status==="paused"){show("gameView");renderGame(data);}
-    else if(data.status==="completed"){stopPolling();show("resultsView");await renderOwnResults(data);}
-    else if(data.status==="cancelled"){stopPolling();localStorage.removeItem("ranknight_live_session_id");show("joinView");notice("joinNotice","Moderátor túto hru zrušil.");}
+    else if(data.status==="completed"){stopPolling();show("resultsView");await renderOwnResults(data);localStorage.removeItem("ranknight_live_session_id");if(isGuest)await endGuestSession(false);}
+    else if(data.status==="cancelled"){stopPolling();localStorage.removeItem("ranknight_live_session_id");if(isGuest)await endGuestSession(true);else{show("joinView");notice("joinNotice","Moderátor túto hru zrušil.");}}
   }
   function renderGame(data){
     $("gameSetName").textContent=data.set_name;$("gameProgress").textContent=`Položka ${data.current_item_no} z 15`;
     $("currentItem").textContent=data.current_item||"Čaká sa na ďalšiu položku…";
-    $("gamePlayers").innerHTML="";(data.roster||[]).filter(p=>!p.removed).forEach(p=>{const s=document.createElement("span");s.className="player"+(p.is_me?" me":"");s.textContent=p.nickname+(p.is_me?" · ty":p.connected?" · online":" · offline");$("gamePlayers").append(s);});
+    $("gamePlayers").innerHTML="";(data.roster||[]).filter(p=>!p.removed).forEach(p=>{const s=document.createElement("span");s.className="player"+(p.is_me?" me":"");s.textContent=p.nickname+(p.is_guest?" · hosť":"")+(p.is_me?" · ty":p.connected?" · online":" · offline");$("gamePlayers").append(s);});
     const placed=new Map((data.my_placements||[]).map(p=>[Number(p.rank),p]));
     const autoPlaced=(data.my_placements||[]).filter(p=>p.source==="timeout_auto").sort((a,b)=>b.item_no-a.item_no)[0];
     if(autoPlaced){const msg=document.createElement("div");msg.className="notice show";msg.textContent=`Položka „${autoPlaced.item}“ bola po uplynutí času automaticky umiestnená na ${autoPlaced.rank}. miesto.`;const noticeHost=$("gameNotice");noticeHost.replaceWith(msg);msg.id="gameNotice";} 
@@ -220,20 +228,23 @@ input:focus{border-color:#a52d78;box-shadow:0 0 0 3px rgba(165,45,120,.12)}
     const ol=document.createElement("ol");items.forEach(x=>{const li=document.createElement("li");li.textContent=`${x.item} — ${x.total_points} bodov (TOP 3: ${x.top3_votes}, FLOP 3: ${x.flop3_votes})`;ol.append(li);});host.append(ol);
     if(mine){const mh=document.createElement("h3");mh.textContent="Tvoje konečné poradie · "+mine.total_points+" bodov";host.append(mh);const ml=document.createElement("ol");mine.placements.forEach(x=>{const li=document.createElement("li");li.textContent=`${x.item} — ${x.rank} bodov`;ml.append(li);});host.append(ml);}
     const ph=document.createElement("h3");ph.textContent="Poradie ostatných hráčov";host.append(ph);
-    players.forEach(pl=>{const d=document.createElement("details");d.style.cssText="border:1px solid #eaddec;border-radius:12px;padding:10px;margin:8px 0";const sum=document.createElement("summary");sum.style.cursor="pointer";sum.textContent=pl.nickname+" · "+pl.total_points+" bodov";d.append(sum);const l=document.createElement("ol");pl.placements.forEach(x=>{const li=document.createElement("li");li.textContent=`${x.item} — ${x.rank} bodov`;l.append(li);});d.append(l);host.append(d);});
+    players.forEach(pl=>{const d=document.createElement("details");d.style.cssText="border:1px solid #eaddec;border-radius:12px;padding:10px;margin:8px 0";const sum=document.createElement("summary");sum.style.cursor="pointer";sum.textContent=pl.nickname+(pl.is_guest?" · hosť":"")+" · "+pl.total_points+" bodov";d.append(sum);const l=document.createElement("ol");pl.placements.forEach(x=>{const li=document.createElement("li");li.textContent=`${x.item} — ${x.rank} bodov`;l.append(li);});d.append(l);host.append(d);});
   }
+  async function endGuestSession(showAuth){endingGuestSession=true;isGuest=false;guestNickname="";localStorage.removeItem("ranknight_live_guest_nickname");await db.auth.signOut();endingGuestSession=false;if(showAuth){show("authView");notice("authNotice","Moderátor túto hru zrušil.");}}
   async function loadMyHistory(){const host=$("historyContent");host.textContent="Načítavam históriu…";const {data,error}=await db.rpc("live_get_my_history");if(error){host.textContent="Históriu sa nepodarilo načítať: "+errText(error);return;}if(!data.length){host.textContent="Zatiaľ nemáš žiadnu dokončenú hru.";return;}host.innerHTML="";data.forEach(g=>{const d=document.createElement("details");d.style.cssText="border:1px solid #eaddec;border-radius:12px;padding:10px;margin:9px 0;background:#fff";const sum=document.createElement("summary");sum.style.cursor="pointer";sum.textContent=g.set_name+" · "+new Date(g.completed_at).toLocaleDateString("sk-SK")+" · "+g.my_total_points+" bodov";d.append(sum);const h=document.createElement("h4");h.textContent="Moje umiestnenia";d.append(h);const ol=document.createElement("ol");(g.my_placements||[]).forEach(x=>{const li=document.createElement("li");li.textContent=x.item+" — "+x.points+" bodov";ol.append(li);});d.append(ol);const h2=document.createElement("h4");h2.textContent="Kolektívne poradie";d.append(h2);const all=document.createElement("ol");(g.overall||[]).forEach(x=>{const li=document.createElement("li");li.textContent=x.item+" — "+x.total_points+" bodov";all.append(li);});d.append(all);host.append(d);});}
   $("historyOpenBtn").addEventListener("click",loadMyHistory);$("historyBtn").addEventListener("click",loadMyHistory);
   async function startPolling(){stopPolling();await refreshState();pollHandle=setInterval(refreshState,2500);heartbeatHandle=setInterval(async()=>{if(!currentSession||!deviceToken)return;await db.rpc("live_heartbeat",{p_session_id:currentSession,p_device_token:deviceToken});},10000);}
+  if(guestNickname)$("guestNickname").value=guestNickname;
   $("registerToggle").addEventListener("click",()=>{const area=$("registerArea"),open=area.hidden;area.hidden=!open;$("registerToggle").setAttribute("aria-expanded",String(open));$("registerToggle").textContent=open?"Skryť registráciu":"Registrácia";});
+  $("guestForm").addEventListener("submit",async e=>{e.preventDefault();clearNotice("authNotice");const nickname=$("guestNickname").value.trim();if(nickname.length<2||nickname.length>24){notice("authNotice","Prezývka musí mať 2 až 24 znakov.","error");return;}const {data,error}=await db.auth.signInAnonymously();if(error){notice("authNotice",errText(error),"error");return;}isGuest=true;guestNickname=nickname;localStorage.setItem("ranknight_live_guest_nickname",nickname);show("joinView");});
   $("loginForm").addEventListener("submit",async e=>{e.preventDefault();clearNotice("authNotice");const email=$("loginEmail").value.trim(),password=$("loginPassword").value;const {error}=await db.auth.signInWithPassword({email,password});if(error){notice("authNotice",errText(error),"error");return;}try{if(await resumeSavedSession())return;show("joinView");}catch(ex){show("joinView");notice("joinNotice",errText(ex),"error");}});
   $("registerForm").addEventListener("submit",async e=>{e.preventDefault();clearNotice("authNotice");const nickname=$("regNickname").value.trim(),email=$("regEmail").value.trim(),password=$("regPassword").value;if(nickname.length<2||nickname.length>24){notice("authNotice","Prezývka musí mať 2 až 24 znakov.","error");return;}const {data,error}=await db.auth.signUp({email,password,options:{data:{nickname}}});if(error){notice("authNotice",errText(error),"error");return;}if(data.session){show("joinView");}else{notice("authNotice","Registrácia prebehla. Skontroluj e-mail a potvrď registráciu.","ok");}});
   $("forgotBtn").addEventListener("click",async()=>{const email=$("loginEmail").value.trim();if(!email){notice("authNotice","Najprv zadaj svoj e-mail.","error");return;}const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});notice("authNotice",error?errText(error):"Ak účet existuje, príde ti e-mail na obnovu hesla.",error?"error":"ok");});
-  $("joinForm").addEventListener("submit",async e=>{e.preventDefault();clearNotice("joinNotice");const code=$("joinCode").value.trim().toUpperCase();deviceToken=getDeviceToken();const {data,error}=await db.rpc("live_join_session",{p_code:code,p_device_token:deviceToken});if(error){notice("joinNotice",errText(error),"error");return;}const row=Array.isArray(data)?data[0]:data;currentSession=row.session_id;localStorage.setItem("ranknight_live_session_id",currentSession);await startPolling();});
-  $("logoutBtn").addEventListener("click",async()=>{stopPolling();currentSession=null;await db.auth.signOut();show("authView");});
+  $("joinForm").addEventListener("submit",async e=>{e.preventDefault();clearNotice("joinNotice");const code=$("joinCode").value.trim().toUpperCase();deviceToken=getDeviceToken();const {data,error}=await db.rpc("live_join_session",{p_code:code,p_device_token:deviceToken,p_nickname:isGuest?guestNickname:null});if(error){notice("joinNotice",errText(error),"error");return;}const row=Array.isArray(data)?data[0]:data;currentSession=row.session_id;localStorage.setItem("ranknight_live_session_id",currentSession);await startPolling();});
+  $("logoutBtn").addEventListener("click",async()=>{stopPolling();currentSession=null;localStorage.removeItem("ranknight_live_session_id");if(isGuest)localStorage.removeItem("ranknight_live_guest_nickname");isGuest=false;guestNickname="";await db.auth.signOut();show("authView");});
   $("backHomeBtn").addEventListener("click",()=>{stopPolling();localStorage.removeItem("ranknight_live_session_id");currentSession=null;show("joinView");});
-  db.auth.onAuthStateChange(async(_event,session)=>{if(session){setTimeout(async()=>{if(!currentSession){try{if(await resumeSavedSession())return;show("joinView");}catch(_){show("joinView");}}},0);}else{stopPolling();show("authView");}});
-  (async()=>{const {data:{session}}=await db.auth.getSession();if(session){try{if(!(await resumeSavedSession()))show("joinView");}catch(_){show("joinView");}}})();
+  db.auth.onAuthStateChange(async(_event,session)=>{if(session){isGuest=!!session.user?.is_anonymous;setTimeout(async()=>{if(!currentSession){try{if(await resumeSavedSession())return;show("joinView");}catch(_){show("joinView");}}},0);}else{stopPolling();isGuest=false;if(!endingGuestSession)show("authView");}});
+  (async()=>{const {data:{session}}=await db.auth.getSession();if(session){isGuest=!!session.user?.is_anonymous;try{if(!(await resumeSavedSession()))show("joinView");}catch(_){show("joinView");}}})();
 })();
 </script>
 </body>
