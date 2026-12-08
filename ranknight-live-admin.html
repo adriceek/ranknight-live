@@ -944,7 +944,7 @@ async function loadHistory(){
  $('history').querySelectorAll('[data-results]').forEach(b=>b.onclick=()=>showResults(b.dataset.results));
  $('history').querySelectorAll('[data-delete-history]').forEach(b=>b.onclick=()=>deleteHistoryGame(b.dataset.deleteHistory));
 }
-async function deleteHistoryGame(id){if(!confirm('Naozaj chceš odstrániť túto dokončenú hru aj jej výsledky? Túto akciu nie je možné vrátiť späť.'))return;clearNote('historyNotice');try{const {count,error}=await db.from('live_sessions').delete({count:'exact'}).eq('id',id);if(error)throw error;if(count===0)throw new Error('Databáza neodstránila žiadny záznam. Skontroluj RLS DELETE oprávnenie a väzby cudzích kľúčov.');openHistory.delete(id);openedResults.delete(id);note('historyNotice','Hra bola odstránená.');await loadHistory()}catch(e){note('historyNotice','Hru sa nepodarilo odstrániť: '+err(e),'error')}}
+async function deleteHistoryGame(id){if(!confirm('Naozaj chceš odstrániť túto dokončenú hru aj jej výsledky? Túto akciu nie je možné vrátiť späť.'))return;clearNote('historyNotice');try{await call('live_delete_completed_session',{p_session_id:id});openHistory.delete(id);openedResults.delete(id);note('historyNotice','Hra bola odstránená.');await loadHistory()}catch(e){note('historyNotice','Hru sa nepodarilo odstrániť: '+err(e),'error')}}
 async function showResults(id){const box=$('results-'+id),button=$('history').querySelector(`[data-results="${id}"]`);if(openHistory.has(id)){openHistory.delete(id);box.hidden=true;button?.setAttribute('aria-expanded','false');button?.querySelector('.history-chevron')&&(button.querySelector('.history-chevron').textContent='⌄');return}openHistory.add(id);box.hidden=false;button?.setAttribute('aria-expanded','true');button?.querySelector('.history-chevron')&&(button.querySelector('.history-chevron').textContent='⌃');if(openedResults.has(id)){box.innerHTML=openedResults.get(id);return}box.innerHTML='<p class="muted">Načítavam výsledky…</p>';try{const {data,error}=await db.rpc('live_get_completed_results',{p_session_id:id});if(error)throw error;const players=data.players||[];const items=(data.items||[]).slice().sort((a,b)=>{const avgA=players.length?(Number(a.total_points)||0)/players.length:0,avgB=players.length?(Number(b.total_points)||0)/players.length:0;return avgA-avgB||Number(a.overall_rank)-Number(b.overall_rank)});const countEl=$('history-count-'+id);if(countEl)countEl.textContent=players.length+' '+(players.length===1?'hráč':players.length<5?'hráči':'hráčov');const playerPlacements=players.map(pl=>({nickname:pl.nickname,byItem:new Map((pl.placements||[]).map(x=>[String(x.item).trim().toLocaleLowerCase('sk'),x.rank]))}));let html='<h3 class="history-results-title">Výsledný Ranknight</h3><div class="history-table-wrap"><table class="history-table"><thead><tr><th class="rank-col">#</th><th class="item-col">Položka</th>'+players.map(pl=>`<th class="player-col">${escapeHtml(pl.nickname)}${pl.is_guest?' · hosť':''}</th>`).join('')+'<th class="average-col">Priemerný počet bodov</th></tr></thead><tbody>'+items.map((x,i)=>{const top=Number(x.top3_votes)||0,flop=Number(x.flop3_votes)||0;const badges=(top?`<span class="rank-badge top">TOP3 · ${top}×</span>`:'')+(flop?`<span class="rank-badge flop">FLOP3 · ${flop}×</span>`:'');const average=players.length?(Number(x.total_points)||0)/players.length:0;const key=String(x.item||'').trim().toLocaleLowerCase('sk');return `<tr><td class="rank-cell">${String(i+1).padStart(2,'0')}</td><td class="history-item-cell"><div class="history-item-title"><strong>${escapeHtml(x.item)}</strong>${badges?`<div class="history-item-badges">${badges}</div>`:''}</div></td>${playerPlacements.map(pl=>`<td class="player-score">${pl.byItem.has(key)?escapeHtml(pl.byItem.get(key)):'—'}</td>`).join('')}<td class="average-cell">${average.toFixed(1)}</td></tr>`}).join('')+'</tbody></table></div>';html+='<h3 class="history-players-title">Individuálne rebríčky hráčov</h3>';html+=players.map(pl=>'<details class="history-player-details"><summary>'+escapeHtml(pl.nickname)+'</summary><ol>'+(pl.placements||[]).map(x=>'<li>'+escapeHtml(x.item)+'</li>').join('')+'</ol></details>').join('');box.innerHTML=html;openedResults.set(id,html)}catch(e){box.textContent=err(e);openedResults.set(id,box.textContent)}}
 async function refreshAll(){await Promise.all([loadSets(),loadSessions()])}db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_IN'||event==='SIGNED_OUT'||event==='USER_UPDATED'||event==='PASSWORD_RECOVERY')setTimeout(checkAuth,0)});checkAuth();
 
@@ -1540,74 +1540,6 @@ button.primary, .primary-btn {
   #moderatorPanel #app .history-table .history-item-cell{min-width:165px!important}
   #moderatorPanel #app .history-item-title{flex-wrap:wrap!important}
   #moderatorPanel #app .history-card-head{gap:7px!important}
-}
-</style>
-
-
-<style id="ranknight-admin-final-adjustments-20261208">
-/* Navigačný panel: nižší profil, bez zmeny veľkosti písma. */
-#moderatorPanel #app nav.moderator-tabs{
-  padding:4px!important;
-  gap:5px!important;
-}
-#moderatorPanel #app nav.moderator-tabs > button.tab-btn{
-  min-height:36px!important;
-  padding-top:7px!important;
-  padding-bottom:7px!important;
-  line-height:1.2!important;
-}
-#moderatorPanel #app nav.moderator-tabs > button.tab-btn.tab-new:not(.active){
-  height:36px!important;
-  min-height:36px!important;
-  padding:0!important;
-}
-
-/* História hier: všetky tlačidlá Odstrániť hru končia na rovnakej pravej hrane. */
-#moderatorPanel #app .history-card-head{
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr) auto!important;
-  align-items:center!important;
-  gap:9px!important;
-  width:100%!important;
-}
-#moderatorPanel #app .history-card-head > .history-expand{
-  width:100%!important;
-  min-width:0!important;
-}
-#moderatorPanel #app .history-card-head > .history-cancelled-main{
-  min-width:0!important;
-}
-
-/* Rovnaký decentný vzhľad ako Odhlásiť sa. */
-#moderatorPanel #app .history-card-head > button.history-delete{
-  justify-self:end!important;
-  flex:0 0 auto!important;
-  min-height:29px!important;
-  padding:6px 11px!important;
-  border:0!important;
-  border-radius:999px!important;
-  background:rgba(205,133,63,.16)!important;
-  background-color:rgba(205,133,63,.16)!important;
-  background-image:none!important;
-  color:#8f2548!important;
-  box-shadow:none!important;
-  filter:none!important;
-  font:500 10px var(--font-regular)!important;
-  white-space:nowrap!important;
-}
-#moderatorPanel #app .history-card-head > button.history-delete:hover{
-  background:rgba(205,133,63,.27)!important;
-  background-image:none!important;
-  color:#8f2548!important;
-  box-shadow:none!important;
-  filter:none!important;
-  transform:translateY(-1px)!important;
-}
-@media(max-width:620px){
-  #moderatorPanel #app .history-card-head{
-    grid-template-columns:minmax(0,1fr) auto!important;
-    align-items:center!important;
-  }
 }
 </style>
 
