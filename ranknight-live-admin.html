@@ -824,4 +824,117 @@ button.primary, .primary-btn {
 }
 </style>
 
+
+<style id="moderator-final-ui-refinement">
+/* Jemnejší horný panel a aktívna karta */
+#moderatorPanel #app>.moderator-account-bar{
+  align-items:flex-end!important;
+  margin:0 0 8px!important;
+  padding:0 2px 0!important;
+}
+#moderatorPanel #app .tertiary-logout{
+  font-family:var(--font-regular)!important;
+  font-weight:600!important;
+}
+#moderatorPanel #app .moderator-tabs{
+  background:rgba(205,133,63,.12)!important;
+  border:1px solid rgba(205,133,63,.18)!important;
+  box-shadow:none!important;
+  padding:5px!important;
+  gap:6px!important;
+}
+#moderatorPanel #app .moderator-tabs .tab-btn.active{
+  background:#CD853F!important;
+  color:#fff!important;
+  box-shadow:0 3px 9px rgba(111,65,31,.13)!important;
+}
+#moderatorPanel #app .moderator-tabs .tab-new{
+  width:48px!important;
+  min-width:48px!important;
+  height:48px!important;
+  min-height:48px!important;
+  padding:0!important;
+  border-radius:50%!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  font-family:var(--font-regular)!important;
+  font-size:25px!important;
+  font-weight:500!important;
+  line-height:1!important;
+  color:#754321!important;
+  background:rgba(205,133,63,.18)!important;
+  border:1px solid rgba(205,133,63,.28)!important;
+  box-shadow:none!important;
+}
+#moderatorPanel #app .moderator-tabs .tab-new:hover{
+  background:rgba(205,133,63,.28)!important;
+}
+/* Karty sád bez farebnej plochy */
+#moderatorPanel #app .set-card{
+  background:transparent!important;
+  box-shadow:none!important;
+  border-bottom:1px solid rgba(23,36,58,.08)!important;
+  padding:16px 0 18px!important;
+}
+#moderatorPanel #app .set-expand{
+  width:100%!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  color:#87502b!important;
+  padding:5px 2px!important;
+  min-height:0!important;
+  text-align:left!important;
+}
+#moderatorPanel #app .set-expand strong{
+  color:#87502b!important;
+  font-family:var(--font-dynamic)!important;
+}
+#moderatorPanel #app .set-expand small{color:rgba(23,36,58,.55)!important}
+#moderatorPanel #app .set-actions-row{
+  margin-top:10px!important;
+  justify-content:stretch!important;
+}
+#moderatorPanel #app .set-actions-main{
+  display:flex!important;
+  align-items:center!important;
+  gap:9px!important;
+  width:100%!important;
+}
+#moderatorPanel #app .set-actions-main .set-create-btn{
+  order:0!important;
+  margin-right:auto!important;
+  background:linear-gradient(110deg,#CD853F 0%,#D99A57 100%)!important;
+  color:#fff!important;
+  border:0!important;
+  box-shadow:0 3px 9px rgba(111,65,31,.12)!important;
+}
+#moderatorPanel #app .set-actions-main .set-edit-btn{order:1!important}
+#moderatorPanel #app .set-actions-main .set-delete-btn{order:2!important}
+#moderatorPanel #app .set-actions-main .set-edit-btn,
+#moderatorPanel #app .set-actions-main .set-delete-btn{
+  min-height:32px!important;
+  padding:7px 12px!important;
+  border:0!important;
+  border-radius:999px!important;
+  background:rgba(205,133,63,.24)!important;
+  color:#87502b!important;
+  box-shadow:none!important;
+  font-family:var(--font-regular)!important;
+  font-size:11px!important;
+  font-weight:600!important;
+}
+#moderatorPanel #app .set-actions-main .set-edit-btn:hover,
+#moderatorPanel #app .set-actions-main .set-delete-btn:hover{
+  background:rgba(205,133,63,.30)!important;
+}
+@media(max-width:480px){
+  #moderatorPanel #app .moderator-tabs .tab-new{width:42px!important;min-width:42px!important;height:42px!important;min-height:42px!important}
+  #moderatorPanel #app .set-actions-main{gap:6px!important}
+  #moderatorPanel #app .set-actions-main .set-edit-btn,
+  #moderatorPanel #app .set-actions-main .set-delete-btn{padding:6px 9px!important;font-size:10px!important}
+}
+</style>
+
 </body></html>
