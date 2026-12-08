@@ -130,6 +130,10 @@ body{
 .section-title,.eyebrow,.presented,.code,.timer,.wait{color:var(--rank-red)!important}
 .auth-form .field label:before{background:linear-gradient(180deg,#B22222,#CD853F)!important}
 .auth-form .field input:focus,input:focus{border-color:var(--rank-copper)!important;box-shadow:0 0 0 3px rgba(205,133,63,.18)!important}
+
+/* Ranknight Live – jemne kremovy herny panel */
+.panel{background:#FCEBDD!important;border-color:rgba(255,255,255,.62)!important}
+.panel .panel{background:#FCEBDD!important}
 </style>
 </head>
 <body>
@@ -172,7 +176,7 @@ body{
 </section>
 
 <section id="joinView" class="hidden">
-  <div class="panel" style="max-width:620px;margin:auto">
+  <div class="panel" style="width:min(760px,100%);max-width:760px;margin:auto">
     <div class="eyebrow">Vitaj späť</div><h2 class="section-title">Pripojiť sa k hre</h2><p class="sub">Zadaj šesťmiestny kód, ktorý ti poskytol moderátor.</p>
     <form id="joinForm">
       <div class="field"><label for="joinCode">Kód miestnosti</label><input id="joinCode" maxlength="6" minlength="6" placeholder="ABC123" style="text-transform:uppercase;letter-spacing:.25em;font:700 24px ui-monospace,monospace;text-align:center" required></div>
