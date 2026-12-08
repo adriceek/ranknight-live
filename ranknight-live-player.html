@@ -57,7 +57,8 @@ body{margin:0;min-height:100vh;background:linear-gradient(135deg,#a95727 0%,#8f4
 .register-toggle{display:block;margin:24px auto 0;padding:10px 14px;border:0;background:transparent;color:var(--bronze);font:600 12px var(--font-premium);text-transform:uppercase;letter-spacing:.02em;cursor:pointer;transition:color .2s,transform .2s,text-shadow .2s}
 .register-toggle:hover{color:#63391e;transform:translateY(-2px);text-shadow:0 3px 12px rgba(135,80,43,.18)}
 .register-toggle:focus-visible,.forgot-btn:focus-visible{outline:2px solid #a87952;outline-offset:3px}
-.register-area{width:100%;max-width:520px;margin:22px auto 0;padding-top:22px;border-top:1px solid #eaddec}
+.register-area{width:100%;max-width:520px;margin:0 auto;padding:0;border-top:0;max-height:0;overflow:hidden;opacity:0;transition:max-height .35s ease,opacity .25s ease,margin .25s ease,padding .25s ease}
+.register-area.is-open{margin:12px auto 0;padding:18px 0 0;border-top:1px solid rgba(178,34,34,.16);opacity:1}
 .register-area[hidden]{display:none!important}
 .register-area .section-title{font-family:var(--font-premium);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.02em}
 .register-area .field label{font-family:var(--font-premium);font-size:15px;font-weight:900;color:#1b2c43;letter-spacing:-.015em}
@@ -134,6 +135,27 @@ body{
 /* Ranknight Live – jemne kremovy herny panel */
 .panel{background:#FCEBDD!important;border-color:rgba(255,255,255,.62)!important}
 .panel .panel{background:#FCEBDD!important}
+
+/* Ranknight Live refinement: wider canvas, animated accent and softer controls */
+:root{--rank-cream:#FCEBDD;--rank-red:#B22222;--rank-copper:#CD853F;--rank-navy:#17243A;--rank-gold:#D6AD4E}
+.wrap{width:min(1120px,100%)}
+.panel{width:min(920px,100%)}
+#joinView .panel{width:min(920px,100%)!important;max-width:920px!important}
+.panel:before{background:linear-gradient(90deg,#B22222 0%,#C65B36 42%,#CD853F 78%,#D6AD4E 100%)!important;background-size:220% 100%!important;animation:ranknightTopFlow 7s linear infinite!important}
+@keyframes ranknightTopFlow{from{background-position:0 0}to{background-position:220% 0}}
+.btn,.login-submit,.forgot-btn,.register-toggle,.room-filter,.tab-btn,.history-delete,.set-edit-btn,.set-create-btn{border-radius:16px!important;font-size:13px!important;letter-spacing:.01em;min-height:44px;padding:13px 20px!important;font-weight:700!important}
+.btn,.login-submit,.auth-actions .btn.login-submit,.register-area .register-submit{background:linear-gradient(135deg,#B22222 0%,#C65B36 58%,#CD853F 100%)!important;color:#fff!important;border:1px solid rgba(178,34,34,.38)!important;box-shadow:0 7px 18px rgba(90,22,22,.18),inset 0 1px 0 rgba(255,255,255,.2)!important;font-family:var(--font-premium)!important}
+.btn.secondary,.forgot-btn{background:rgba(23,36,58,.08)!important;color:var(--rank-navy)!important;border:1px solid rgba(23,36,58,.16)!important;box-shadow:none!important}
+.btn:hover,.login-submit:hover,.forgot-btn:hover,.register-toggle:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.auth-actions .btn{font-size:13px!important}
+.auth-extra-toggles{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;max-width:520px;margin:18px auto 0}
+.auth-extra-toggles .register-toggle{display:block;width:auto;min-height:0;margin:0;padding:7px 0!important;border:0!important;border-radius:0!important;background:transparent!important;color:var(--rank-red)!important;box-shadow:none!important;text-align:left;font-family:var(--font-premium)!important;font-size:12px!important;font-weight:600!important;letter-spacing:.02em!important;text-transform:uppercase!important;line-height:1.45;white-space:normal}
+.auth-extra-toggles #guestToggle{color:var(--rank-navy)!important;opacity:1}
+.auth-extra-toggles .register-toggle:hover{transform:none;text-shadow:none;opacity:1}
+.guest-area{background:transparent;border:0;border-radius:0;padding:0;margin-top:14px}
+.guest-disclaimer{margin:8px 0 14px;padding:0;border:0;border-radius:0;background:transparent;color:var(--rank-navy);font-family:var(--font-regular);font-size:13px;line-height:1.5;box-shadow:none}
+@media(max-width:680px){.panel{width:100%;padding:clamp(22px,5vw,32px)}.btn,.login-submit,.forgot-btn,.register-toggle{font-size:12px!important;padding:12px 16px!important}}
+
 </style>
 </head>
 <body>
@@ -154,21 +176,25 @@ body{
       <div class="field"><label for="loginPassword">Heslo</label><input id="loginPassword" type="password" autocomplete="current-password" required></div>
       <div class="auth-actions"><button class="btn login-submit" type="submit">Prihlásiť sa</button><button id="forgotBtn" class="forgot-btn" type="button">Zabudnuté heslo</button></div>
     </form>
-    <button id="registerToggle" class="register-toggle" type="button" aria-expanded="false" aria-controls="registerArea">Registrácia</button>
-    <div class="register-area" style="margin-top:14px;padding-top:16px">
-      <div class="section-title">Alebo pokračuj bez účtu</div>
-      <form id="guestForm">
-        <div class="field"><label for="guestNickname">Prezývka hosťa</label><input id="guestNickname" minlength="2" maxlength="24" autocomplete="nickname" required></div>
-        <button class="btn login-submit register-submit" type="submit">Pokračovať ako hosť</button>
-      </form>
+    <div class="auth-extra-toggles">
+      <button id="registerToggle" class="register-toggle" type="button" aria-expanded="false" aria-controls="registerArea">Registrácia</button>
     </div>
-    <div id="registerArea" class="register-area" hidden>
-      <h2 class="section-title">Registrácia</h2>
+    <div id="registerArea" class="register-area">
       <form id="registerForm">
         <div class="field"><label for="regNickname">Prezývka</label><input id="regNickname" minlength="2" maxlength="24" autocomplete="nickname" required></div>
         <div class="field"><label for="regEmail">E-mail</label><input id="regEmail" type="email" autocomplete="email" required></div>
         <div class="field"><label for="regPassword">Heslo (min. 8 znakov)</label><input id="regPassword" type="password" minlength="8" autocomplete="new-password" required></div>
         <button class="btn login-submit register-submit" type="submit">Vytvoriť účet</button>
+      </form>
+    </div>
+    <div class="auth-extra-toggles guest-toggle-wrap">
+      <button id="guestToggle" class="register-toggle" type="button" aria-expanded="false" aria-controls="guestArea">Pokračovať ako hosť</button>
+    </div>
+    <div id="guestArea" class="register-area guest-area">
+      <form id="guestForm">
+        <div class="field"><label for="guestNickname">Prezývka v hre</label><input id="guestNickname" minlength="2" maxlength="24" autocomplete="nickname" required></div>
+        <p class="guest-disclaimer">Hosťovi neukladáme hernú históriu ani získané achievementy.</p>
+        <button class="btn login-submit register-submit" type="submit">Pokračovať ako hosť</button>
       </form>
     </div>
   </div>
@@ -280,7 +306,11 @@ body{
   $("historyOpenBtn").addEventListener("click",loadMyHistory);$("historyBtn").addEventListener("click",loadMyHistory);
   async function startPolling(){stopPolling();await refreshState();pollHandle=setInterval(refreshState,2500);heartbeatHandle=setInterval(async()=>{if(!currentSession||!deviceToken)return;await db.rpc("live_heartbeat",{p_session_id:currentSession,p_device_token:deviceToken});},10000);}
   if(guestNickname)$("guestNickname").value=guestNickname;
-  $("registerToggle").addEventListener("click",()=>{const area=$("registerArea"),open=area.hidden;area.hidden=!open;$("registerToggle").setAttribute("aria-expanded",String(open));$("registerToggle").textContent=open?"Skryť registráciu":"Registrácia";});
+  function setAuthArea(buttonId,areaId,open){const button=$(buttonId),area=$(areaId);button.setAttribute("aria-expanded",String(open));if(open){area.classList.add("is-open");area.style.maxHeight="0px";requestAnimationFrame(()=>{area.style.maxHeight=(area.scrollHeight+48)+"px";});}else{area.style.maxHeight=area.scrollHeight+"px";requestAnimationFrame(()=>{area.style.maxHeight="0px";area.classList.remove("is-open");});}}
+  function toggleAuthArea(buttonId,areaId,otherButtonId,otherAreaId){const open=$(buttonId).getAttribute("aria-expanded")!=="true";setAuthArea(otherButtonId,otherAreaId,false);setAuthArea(buttonId,areaId,open);}
+  $("registerToggle").addEventListener("click",()=>toggleAuthArea("registerToggle","registerArea","guestToggle","guestArea"));
+  $("guestToggle").addEventListener("click",()=>toggleAuthArea("guestToggle","guestArea","registerToggle","registerArea"));
+  window.addEventListener("resize",()=>{[["guestToggle","guestArea"],["registerToggle","registerArea"]].forEach(([b,a])=>{if($(b).getAttribute("aria-expanded")==="true")$(a).style.maxHeight=( $(a).scrollHeight+48)+"px";});});
   $("guestForm").addEventListener("submit",async e=>{e.preventDefault();clearNotice("authNotice");const nickname=$("guestNickname").value.trim();if(nickname.length<2||nickname.length>24){notice("authNotice","Prezývka musí mať 2 až 24 znakov.","error");return;}const {data,error}=await db.auth.signInAnonymously();if(error){notice("authNotice",errText(error),"error");return;}isGuest=true;guestNickname=nickname;localStorage.setItem("ranknight_live_guest_nickname",nickname);show("joinView");});
   $("loginForm").addEventListener("submit",async e=>{e.preventDefault();clearNotice("authNotice");const email=$("loginEmail").value.trim(),password=$("loginPassword").value;const {error}=await db.auth.signInWithPassword({email,password});if(error){notice("authNotice",errText(error),"error");return;}try{if(await resumeSavedSession())return;show("joinView");}catch(ex){show("joinView");notice("joinNotice",errText(ex),"error");}});
   $("registerForm").addEventListener("submit",async e=>{e.preventDefault();clearNotice("authNotice");const nickname=$("regNickname").value.trim(),email=$("regEmail").value.trim(),password=$("regPassword").value;if(nickname.length<2||nickname.length>24){notice("authNotice","Prezývka musí mať 2 až 24 znakov.","error");return;}const {data,error}=await db.auth.signUp({email,password,options:{data:{nickname}}});if(error){notice("authNotice",errText(error),"error");return;}if(data.session){show("joinView");}else{notice("authNotice","Registrácia prebehla. Skontroluj e-mail a potvrď registráciu.","ok");}});
