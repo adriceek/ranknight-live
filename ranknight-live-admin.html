@@ -1543,5 +1543,62 @@ button.primary, .primary-btn {
 }
 </style>
 
+
+<style id="ranknight-history-delete-alignment-only">
+/* Iba história hier: jednotná pravá hrana a decentný štýl tlačidiel.
+   Navigačný pás (.moderator-tabs) sa týmto pravidlami vôbec nemení. */
+#moderatorPanel #app .history-card-head{
+  display:flex!important;
+  align-items:center!important;
+  gap:9px!important;
+  width:100%;
+}
+#moderatorPanel #app .history-card-head > .history-expand,
+#moderatorPanel #app .history-card-head > .history-cancelled-main{
+  flex:1 1 0!important;
+  min-width:0!important;
+}
+#moderatorPanel #app .history-card-head > .history-cancelled-main{
+  display:flex!important;
+  align-items:center!important;
+}
+#moderatorPanel #app .history-card-head > button.history-delete{
+  flex:0 0 84px!important;
+  width:84px!important;
+  min-width:84px!important;
+  min-height:29px!important;
+  box-sizing:border-box!important;
+  margin:0 0 0 auto!important;
+  padding:6px 7px!important;
+  border:0!important;
+  border-radius:999px!important;
+  background:rgba(205,133,63,.16)!important;
+  background-image:none!important;
+  color:#8f2548!important;
+  box-shadow:none!important;
+  font:600 10px var(--font-regular)!important;
+  line-height:1.1!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+  transform:none!important;
+  filter:none!important;
+}
+#moderatorPanel #app .history-card-head > button.history-delete:hover,
+#moderatorPanel #app .history-card-head > button.history-delete:focus-visible{
+  background:rgba(205,133,63,.16)!important;
+  background-image:none!important;
+  color:#8f2548!important;
+  box-shadow:none!important;
+  transform:none!important;
+  filter:none!important;
+}
+@media(max-width:620px){
+  #moderatorPanel #app .history-card-head{align-items:center!important}
+  #moderatorPanel #app .history-card-head > button.history-delete{
+    flex-basis:84px!important;width:84px!important;min-width:84px!important;
+  }
+}
+</style>
+
 </body>
 </html>
