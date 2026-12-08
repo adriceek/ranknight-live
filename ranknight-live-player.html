@@ -156,6 +156,50 @@ body{
 .guest-disclaimer{margin:8px 0 14px;padding:0;border:0;border-radius:0;background:transparent;color:var(--rank-navy);font-family:var(--font-regular);font-size:13px;line-height:1.5;box-shadow:none}
 @media(max-width:680px){.panel{width:100%;padding:clamp(22px,5vw,32px)}.btn,.login-submit,.forgot-btn,.register-toggle{font-size:12px!important;padding:12px 16px!important}}
 
+
+/* Ranknight Live — approved Stats-inspired pill buttons */
+:root{--rank-primary-start:#B22222;--rank-primary-end:#B94D32;--rank-secondary-bg:rgba(205,133,63,.18);--rank-secondary-text:#BFC0C4}
+.btn,.login-submit,.auth-actions .btn.login-submit,.register-area .register-submit,.set-edit-btn,.set-create-btn,.history-delete,.btn.red,.tab-btn.active,.room-filter.active{
+  border-radius:999px!important;
+  background:linear-gradient(105deg,#B22222 0%,#B22222 68%,#B94D32 88%,#CD853F 100%)!important;
+  color:#FFF8F1!important;
+  border:0!important;
+  font-family:var(--font-premium)!important;
+  font-weight:700!important;
+}
+.btn.secondary,.btn.dark,.forgot-btn,.tab-btn,.room-filter,.set-expand,.history-expand{
+  border-radius:999px!important;
+  background:var(--rank-secondary-bg)!important;
+  color:var(--rank-secondary-text)!important;
+  border:0!important;
+  box-shadow:none!important;
+  font-family:var(--font-premium)!important;
+  font-weight:700!important;
+}
+.btn:hover,.login-submit:hover,.set-edit-btn:hover,.set-create-btn:hover,.forgot-btn:hover{transform:translateY(-1px);filter:brightness(1.04)}
+.btn:disabled{opacity:.48;filter:none;box-shadow:none!important}
+
+
+/* Ranknight Live — final primary button gradient: red top-left to copper bottom-right */
+.btn:not(.secondary),
+.login-submit,
+.auth-actions .btn.login-submit,
+.register-area .register-submit,
+.set-edit-btn,
+.set-create-btn,
+.history-delete,
+.btn.red,
+.tab-btn.active,
+.room-filter.active,
+#moderatorPanel #app button:not(.room-filter):not(.tab-btn):not(.secondary),
+#moderatorPanel #app .btn:not(.secondary),
+#moderatorPanel #login button[type="submit"] {
+  background: linear-gradient(to bottom right, #B22222 0%, #B22222 68%, #CD853F 100%) !important;
+  color: #FFF8F1 !important;
+  border: 0 !important;
+  box-shadow: 0 5px 12px rgba(90, 22, 22, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+}
+
 </style>
 </head>
 <body>
@@ -192,7 +236,7 @@ body{
     </div>
     <div id="guestArea" class="register-area guest-area">
       <form id="guestForm">
-        <div class="field"><label for="guestNickname">Prezývka v hre</label><input id="guestNickname" minlength="2" maxlength="24" autocomplete="nickname" required></div>
+        <div class="field"><label for="guestNickname">Prezývka</label><input id="guestNickname" minlength="2" maxlength="24" autocomplete="nickname" required></div>
         <p class="guest-disclaimer">Hosťovi neukladáme hernú históriu ani získané achievementy.</p>
         <button class="btn login-submit register-submit" type="submit">Pokračovať ako hosť</button>
       </form>
@@ -322,5 +366,25 @@ body{
   (async()=>{const {data:{session}}=await db.auth.getSession();if(session){isGuest=!!session.user?.is_anonymous;try{if(!(await resumeSavedSession()))show("joinView");}catch(_){show("joinView");}}})();
 })();
 </script>
+
+<style id="ranknight-primary-button-gradient-final">
+/* Ranknight Live – presný pomer primárneho gradientu 67/34 */
+.btn:not(.secondary):not(.muted):not(.ghost):not(.dark):not(.red):not(.cancel-action),
+.login-submit,
+.auth-actions .btn.login-submit,
+.register-area .register-submit,
+.session-controls .start-action,
+button.primary, .primary-btn {
+  background: linear-gradient(135deg, #B22222 0%, #B22222 67%, #CD853F 100%) !important;
+  color: #FFF8F1 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  box-shadow: 0 4px 10px rgba(23, 36, 58, 0.13), inset 0 1px 0 rgba(255,255,255,.16) !important;
+}
+.login-submit, .auth-actions .btn.login-submit, .register-area .register-submit {
+  border-radius: 999px !important;
+}
+</style>
+
 </body>
 </html>
