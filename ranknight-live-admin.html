@@ -1264,5 +1264,75 @@ button.primary, .primary-btn {
 }
 </style>
 
+
+<style id="ranknight-final-overrides-20261208">
+/* FINAL: rozklikavacie hlavicky sad a historie nikdy nesmu mat cerveny gradient. */
+#moderatorPanel #app button.set-expand,
+#moderatorPanel #app button.set-expand:hover,
+#moderatorPanel #app button.set-expand:focus,
+#moderatorPanel #app button.set-expand:active,
+#moderatorPanel #app button.history-expand,
+#moderatorPanel #app button.history-expand:hover,
+#moderatorPanel #app button.history-expand:focus,
+#moderatorPanel #app button.history-expand:active {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+#moderatorPanel #app button.set-expand::before,
+#moderatorPanel #app button.set-expand::after,
+#moderatorPanel #app button.history-expand::before,
+#moderatorPanel #app button.history-expand::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+#moderatorPanel #app .set-expand strong,
+#moderatorPanel #app .history-expand .history-code,
+#moderatorPanel #app .history-expand .history-set {
+  color: #8f2548 !important;
+}
+#moderatorPanel #app .set-expand small,
+#moderatorPanel #app .history-expand .history-meta {
+  color: rgba(23,36,58,.62) !important;
+}
+#moderatorPanel #app .set-chevron,
+#moderatorPanel #app .history-chevron { color: #8f2548 !important; }
+
+/* Upravit/Zmazat v Mojich sadach: rovnaky decentny terciarny vzhlad ako Odhlasit sa. */
+#moderatorPanel #app button.set-edit-btn,
+#moderatorPanel #app button.set-delete-btn,
+#moderatorPanel #app .set-actions-main button.set-edit-btn,
+#moderatorPanel #app .set-actions-main button.set-delete-btn {
+  min-height: 30px !important;
+  padding: 6px 12px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: rgba(205,133,63,.16) !important;
+  background-color: rgba(205,133,63,.16) !important;
+  background-image: none !important;
+  color: #8f2548 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  font-family: var(--font-regular) !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+}
+#moderatorPanel #app button.set-edit-btn:hover,
+#moderatorPanel #app button.set-delete-btn:hover,
+#moderatorPanel #app button.set-edit-btn:focus,
+#moderatorPanel #app button.set-delete-btn:focus {
+  background: rgba(205,133,63,.26) !important;
+  background-image: none !important;
+  color: #8f2548 !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+</style>
+
 </body>
 </html>
