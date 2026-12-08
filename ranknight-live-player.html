@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ranknight Live</title>
-<meta name="theme-color" content="#a95727">
-<meta name="theme-color" content="#a95727">
+<meta name="theme-color" content="#B22222">
+<meta name="theme-color" content="#B22222">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 @import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700;800&display=swap");
@@ -89,6 +89,47 @@ input:focus{border-color:#a52d78;box-shadow:0 0 0 3px rgba(165,45,120,.12)}
   box-shadow:0 8px 20px rgba(135,80,43,.28),inset 0 1px 0 rgba(255,255,255,.2)!important;
 }
 .register-area .register-submit:hover{filter:brightness(1.08);transform:translateY(-2px)}
+
+/* Ranknight Live — Red to Copper palette (visual-only update) */
+:root{
+  --rank-red:#B22222;
+  --rank-copper:#CD853F;
+  --rank-navy:#17243A;
+  --rank-gold:#D6AD4E;
+  --rank-cream:#F7F3F1;
+  --ink:var(--rank-navy);
+  --bronze:var(--rank-red);
+}
+body{
+  background:linear-gradient(135deg,#B22222 0%,#B94D32 48%,#CD853F 100%)!important;
+  color:var(--rank-navy);
+}
+.panel:before{
+  background:linear-gradient(90deg,#B22222 0%,#C65B36 42%,#CD853F 78%,#D6AD4E 100%)!important;
+  animation:none!important;
+}
+/* Primary actions: firebrick through copper */
+.btn,.login-submit,.auth-actions .btn.login-submit,.register-area .register-submit,
+.set-edit-btn,.set-create-btn,.history-delete,.btn.red,.tab-btn.active,.room-filter.active{
+  background:linear-gradient(135deg,#B22222 0%,#C65B36 58%,#CD853F 100%)!important;
+  color:#fff!important;
+  border-color:rgba(178,34,34,.42)!important;
+  box-shadow:0 7px 18px rgba(90,22,22,.20),inset 0 1px 0 rgba(255,255,255,.18)!important;
+}
+.btn:hover,.login-submit:hover,.set-edit-btn:hover,.set-create-btn:hover{filter:brightness(1.07)}
+.btn:disabled{filter:none;opacity:.48;box-shadow:none!important}
+/* Secondary actions and inactive navigation use Ranknight Online navy */
+.btn.secondary,.btn.dark,.forgot-btn,.register-toggle,.tab-btn,.room-filter,.set-expand,.history-expand{
+  background:var(--rank-navy)!important;
+  color:var(--rank-cream)!important;
+  border:1px solid rgba(214,173,78,.38)!important;
+  box-shadow:0 4px 12px rgba(10,20,35,.14)!important;
+}
+.register-toggle{background:transparent!important;color:var(--rank-red)!important;border:0!important;box-shadow:none!important}
+.forgot-btn{background:rgba(23,36,58,.045)!important;color:var(--rank-navy)!important;box-shadow:none!important}
+.section-title,.eyebrow,.presented,.code,.timer,.wait{color:var(--rank-red)!important}
+.auth-form .field label:before{background:linear-gradient(180deg,#B22222,#CD853F)!important}
+.auth-form .field input:focus,input:focus{border-color:var(--rank-copper)!important;box-shadow:0 0 0 3px rgba(205,133,63,.18)!important}
 </style>
 </head>
 <body>

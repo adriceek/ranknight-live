@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#d88727">
+<meta name="theme-color" content="#B22222">
 <title>Ranknight Live</title>
 <style>
 @import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700;800&display=swap");
@@ -16,7 +16,7 @@
 }
 body{
   margin:0;min-height:100vh;
-  background:linear-gradient(135deg,#a95727 0%,#8f431f 48%,#633019 100%);
+  background:linear-gradient(135deg,#B22222 0%,#B94D32 48%,#CD853F 100%);
   font-family:var(--font-regular);color:var(--ink);
   display:grid;place-items:center;padding:24px;overflow-x:hidden;
 }
@@ -31,11 +31,8 @@ body{
   /* Dva identicke farebne cykly za sebou: pri opakovani animacie
      na seba nadviazu bez viditelneho skoku medzi fialovou a ruzovou. */
   background:linear-gradient(90deg,
-    var(--pink) 0%, var(--orange) 8.33%, #f5df62 16.66%,
-    var(--green) 25%, var(--cyan) 33.33%, var(--violet) 41.66%,
-    var(--pink) 50%, var(--orange) 58.33%, #f5df62 66.66%,
-    var(--green) 75%, var(--cyan) 83.33%, var(--violet) 91.66%,
-    var(--pink) 100%);
+    #B22222 0%, #B94D32 25%, #CD853F 50%,
+    #B94D32 75%, #B22222 100%);
   background-size:200% 100%;animation:topShimmer 8s linear infinite;
 }
 @keyframes topShimmer{from{background-position:0 0}to{background-position:100% 0}}
@@ -50,10 +47,10 @@ body{
 .role-buttons{display:flex;flex-direction:column;align-items:center;gap:14px;width:min(100%,390px);margin:28px auto 0}
 .role-button{
   position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;
-  width:100%;min-height:62px;padding:17px 24px;border:1px solid rgba(185,135,39,.45);
-  border-radius:14px;background:linear-gradient(135deg,#a96d43 0%,#87502b 48%,#633719 100%);
+  width:100%;min-height:62px;padding:17px 24px;border:1px solid rgba(214,173,78,.58);
+  border-radius:14px;background:linear-gradient(135deg,#B22222 0%,#B94D32 52%,#CD853F 100%);
   color:#fff;text-decoration:none;font-family:var(--font-premium);font-size:clamp(14px,2.4vw,17px);
-  font-weight:700;letter-spacing:.015em;box-shadow:0 8px 20px rgba(135,80,43,.28),inset 0 1px 0 rgba(255,255,255,.2);
+  font-weight:700;letter-spacing:.015em;box-shadow:0 8px 20px rgba(23,36,58,.22),inset 0 1px 0 rgba(255,255,255,.2);
   transition:transform .2s ease,filter .2s ease,box-shadow .2s ease;
 }
 .role-button:after{
@@ -62,10 +59,10 @@ body{
   background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.14) 28%,rgba(255,235,216,.8) 50%,rgba(255,255,255,.2) 72%,transparent 100%);
   opacity:0;
 }
-.role-button:hover{transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 13px 28px rgba(135,80,43,.36),inset 0 1px 0 rgba(255,255,255,.24)}
-.role-button:hover:after,.role-button:focus-visible:after{opacity:1;animation:bronzeSweep .85s ease-out both}
+.role-button:hover{transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 13px 28px rgba(23,36,58,.3),inset 0 1px 0 rgba(255,255,255,.24)}
+.role-button:hover:after,.role-button:focus-visible:after{opacity:1;animation:redCopperSweep .85s ease-out both}
 .role-button:active{transform:translateY(0)}
-@keyframes bronzeSweep{from{left:-75%}to{left:145%}}
+@keyframes redCopperSweep{from{left:-75%}to{left:145%}}
 .online-button{
   display:inline-block;margin:22px auto 0;padding:4px 2px;
   color:#987022;text-decoration:none;
