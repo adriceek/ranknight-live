@@ -225,26 +225,46 @@ body{
 
 
 /* Player home / join screen refinement */
-.player-home-top{width:min(920px,100%);display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 auto 18px;}
+.player-home-top{width:min(920px,100%);display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 auto 18px;padding:13px 16px;border:1px solid rgba(255,255,255,.62);border-radius:20px;background:linear-gradient(135deg,#fff1c9 0%,#f2dfaa 52%,#f8ebc9 100%);box-shadow:0 10px 28px rgba(62,31,12,.18),inset 0 1px 0 rgba(255,255,255,.9);}
 .player-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
 .player-nav .btn{min-height:42px;padding:10px 16px!important;font-size:11px!important;}
-.player-account-summary{display:flex;flex-direction:column;align-items:flex-end;gap:3px;color:#fcebdd;text-align:right;font-family:var(--font-premium);font-size:9px;letter-spacing:.04em;white-space:nowrap;}
-.player-account-summary strong{font-family:var(--font-dynamic);font-size:13px;letter-spacing:0;color:#fff;font-weight:700;}
-.player-account-summary small{font-size:8px;opacity:.9}.player-account-summary small b{font:700 11px var(--font-dynamic);color:#ffe0a0;margin-left:5px;}
+.player-account-summary{display:flex;flex-direction:column;align-items:flex-end;gap:3px;color:#704326;text-align:right;font-family:var(--font-premium);font-size:9px;letter-spacing:.04em;white-space:nowrap;}
+.player-account-summary strong{font-family:var(--font-dynamic);font-size:13px;letter-spacing:0;color:#552b19;font-weight:700;}
+.player-account-summary small{font-size:8px;opacity:.9;color:#704326}.player-account-summary small b{font:700 11px var(--font-dynamic);color:#a52d4a;margin-left:5px;}
 .player-account-panels{width:min(760px,100%);margin:0 auto 12px;}
-.player-info-card{padding:14px 18px;border:1px solid rgba(255,255,255,.55);border-radius:16px;background:rgba(252,235,221,.96);color:#5d5364;margin-bottom:10px;box-shadow:0 8px 22px rgba(28,5,45,.1);}
-.player-info-card strong{font:700 12px var(--font-premium);color:var(--rank-red)}.player-info-card p{margin:8px 0 0;font-size:13px;}
+.player-info-card{padding:18px 20px;border:1px solid rgba(255,255,255,.72);border-radius:18px;background:linear-gradient(135deg,#fff3d4 0%,#f2dfad 55%,#fff0c8 100%);color:#5d5364;margin-bottom:10px;box-shadow:0 8px 22px rgba(62,31,12,.12),inset 0 1px 0 rgba(255,255,255,.9);}
+.player-info-card strong{font:700 13px var(--font-premium);color:#8f2548}.player-info-card p{margin:8px 0 0;font-size:13px;}
 .join-panel{text-align:center!important;padding:clamp(30px,6vw,58px)!important;}
 .join-brand-title{font:800 clamp(28px,5vw,42px)/1.15 var(--font-premium);color:#B22222;text-align:center;margin:0 auto 15px;letter-spacing:-.04em;}
 .join-instruction{max-width:none!important;margin:0 auto 28px!important;text-align:center;font-size:15px!important;}
-.join-code-cells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;width:min(100%,560px);margin:0 auto 22px;}
-.join-code-cell{height:62px;min-width:0;text-align:center;padding:8px 2px!important;border:1px solid #d9c7b9!important;border-radius:12px!important;background:#fff!important;color:#6b321e!important;font:700 clamp(20px,4vw,27px) var(--font-dynamic)!important;text-transform:uppercase;box-shadow:0 3px 10px rgba(20,39,65,.045),inset 0 1px 0 #fff;}
+.join-code-cells{display:grid;grid-template-columns:repeat(6, minmax(0,1fr));gap:10px;width:max-content;max-width:100%;margin:0 auto 22px;}
+.join-code-cell{width:clamp(42px,6.2vw,58px);height:62px;min-width:0;text-align:center;padding:8px 2px!important;border:1px solid #d9c7b9!important;border-radius:12px!important;background:#fff!important;color:#6b321e!important;font:700 clamp(20px,4vw,27px) var(--font-dynamic)!important;text-transform:uppercase;box-shadow:0 3px 10px rgba(20,39,65,.045),inset 0 1px 0 #fff;}
 .join-code-cell:focus{border-color:#CD853F!important;box-shadow:0 0 0 4px rgba(205,133,63,.18)!important;}
 .join-submit{display:block;width:min(100%,300px);margin:0 auto!important;min-height:52px!important;font-size:13px!important;}
 .history-content{margin:18px auto 0;text-align:left;max-width:100%;}.history-content[hidden]{display:none!important;}
 @media(max-width:680px){.player-home-top{align-items:stretch;flex-direction:column}.player-nav{justify-content:center}.player-account-summary{align-items:center;text-align:center}.player-nav .btn{flex:1 1 auto}.join-code-cells{gap:6px}.join-code-cell{height:54px;border-radius:9px!important}}
 @media(max-width:380px){.player-nav{gap:5px}.player-nav .btn{padding:9px 10px!important;font-size:9px!important}.join-code-cells{gap:4px}.join-code-cell{height:48px;font-size:19px!important}}
 </style>
+
+<style id="profile-settings-refinement">
+.player-nav{padding:5px;border-radius:14px;background:rgba(255,255,255,.28);}
+.player-nav .btn.secondary{background:linear-gradient(135deg,#a96d43 0%,#87502b 55%,#633719 100%);color:#fff3dc;border-color:rgba(115,66,34,.28);box-shadow:0 4px 10px rgba(94,49,22,.15);}
+.profile-edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px;}
+.profile-edit-form{display:grid;gap:8px;padding:14px;border:1px solid rgba(135,80,43,.2);border-radius:13px;background:rgba(255,255,255,.58);}
+.profile-edit-form h4{margin:0 0 4px;color:#8f2548;font:700 11px var(--font-premium);}
+.profile-edit-form label{font-size:12px;font-weight:700;color:#704326;}
+.profile-edit-form input{padding:10px 12px;font-size:13px;border-radius:9px;}
+.profile-edit-form .btn{margin-top:4px;font:700 10px var(--font-premium);}
+.profile-danger-zone{margin-top:16px;padding:14px;border:1px solid rgba(166,49,57,.28);border-radius:13px;background:rgba(255,245,240,.7);}
+.profile-danger-zone strong{color:#9e2938;font:700 11px var(--font-premium);}
+.profile-danger-zone p{font-size:12px;line-height:1.55;}
+.profile-delete-btn{background:#a8323c;color:#fff;box-shadow:none;font:700 10px var(--font-premium);}
+.profile-delete-btn:disabled{opacity:.42;cursor:not-allowed;}
+.join-code-cells{grid-template-columns:repeat(6,58px);}
+@media(max-width:680px){.player-home-top{padding:12px;border-radius:16px}.profile-edit-grid{grid-template-columns:1fr}.join-code-cells{grid-template-columns:repeat(6,minmax(0,1fr));width:min(100%,390px);gap:7px}.join-code-cell{width:100%;height:54px}}
+@media(max-width:380px){.join-code-cells{gap:5px}.join-code-cell{height:48px;font-size:18px!important}}
+</style>
+
 </head>
 <body>
 <div class="wrap">
@@ -300,7 +320,34 @@ body{
 
 <section id="joinView" class="hidden">
   <div class="player-account-panels">
-    <div class="player-info-card" id="profilePanel" hidden><strong>Profil hráča</strong><p>Prihlásený hráč: <b id="profileNickname">—</b></p><p>Odohrané hry: <b id="profileGamesCount">0</b></p></div>
+    <div class="player-info-card profile-settings-card" id="profilePanel" hidden>
+      <strong>Profil hráča</strong>
+      <p>Prihlásený hráč: <b id="profileNickname">—</b></p>
+      <p>Odohrané hry: <b id="profileGamesCount">0</b></p>
+      <p>Čistý čas rankovania: <b id="profileRankingTime">Zatiaľ neevidovaný</b></p>
+      <div class="profile-edit-grid">
+        <form id="nicknameForm" class="profile-edit-form">
+          <h4>Zmena prezývky</h4>
+          <label for="newNickname">Nová prezývka</label>
+          <input id="newNickname" minlength="2" maxlength="24" autocomplete="nickname" required>
+          <button class="btn" type="submit">Uložiť prezývku</button>
+        </form>
+        <form id="passwordForm" class="profile-edit-form">
+          <h4>Zmena hesla</h4>
+          <label for="newPassword">Nové heslo</label>
+          <input id="newPassword" type="password" minlength="8" autocomplete="new-password" required>
+          <label for="confirmNewPassword">Potvrdiť nové heslo</label>
+          <input id="confirmNewPassword" type="password" minlength="8" autocomplete="new-password" required>
+          <button class="btn" type="submit">Zmeniť heslo</button>
+        </form>
+      </div>
+      <div id="profileNotice" class="notice"></div>
+      <div class="profile-danger-zone">
+        <strong>Odstránenie profilu</strong>
+        <p>Trvalé vymazanie účtu a súvisiacich údajov. Túto operáciu bude možné zapnúť po overení databázových väzieb a nasadení zabezpečenej serverovej funkcie.</p>
+        <button id="deleteProfileBtn" class="btn profile-delete-btn" type="button" disabled>Vymazať profil</button>
+      </div>
+    </div>
     <div class="player-info-card" id="badgesPanel" hidden><strong>Odznaky</strong><p>Prehľad získaných odznakov bude dostupný po sprístupnení odznakov v Ranknight Live.</p></div>
   </div>
   <div class="panel join-panel" style="width:min(760px,100%);max-width:760px;margin:auto">
@@ -442,12 +489,14 @@ body{
   async function loadMyHistory(){const host=$("historyContent");host.textContent="Načítavam históriu…";const {data,error}=await db.rpc("live_get_my_history");if(error){host.textContent="Históriu sa nepodarilo načítať: "+errText(error);return;}if(!data.length){host.textContent="Zatiaľ nemáš žiadnu dokončenú hru.";return;}host.innerHTML="";data.forEach(g=>{const d=document.createElement("details");d.style.cssText="border:1px solid #eaddec;border-radius:12px;padding:10px;margin:9px 0;background:#fff";const sum=document.createElement("summary");sum.style.cursor="pointer";sum.textContent=g.set_name+" · "+new Date(g.completed_at).toLocaleDateString("sk-SK")+" · "+g.my_total_points+" bodov";d.append(sum);const h=document.createElement("h4");h.textContent="Moje umiestnenia";d.append(h);const ol=document.createElement("ol");(g.my_placements||[]).forEach(x=>{const li=document.createElement("li");li.textContent=x.item+" — "+x.points+" bodov";ol.append(li);});d.append(ol);const h2=document.createElement("h4");h2.textContent="Kolektívne poradie";d.append(h2);const all=document.createElement("ol");(g.overall||[]).forEach(x=>{const li=document.createElement("li");li.textContent=x.item+" — "+x.total_points+" bodov";all.append(li);});d.append(all);host.append(d);});}
   async function refreshAccountSummary(){
     const nick=isGuest?guestNickname:(await loadProfile().catch(()=>null))?.nickname||"Hráč";
-    $("accountNickname").textContent=nick;$("profileNickname").textContent=nick;
+    $("accountNickname").textContent=nick;$("profileNickname").textContent=nick;if($("newNickname")&&document.activeElement!==$("newNickname"))$("newNickname").value=nick;
     const {data,error}=await db.rpc("live_get_my_history");
     const count=error?0:(data||[]).length;
     $("accountGamesCount").textContent=String(count);$("profileGamesCount").textContent=String(count);
   }
-  $("profileNavBtn").addEventListener("click",()=>{const p=$("profilePanel");p.hidden=!p.hidden;$("badgesPanel").hidden=true;});
+  $("profileNavBtn").addEventListener("click",async()=>{const p=$("profilePanel");p.hidden=!p.hidden;$("badgesPanel").hidden=true;if(!p.hidden){clearNotice("profileNotice");await refreshAccountSummary();}});
+  $("nicknameForm").addEventListener("submit",async e=>{e.preventDefault();clearNotice("profileNotice");if(isGuest){notice("profileNotice","Hosťovský profil nemá trvalé nastavenia účtu.","error");return;}const nickname=$("newNickname").value.trim();if(nickname.length<2||nickname.length>24){notice("profileNotice","Prezývka musí mať 2 až 24 znakov.","error");return;}const {data:{user}}=await db.auth.getUser();if(!user){notice("profileNotice","Prihlásenie vypršalo. Prihlás sa znova.","error");return;}const {error}=await db.from("live_profiles").update({nickname}).eq("user_id",user.id);if(error){notice("profileNotice",errText(error),"error");return;}notice("profileNotice","Prezývka bola úspešne zmenená.","ok");await refreshAccountSummary();});
+  $("passwordForm").addEventListener("submit",async e=>{e.preventDefault();clearNotice("profileNotice");if(isGuest){notice("profileNotice","Hosťovský profil nemá heslo.","error");return;}const password=$("newPassword").value,confirm=$("confirmNewPassword").value;if(password.length<8){notice("profileNotice","Heslo musí mať aspoň 8 znakov.","error");return;}if(password!==confirm){notice("profileNotice","Zadané heslá sa nezhodujú.","error");return;}const {error}=await db.auth.updateUser({password});if(error){notice("profileNotice",errText(error),"error");return;}$("passwordForm").reset();notice("profileNotice","Heslo bolo úspešne zmenené.","ok");});
   $("badgesNavBtn").addEventListener("click",()=>{const p=$("badgesPanel");p.hidden=!p.hidden;$("profilePanel").hidden=true;});
   $("gamesNavBtn").addEventListener("click",async()=>{const host=$("historyContent");host.hidden=!host.hidden;if(!host.hidden)await loadMyHistory();});
   const codeCells=[...document.querySelectorAll(".join-code-cell")];
