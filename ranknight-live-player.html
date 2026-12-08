@@ -223,12 +223,42 @@ body{
 #rankGrid #confirmRank:disabled{opacity:.42;cursor:not-allowed}
 @media(max-width:520px){#rankGrid.rank-grid{grid-template-rows:repeat(8,minmax(48px,auto));gap:6px}#rankGrid .rank{min-height:48px}#rankGrid #confirmRank{min-height:48px}.game-head-actions{gap:7px}}
 
+
+/* Player home / join screen refinement */
+.player-home-top{width:min(920px,100%);display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 auto 18px;}
+.player-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.player-nav .btn{min-height:42px;padding:10px 16px!important;font-size:11px!important;}
+.player-account-summary{display:flex;flex-direction:column;align-items:flex-end;gap:3px;color:#fcebdd;text-align:right;font-family:var(--font-premium);font-size:9px;letter-spacing:.04em;white-space:nowrap;}
+.player-account-summary strong{font-family:var(--font-dynamic);font-size:13px;letter-spacing:0;color:#fff;font-weight:700;}
+.player-account-summary small{font-size:8px;opacity:.9}.player-account-summary small b{font:700 11px var(--font-dynamic);color:#ffe0a0;margin-left:5px;}
+.player-account-panels{width:min(760px,100%);margin:0 auto 12px;}
+.player-info-card{padding:14px 18px;border:1px solid rgba(255,255,255,.55);border-radius:16px;background:rgba(252,235,221,.96);color:#5d5364;margin-bottom:10px;box-shadow:0 8px 22px rgba(28,5,45,.1);}
+.player-info-card strong{font:700 12px var(--font-premium);color:var(--rank-red)}.player-info-card p{margin:8px 0 0;font-size:13px;}
+.join-panel{text-align:center!important;padding:clamp(30px,6vw,58px)!important;}
+.join-brand-title{font:800 clamp(28px,5vw,42px)/1.15 var(--font-premium);color:#B22222;text-align:center;margin:0 auto 15px;letter-spacing:-.04em;}
+.join-instruction{max-width:none!important;margin:0 auto 28px!important;text-align:center;font-size:15px!important;}
+.join-code-cells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;width:min(100%,560px);margin:0 auto 22px;}
+.join-code-cell{height:62px;min-width:0;text-align:center;padding:8px 2px!important;border:1px solid #d9c7b9!important;border-radius:12px!important;background:#fff!important;color:#6b321e!important;font:700 clamp(20px,4vw,27px) var(--font-dynamic)!important;text-transform:uppercase;box-shadow:0 3px 10px rgba(20,39,65,.045),inset 0 1px 0 #fff;}
+.join-code-cell:focus{border-color:#CD853F!important;box-shadow:0 0 0 4px rgba(205,133,63,.18)!important;}
+.join-submit{display:block;width:min(100%,300px);margin:0 auto!important;min-height:52px!important;font-size:13px!important;}
+.history-content{margin:18px auto 0;text-align:left;max-width:100%;}.history-content[hidden]{display:none!important;}
+@media(max-width:680px){.player-home-top{align-items:stretch;flex-direction:column}.player-nav{justify-content:center}.player-account-summary{align-items:center;text-align:center}.player-nav .btn{flex:1 1 auto}.join-code-cells{gap:6px}.join-code-cell{height:54px;border-radius:9px!important}}
+@media(max-width:380px){.player-nav{gap:5px}.player-nav .btn{padding:9px 10px!important;font-size:9px!important}.join-code-cells{gap:4px}.join-code-cell{height:48px;font-size:19px!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="top">
-    <button id="historyBtn" class="btn secondary hidden">Moja história</button><button id="logoutBtn" class="btn secondary hidden">Odhlásiť sa</button>
+<header class="top player-home-top" id="playerHomeTop">
+  <nav class="player-nav" aria-label="Hráčske menu">
+    <button id="profileNavBtn" class="btn secondary" type="button">Profil</button>
+    <button id="gamesNavBtn" class="btn secondary" type="button">Moje hry</button>
+    <button id="badgesNavBtn" class="btn secondary" type="button">Odznaky</button>
+    <button id="logoutBtn" class="btn secondary hidden" type="button">Odhlásiť sa</button>
+  </nav>
+  <div class="player-account-summary" id="playerAccountSummary">
+    <span>PRIHLÁSENÝ HRÁČ</span><strong id="accountNickname">—</strong>
+    <small>ODOHRANÉ HRY <b id="accountGamesCount">0</b></small>
+  </div>
 </header>
 
 <section id="authView" class="panel">
@@ -269,15 +299,27 @@ body{
 </section>
 
 <section id="joinView" class="hidden">
-  <div class="panel" style="width:min(760px,100%);max-width:760px;margin:auto">
-    <div class="eyebrow">Vitaj späť</div><h2 class="section-title">Pripojiť sa k hre</h2><p class="sub">Zadaj šesťmiestny kód, ktorý ti poskytol moderátor.</p>
+  <div class="player-account-panels">
+    <div class="player-info-card" id="profilePanel" hidden><strong>Profil hráča</strong><p>Prihlásený hráč: <b id="profileNickname">—</b></p><p>Odohrané hry: <b id="profileGamesCount">0</b></p></div>
+    <div class="player-info-card" id="badgesPanel" hidden><strong>Odznaky</strong><p>Prehľad získaných odznakov bude dostupný po sprístupnení odznakov v Ranknight Live.</p></div>
+  </div>
+  <div class="panel join-panel" style="width:min(760px,100%);max-width:760px;margin:auto">
+    <div class="join-brand-title">Ranknight</div>
+    <p class="sub join-instruction">Zadaj kód miestnosti, ktorý ti poskytne moderátor.</p>
     <form id="joinForm">
-      <div class="field"><label for="joinCode">Kód miestnosti</label><input id="joinCode" maxlength="6" minlength="6" placeholder="ABC123" style="text-transform:uppercase;letter-spacing:.25em;font:700 24px ui-monospace,monospace;text-align:center" required></div>
-      <button class="btn" type="submit">Pripojiť sa</button>
+      <div class="join-code-cells" id="joinCodeCells" aria-label="Šesťmiestny kód miestnosti">
+        <input class="join-code-cell" type="text" inputmode="text" maxlength="1" autocomplete="one-time-code" aria-label="1. znak kódu" required>
+        <input class="join-code-cell" type="text" inputmode="text" maxlength="1" aria-label="2. znak kódu" required>
+        <input class="join-code-cell" type="text" inputmode="text" maxlength="1" aria-label="3. znak kódu" required>
+        <input class="join-code-cell" type="text" inputmode="text" maxlength="1" aria-label="4. znak kódu" required>
+        <input class="join-code-cell" type="text" inputmode="text" maxlength="1" aria-label="5. znak kódu" required>
+        <input class="join-code-cell" type="text" inputmode="text" maxlength="1" aria-label="6. znak kódu" required>
+      </div>
+      <input id="joinCode" type="hidden" value="">
+      <button class="btn join-submit" type="submit">Pripojiť sa</button>
     </form>
     <div id="joinNotice" class="notice"></div>
-    <div class="actions"><button id="historyOpenBtn" class="btn secondary" type="button">Moja história hier</button></div>
-    <div id="historyContent" class="small"></div>
+    <div id="historyContent" class="history-content small" hidden></div>
   </div>
 </section>
 
@@ -329,7 +371,7 @@ body{
   let currentSession = null, deviceToken = null, pollHandle = null, tickHandle = null, heartbeatHandle = null, lastState = null, selectedRank = null, lastRenderedItemNo = null, pollBusy = false;
   let isGuest = false, endingGuestSession = false, guestNickname = localStorage.getItem("ranknight_live_guest_nickname") || "";
   const screens = ["authView","joinView","lobbyView","gameView","resultsView"];
-  function show(id){screens.forEach(x=>$(x).classList.toggle("hidden",x!==id));$("logoutBtn").classList.toggle("hidden",id==="authView");$("logoutBtn").textContent=isGuest?"Ukončiť hosťa":"Odhlásiť sa";$("historyBtn").classList.toggle("hidden",id!=="joinView"||isGuest);$("historyOpenBtn").classList.toggle("hidden",isGuest);}
+  function show(id){screens.forEach(x=>$(x).classList.toggle("hidden",x!==id));const home=id==="joinView"&&!isGuest;$("playerHomeTop").classList.toggle("hidden",id!=="joinView");$("logoutBtn").classList.toggle("hidden",id!=="joinView");$("logoutBtn").textContent=isGuest?"Ukončiť hosťa":"Odhlásiť sa";["profileNavBtn","gamesNavBtn","badgesNavBtn"].forEach(k=>$(k).classList.toggle("hidden",!home));if(id==="joinView")refreshAccountSummary();}
   function notice(id,msg,type=""){const el=$(id);el.textContent=msg;el.className="notice show "+type;}
   function clearNotice(id){const el=$(id);el.className="notice";el.textContent="";}
   function getDeviceToken(){let t=localStorage.getItem("ranknight_live_device_token");if(!t){const b=new Uint8Array(32);crypto.getRandomValues(b);t=Array.from(b,x=>x.toString(16).padStart(2,"0")).join("");localStorage.setItem("ranknight_live_device_token",t);}return t;}
@@ -398,7 +440,24 @@ body{
   }
   async function endGuestSession(showAuth){endingGuestSession=true;isGuest=false;guestNickname="";localStorage.removeItem("ranknight_live_guest_nickname");await db.auth.signOut();endingGuestSession=false;if(showAuth){show("authView");notice("authNotice","Moderátor túto hru zrušil.");}}
   async function loadMyHistory(){const host=$("historyContent");host.textContent="Načítavam históriu…";const {data,error}=await db.rpc("live_get_my_history");if(error){host.textContent="Históriu sa nepodarilo načítať: "+errText(error);return;}if(!data.length){host.textContent="Zatiaľ nemáš žiadnu dokončenú hru.";return;}host.innerHTML="";data.forEach(g=>{const d=document.createElement("details");d.style.cssText="border:1px solid #eaddec;border-radius:12px;padding:10px;margin:9px 0;background:#fff";const sum=document.createElement("summary");sum.style.cursor="pointer";sum.textContent=g.set_name+" · "+new Date(g.completed_at).toLocaleDateString("sk-SK")+" · "+g.my_total_points+" bodov";d.append(sum);const h=document.createElement("h4");h.textContent="Moje umiestnenia";d.append(h);const ol=document.createElement("ol");(g.my_placements||[]).forEach(x=>{const li=document.createElement("li");li.textContent=x.item+" — "+x.points+" bodov";ol.append(li);});d.append(ol);const h2=document.createElement("h4");h2.textContent="Kolektívne poradie";d.append(h2);const all=document.createElement("ol");(g.overall||[]).forEach(x=>{const li=document.createElement("li");li.textContent=x.item+" — "+x.total_points+" bodov";all.append(li);});d.append(all);host.append(d);});}
-  $("historyOpenBtn").addEventListener("click",loadMyHistory);$("historyBtn").addEventListener("click",loadMyHistory);
+  async function refreshAccountSummary(){
+    const nick=isGuest?guestNickname:(await loadProfile().catch(()=>null))?.nickname||"Hráč";
+    $("accountNickname").textContent=nick;$("profileNickname").textContent=nick;
+    const {data,error}=await db.rpc("live_get_my_history");
+    const count=error?0:(data||[]).length;
+    $("accountGamesCount").textContent=String(count);$("profileGamesCount").textContent=String(count);
+  }
+  $("profileNavBtn").addEventListener("click",()=>{const p=$("profilePanel");p.hidden=!p.hidden;$("badgesPanel").hidden=true;});
+  $("badgesNavBtn").addEventListener("click",()=>{const p=$("badgesPanel");p.hidden=!p.hidden;$("profilePanel").hidden=true;});
+  $("gamesNavBtn").addEventListener("click",async()=>{const host=$("historyContent");host.hidden=!host.hidden;if(!host.hidden)await loadMyHistory();});
+  const codeCells=[...document.querySelectorAll(".join-code-cell")];
+  function syncJoinCode(){const code=codeCells.map(x=>x.value.toUpperCase()).join("");$("joinCode").value=code;}
+  codeCells.forEach((cell,index)=>{
+    cell.addEventListener("input",()=>{cell.value=cell.value.replace(/[^a-z0-9]/gi,"").slice(-1).toUpperCase();syncJoinCode();if(cell.value&&index<5)codeCells[index+1].focus();});
+    cell.addEventListener("keydown",e=>{if(e.key==="Backspace"&&!cell.value&&index>0){codeCells[index-1].focus();codeCells[index-1].select();}if(e.key==="ArrowLeft"&&index>0){e.preventDefault();codeCells[index-1].focus();}if(e.key==="ArrowRight"&&index<5){e.preventDefault();codeCells[index+1].focus();}});
+    cell.addEventListener("paste",e=>{const pasted=(e.clipboardData||window.clipboardData).getData("text").replace(/[^a-z0-9]/gi,"").toUpperCase().slice(0,6);if(pasted){e.preventDefault();pasted.split("").forEach((ch,i)=>{if(codeCells[i])codeCells[i].value=ch;});syncJoinCode();codeCells[Math.min(pasted.length,5)].focus();}});
+  });
+  $("joinForm").addEventListener("submit",e=>{syncJoinCode();if($("joinCode").value.length!==6){e.preventDefault();e.stopImmediatePropagation();notice("joinNotice","Zadaj všetkých šesť znakov kódu.","error");codeCells.find(x=>!x.value)?.focus();}});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&currentSession)refreshState();});
   $("playerRefreshBtn")?.addEventListener("click",()=>{const b=$("playerRefreshBtn");b.disabled=true;b.textContent="Obnovujem…";window.location.reload();});
   async function startPolling(){stopPolling();pollBusy=false;await refreshState();pollHandle=setInterval(async()=>{if(!currentSession||document.hidden||pollBusy)return;pollBusy=true;try{await refreshState();}catch(e){notice("gameNotice",errText(e),"error");}finally{pollBusy=false;}},2000);heartbeatHandle=setInterval(async()=>{if(!currentSession||!deviceToken)return;await db.rpc("live_heartbeat",{p_session_id:currentSession,p_device_token:deviceToken});},10000);}
