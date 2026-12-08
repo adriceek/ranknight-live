@@ -1140,7 +1140,6 @@ button.primary, .primary-btn {
 }
 </style>
 
-</body></html>
 <style id="history-and-rooms-layout-update">
 #moderatorPanel #app .rooms-heading{justify-content:flex-start!important;margin-bottom:14px!important}
 #moderatorPanel #app .rooms-heading h2{color:#8f2548!important}
@@ -1217,3 +1216,32 @@ button.primary, .primary-btn {
   #moderatorPanel #app .moderator-tabs .tab-new{min-height:40px!important;padding:8px 7px!important}
 }
 </style>
+<style id="ranknight-final-remove-red-set-bubble">
+/* Definitívne odstránenie červeného gradientu z rozklikávacích bublín sád.
+   Selektor má vyššiu špecificitu než všeobecné pravidlo pre všetky tlačidlá. */
+#moderatorPanel #app button.set-expand:not(.room-filter):not(.tab-btn):not(.secondary),
+#moderatorPanel #app button.set-expand:not(.room-filter):not(.tab-btn):not(.secondary):hover,
+#moderatorPanel #app button.set-expand:not(.room-filter):not(.tab-btn):not(.secondary):focus,
+#moderatorPanel #app button.set-expand:not(.room-filter):not(.tab-btn):not(.secondary):active,
+#moderatorPanel #app .set-expand:not(.room-filter):not(.tab-btn):not(.secondary) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: #B22222 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+#moderatorPanel #app button.set-expand:not(.room-filter):not(.tab-btn):not(.secondary)::before,
+#moderatorPanel #app button.set-expand:not(.room-filter):not(.tab-btn):not(.secondary)::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+#moderatorPanel #app .set-expand strong { color: #B22222 !important; }
+#moderatorPanel #app .set-expand small { color: rgba(23,36,58,.58) !important; }
+</style>
+
+</body>
+</html>
