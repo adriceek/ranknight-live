@@ -200,6 +200,15 @@ body{
   box-shadow: 0 5px 12px rgba(90, 22, 22, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
 }
 
+
+/* Ranknight Live – clean gold card and player submission marks */
+.current-item{min-height:118px;padding:42px 16px;;}
+.current-item::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.12;mix-blend-mode:screen;background-image:radial-gradient(circle at 12% 24%,rgba(255,255,255,.95) 0 1px,transparent 1.8px),radial-gradient(circle at 78% 32%,rgba(255,255,255,.8) 0 1px,transparent 1.8px),radial-gradient(circle at 42% 76%,rgba(170,116,26,.42) 0 1px,transparent 1.8px);background-size:37px 31px,53px 47px,61px 43px}
+#gamePlayers .player{display:inline-flex;align-items:center;gap:7px}
+#gamePlayers .player-state-mark{font:800 14px var(--font-dynamic);line-height:1}
+#gamePlayers .player-state-mark.placed{color:#23835a}
+#gamePlayers .player-state-mark.waiting{color:#b94a4a}
+
 </style>
 </head>
 <body>
@@ -315,14 +324,25 @@ body{
     if(error){notice(lastState?.status==="lobby"?"lobbyNotice":"gameNotice",errText(error),"error");return;}
     lastState=data;
     if(data.status==="lobby"){show("lobbyView");$("lobbyCode").textContent=data.session_code;$("lobbySetName").textContent=data.set_name;$("lobbyPlayers").innerHTML="";(data.roster||[]).filter(p=>!p.removed).forEach(p=>{const s=document.createElement("span");s.className="player"+(p.is_me?" me":"");s.textContent=p.nickname+(p.is_guest?" · hosť":"")+(p.is_me?" · ty":"");$("lobbyPlayers").append(s);});}
-    else if(data.status==="active"||data.status==="paused"){show("gameView");renderGame(data);}
+    else if(data.status==="active"||data.status==="paused"){
+      const {data:placementRoster,error:placementError}=await db.rpc("live_get_session_player_status",{p_session_id:currentSession,p_device_token:deviceToken});
+      data.placement_roster=placementError?[]:(placementRoster||[]);
+      show("gameView");renderGame(data);
+    }
     else if(data.status==="completed"){stopPolling();show("resultsView");await renderOwnResults(data);localStorage.removeItem("ranknight_live_session_id");if(isGuest)await endGuestSession(false);}
     else if(data.status==="cancelled"){stopPolling();localStorage.removeItem("ranknight_live_session_id");if(isGuest)await endGuestSession(true);else{show("joinView");notice("joinNotice","Moderátor túto hru zrušil.");}}
   }
   function renderGame(data){
     $("gameSetName").textContent=data.set_name;$("gameProgress").textContent=`Položka ${data.current_item_no} z 15`;
     $("currentItem").textContent=data.current_item||"Čaká sa na ďalšiu položku…";
-    $("gamePlayers").innerHTML="";(data.roster||[]).filter(p=>!p.removed).forEach(p=>{const s=document.createElement("span");s.className="player"+(p.is_me?" me":"");s.textContent=p.nickname+(p.is_guest?" · hosť":"")+(p.is_me?" · ty":p.connected?" · online":" · offline");$("gamePlayers").append(s);});
+    $("gamePlayers").innerHTML="";
+    const placementMap=new Map((data.placement_roster||[]).map(p=>[p.id,!!p.placed_current_item]));
+    (data.roster||[]).filter(p=>!p.removed).forEach(p=>{
+      const s=document.createElement("span");s.className="player"+(p.is_me?" me":"");
+      const name=document.createElement("span");name.textContent=p.nickname+(p.is_guest?" (h)":"")+(p.is_me?" · ty":"");s.append(name);
+      const mark=document.createElement("span");mark.className="player-state-mark "+(placementMap.get(p.id)?"placed":"waiting");mark.textContent=placementMap.get(p.id)?"✓":"×";mark.setAttribute("aria-label",placementMap.get(p.id)?"Odovzdal":"Neodovzdal");s.append(mark);
+      $("gamePlayers").append(s);
+    });
     const placed=new Map((data.my_placements||[]).map(p=>[Number(p.rank),p]));
     const autoPlaced=(data.my_placements||[]).filter(p=>p.source==="timeout_auto").sort((a,b)=>b.item_no-a.item_no)[0];
     if(autoPlaced){const msg=document.createElement("div");msg.className="notice show";msg.textContent=`Položka „${autoPlaced.item}“ bola po uplynutí času automaticky umiestnená na ${autoPlaced.rank}. miesto.`;const noticeHost=$("gameNotice");noticeHost.replaceWith(msg);msg.id="gameNotice";} 

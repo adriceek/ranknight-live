@@ -755,6 +755,39 @@ body{
   color:#8f2548!important;
 }
 
+
+/* Ranknight Live – moderator progress layout */
+#moderatorPanel #app .moderator-live-progress{padding:18px 18px 16px;margin:18px 0 14px;background:rgba(255,249,230,.58);border-color:rgba(174,126,37,.28)}
+#moderatorPanel #app .moderator-current-label{font-size:10px;color:#8a6325;letter-spacing:.14em}
+#moderatorPanel #app .moderator-live-progress .current-item{min-height:112px;padding:38px 16px;margin:10px 0 14px;border-radius:20px}
+#moderatorPanel #app .moderator-progress-meta{display:flex;justify-content:center;align-items:center;gap:12px 22px;flex-wrap:wrap}
+#moderatorPanel #app .moderator-timer,
+#moderatorPanel #app .moderator-placement-count,
+#moderatorPanel #app .moderator-card-number{font:700 14px var(--font-dynamic);font-variant-numeric:tabular-nums;color:#87502b}
+#moderatorPanel #app .moderator-placement-count strong{font:700 14px var(--font-dynamic);color:#87502b}
+#moderatorPanel #app .moderator-player-progress{display:grid;grid-template-columns:minmax(115px,190px) minmax(0,1fr);align-items:center;gap:12px;width:100%;margin:8px 0;padding:9px 0;border-bottom:1px solid rgba(135,80,43,.12)}
+#moderatorPanel #app .moderator-player-name{font:600 12px var(--font-dynamic);color:#62452b;overflow-wrap:anywhere}
+#moderatorPanel #app .moderator-slots{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px}
+#moderatorPanel #app .moderator-slot{height:13px;border:1px solid rgba(135,80,43,.28);border-radius:4px;background:rgba(255,255,255,.62);min-width:0}
+#moderatorPanel #app .moderator-slot.filled{border-color:#b78324;background:linear-gradient(135deg,#fff1ad 0%,#e5bd58 42%,#b77a20 100%);box-shadow:0 1px 5px rgba(160,105,24,.24),inset 0 1px 0 rgba(255,255,255,.75)}
+#moderatorPanel #app .players{display:block;margin:14px 0}
+#moderatorPanel #app .progress-controls{display:grid;grid-template-columns:1fr 1fr 1fr 1.55fr;gap:7px;align-items:stretch;width:100%;padding:8px;border:1px solid rgba(100,52,22,.35);border-radius:15px;background:linear-gradient(180deg,#7a482c,#4e2c20);box-shadow:inset 0 2px 5px rgba(0,0,0,.24),0 5px 12px rgba(80,45,24,.14);margin:16px auto 10px}
+#moderatorPanel #app .progress-controls button{min-width:0;width:100%;height:39px;margin:0;border-radius:9px;padding:0 8px;font-size:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+#moderatorPanel #app .progress-controls [data-pause],
+#moderatorPanel #app .progress-controls [data-resume]{width:100%;min-width:0;height:39px;font:700 12px var(--font-regular);letter-spacing:.02em}
+#moderatorPanel #app .progress-controls [data-next]{background:linear-gradient(135deg,#f3d989 0%,#d6a83f 50%,#a87320 100%);color:#492b12;border:1px solid rgba(255,226,151,.55);font-weight:800}
+#moderatorPanel #app .progress-controls [data-next]:disabled{opacity:.42;filter:saturate(.35);cursor:not-allowed;box-shadow:none}
+#moderatorPanel #app .moderator-cancel-row{margin-top:10px}
+@media(max-width:520px){
+ #moderatorPanel #app .moderator-player-progress{grid-template-columns:1fr;gap:6px}
+ #moderatorPanel #app .moderator-slots{gap:3px}
+ #moderatorPanel #app .moderator-slot{height:11px}
+ #moderatorPanel #app .progress-controls{gap:5px;padding:6px}
+ #moderatorPanel #app .progress-controls button{font-size:11px;padding:0 4px}
+}
+
+
+#moderatorPanel #app .current-item::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.12;mix-blend-mode:screen;background-image:radial-gradient(circle at 12% 24%,rgba(255,255,255,.95) 0 1px,transparent 1.8px),radial-gradient(circle at 78% 32%,rgba(255,255,255,.8) 0 1px,transparent 1.8px),radial-gradient(circle at 42% 76%,rgba(170,116,26,.42) 0 1px,transparent 1.8px);background-size:37px 31px,53px 47px,61px 43px}
 </style>
 <style id="ranknight-consistent-ui-final">
 /* Jednotná typografia a pokojná navigácia */
@@ -986,21 +1019,51 @@ async function loadSessions(){
  const {data,error}=await db.from('live_sessions').select('id,session_code,set_name_snapshot,status,current_item_no,item_duration_seconds,created_at,started_at,completed_at').order('created_at',{ascending:false}).limit(40);
  if(error){$('sessions').textContent=err(error);return}
  const ongoing=(data||[]).filter(s=>!['completed','cancelled'].includes(s.status));
- $('sessions').innerHTML=ongoing.length?ongoing.map(s=>`<article class="session" data-status="${s.status}"><div class="session-top"><div><div class="session-heading"><div class="code">${escapeHtml(s.session_code)}</div><h3>${escapeHtml(s.set_name_snapshot)}</h3></div><div class="muted">${statusName[s.status]||s.status} · ${s.status==='active'||s.status==='paused'?'Položka '+s.current_item_no+'/15':'Vytvorené '+new Date(s.created_at).toLocaleString('sk-SK')}</div></div><span class="pill">${escapeHtml(statusName[s.status]||s.status)}</span></div><div class="session-controls">${!['completed','cancelled'].includes(s.status)?`<button class="btn secondary room-action lobby-action" data-open="${s.id}">Čakáreň</button>`:''}${s.status==='lobby'?`<button class="btn room-action start-action" data-start="${s.id}">Spustiť hru</button>`:''}</div><div id="detail-${s.id}"></div></article>`).join(''):'<p class="muted">Momentálne neprebiehajú žiadne herné miestnosti.</p>';
+ $('sessions').innerHTML=ongoing.length?ongoing.map(s=>`<article class="session" data-status="${s.status}"><div class="session-top"><div><div class="session-heading"><div class="code">${escapeHtml(s.session_code)}</div><h3>${escapeHtml(s.set_name_snapshot)}</h3></div><div class="muted">${statusName[s.status]||s.status} · ${s.status==='active'||s.status==='paused'?'Položka '+s.current_item_no+'/15':'Vytvorené '+new Date(s.created_at).toLocaleString('sk-SK')}</div></div><span class="pill">${escapeHtml(statusName[s.status]||s.status)}</span></div><div class="session-controls">${!['completed','cancelled'].includes(s.status)?`<button class="btn secondary room-action lobby-action" data-open="${s.id}">Herný panel</button>`:''}${s.status==='lobby'?`<button class="btn room-action start-action" data-start="${s.id}">Spustiť hru</button>`:''}</div><div id="detail-${s.id}"></div></article>`).join(''):'<p class="muted">Momentálne neprebiehajú žiadne herné miestnosti.</p>';
  $('sessions').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>showDetail(b.dataset.open));
  $('sessions').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{selectedSession=b.dataset.start;runAction('live_start_session',{p_session_id:b.dataset.start},'Hra spustená.')});
  if(selectedSession&&$('detail-'+selectedSession))showDetail(selectedSession);
 }
-async function showDetail(id){const host=$('detail-'+id);if(!host)return;try{const {data:s,error}=await db.rpc('live_get_moderator_session_progress',{p_session_id:id});if(error)throw error;const players=s.players||[];if(!['completed','cancelled'].includes(s.status))selectedSession=id;else selectedSession=null;const activePlayers=players.filter(p=>!p.removed);const placedCount=activePlayers.filter(p=>p.placed_current_item).length;const allPlaced=activePlayers.length>0&&placedCount===activePlayers.length;
-const currentItem=['active','paused'].includes(s.status)?(s.current_item_name||''):'';
-const remaining=s.status==='paused'?Math.max(0,Number(s.paused_remaining_seconds)||0):s.item_deadline_at?Math.max(0,Math.ceil((new Date(s.item_deadline_at).getTime()-Date.now())/1000)):0;const timerText=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');
-const renderKey=s.status+'|'+s.current_item_no;
-if(host.dataset.renderKey!==renderKey){host.dataset.renderKey=renderKey;host.innerHTML=`${['active','paused'].includes(s.status)?`<div class="moderator-live-progress"><div class="moderator-current-label">AKTUÁLNA KARTA · <span data-item-no>${s.current_item_no}</span>/15</div><div class="current-item" data-current-item>${escapeHtml(currentItem||'Načítavam kartu…')}</div><div class="moderator-progress-meta"><div class="moderator-timer" data-timer data-deadline="${s.item_deadline_at||''}" data-paused="${s.status==='paused'?remaining:''}">${timerText}</div><div class="moderator-placement-count">Zaradilo <strong data-placed-count>${placedCount}</strong> z <strong data-active-count>${activePlayers.length}</strong> hráčov</div></div></div>`:''}<div class="players" data-player-list></div><div class="muted" data-session-status>Stav: ${statusName[s.status]}</div>${['active','paused'].includes(s.status)?`<div class="progress-controls">${s.status==='active'?`<button class="btn dark pause-control" data-pause aria-label="Pozastaviť hru" title="Pozastaviť hru">Ⅱ</button>`:''}${s.status==='paused'?`<button class="btn dark" data-resume>Pokračovať</button>`:''}<button class="btn" data-adjust="60">+60 s</button><button class="btn" data-adjust="-60">−60 s</button></div><div class="session-controls moderator-cancel-row" data-next-row><button class="btn room-action start-action" data-next ${allPlaced?'':'hidden'}>Ďalšie slovo</button></div>`:''}${['lobby','active','paused'].includes(s.status)?`<div class="session-controls moderator-cancel-row"><button class="btn room-action cancel-action" data-cancel>Zrušiť hru</button></div>`:''}`;
-host.querySelector('[data-pause]')?.addEventListener('click',()=>runAction('live_pause_session',{p_session_id:id},'Hra pozastavená.'));host.querySelector('[data-resume]')?.addEventListener('click',()=>runAction('live_resume_session',{p_session_id:id},'Hra pokračuje.'));host.querySelectorAll('[data-adjust]').forEach(b=>b.onclick=()=>runAction('live_adjust_time',{p_session_id:id,p_delta_seconds:Number(b.dataset.adjust)},'Čas upravený.'));host.querySelector('[data-next]')?.addEventListener('click',()=>runAction('live_moderator_advance_session',{p_session_id:id},'Prešlo sa na ďalšie slovo.'));host.querySelector('[data-cancel]')?.addEventListener('click',()=>{if(confirm('Naozaj zrušiť túto hru? V histórii zostane označená ako zrušená.'))runAction('live_cancel_session',{p_session_id:id},'Hra zrušená.')});}
-const list=host.querySelector('[data-player-list]');if(list){list.innerHTML=players.map(p=>`<span class="player ${p.removed?'':p.connected?'player-online':'player-offline'}">${escapeHtml(p.nickname)}${p.is_guest?' (h)':''} ${p.removed?'· odstránený':''} ${['active','paused'].includes(s.status)?(p.placed_current_item?'<span class="placement-mark" aria-label="Zaradil">✓</span>':'<span class="placement-mark placement-missing" aria-label="Nezaradil">×</span>'):''} ${s.status==='lobby'&&!p.removed?`<button class="btn tertiary-logout player-remove-btn" aria-label="Odstrániť hráča" title="Odstrániť hráča" data-remove="${p.id}">×</button>`:''}</span>`).join('')||'<span class="muted">Zatiaľ nikto nie je pripojený.</span>';list.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>runAction('live_remove_lobby_player',{p_session_id:id,p_player_id:b.dataset.remove},'Hráč odstránený.'));}
-const pc=host.querySelector('[data-placed-count]');if(pc)pc.textContent=placedCount;const ac=host.querySelector('[data-active-count]');if(ac)ac.textContent=activePlayers.length;const next=host.querySelector('[data-next]');if(next)next.hidden=!allPlaced;const timer=host.querySelector('[data-timer]');if(timer){timer.dataset.deadline=s.item_deadline_at||'';timer.dataset.paused=s.status==='paused'?remaining:'';timer.textContent=timerText;}const st=host.querySelector('[data-session-status]');if(st)st.textContent='Stav: '+statusName[s.status];
-if(['completed','cancelled'].includes(s.status)){host.innerHTML=`<div class="players">${players.filter(p=>!p.removed).map(p=>`<span class="player">${escapeHtml(p.nickname)}${p.is_guest?' (h)':''}</span>`).join('')||'<span class="muted">Žiadni účastníci.</span>'}</div>`;host.dataset.renderKey='final-'+s.status;}
-}catch(e){host.textContent=err(e)}}
+async function showDetail(id){
+ const host=$('detail-'+id);if(!host)return;
+ try{
+  const {data:s,error}=await db.rpc('live_get_moderator_session_progress',{p_session_id:id});
+  if(error)throw error;
+  const players=s.players||[];
+  if(!['completed','cancelled'].includes(s.status))selectedSession=id;else selectedSession=null;
+  const activePlayers=players.filter(p=>!p.removed);
+  const placedCount=activePlayers.filter(p=>p.placed_current_item).length;
+  const allPlaced=activePlayers.length>0&&placedCount===activePlayers.length;
+  const currentItem=['active','paused'].includes(s.status)?(s.current_item_name||''):'';
+  const remaining=s.status==='paused'?Math.max(0,Number(s.paused_remaining_seconds)||0):s.item_deadline_at?Math.max(0,Math.ceil((new Date(s.item_deadline_at).getTime()-Date.now())/1000)):0;
+  const timerText=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');
+  const renderKey=s.status+'|'+s.current_item_no;
+  if(host.dataset.renderKey!==renderKey){
+   host.dataset.renderKey=renderKey;
+   host.innerHTML=`${['active','paused'].includes(s.status)?`<div class="moderator-live-progress"><div class="moderator-current-label">AKTUÁLNA KARTA</div><div class="current-item" data-current-item>${escapeHtml(currentItem||'Načítavam kartu…')}</div><div class="moderator-progress-meta"><span class="moderator-card-number" data-card-number>${s.current_item_no}/15</span><div class="moderator-timer" data-timer data-deadline="${s.item_deadline_at||''}" data-paused="${s.status==='paused'?remaining:''}">${timerText}</div><div class="moderator-placement-count">Zaradilo <strong data-placed-count>${placedCount}</strong>/<strong data-active-count>${activePlayers.length}</strong> hráčov</div></div></div>`:''}<div class="players" data-player-list></div><div class="muted" data-session-status>Stav: ${statusName[s.status]}</div>${['active','paused'].includes(s.status)?`<div class="progress-controls">${s.status==='active'?`<button class="btn dark pause-control" data-pause>Pauza</button>`:''}${s.status==='paused'?`<button class="btn dark" data-resume>Pokračovať</button>`:''}<button class="btn" data-adjust="60">+60 s</button><button class="btn" data-adjust="-60">−60 s</button><button class="btn" data-next ${allPlaced&&s.status==='active'?'':'disabled'}>Ďalšie slovo</button></div>`:''}${['lobby','active','paused'].includes(s.status)?`<div class="session-controls moderator-cancel-row"><button class="btn room-action cancel-action" data-cancel>Zrušiť hru</button></div>`:''}`;
+   host.querySelector('[data-pause]')?.addEventListener('click',()=>runAction('live_pause_session',{p_session_id:id},'Hra pozastavená.'));
+   host.querySelector('[data-resume]')?.addEventListener('click',()=>runAction('live_resume_session',{p_session_id:id},'Hra pokračuje.'));
+   host.querySelectorAll('[data-adjust]').forEach(b=>b.onclick=()=>runAction('live_adjust_time',{p_session_id:id,p_delta_seconds:Number(b.dataset.adjust)},'Čas upravený.'));
+   host.querySelector('[data-next]')?.addEventListener('click',()=>runAction('live_moderator_advance_session',{p_session_id:id},'Prešlo sa na ďalšie slovo.'));
+   host.querySelector('[data-cancel]')?.addEventListener('click',()=>{if(confirm('Naozaj zrušiť túto hru? V histórii zostane označená ako zrušená.'))runAction('live_cancel_session',{p_session_id:id},'Hra zrušená.')});
+  }
+  const list=host.querySelector('[data-player-list]');
+  if(list){
+   list.innerHTML=activePlayers.map(p=>{
+    const occupied=new Set((p.occupied_positions||[]).map(Number));
+    const slots=Array.from({length:15},(_,i)=>`<span class="moderator-slot${occupied.has(i+1)?' filled':''}" title="${i+1}. pozícia"></span>`).join('');
+    return `<div class="moderator-player-progress"><div class="moderator-player-name">${escapeHtml(p.nickname)}${p.is_guest?' (h)':''}</div><div class="moderator-slots" aria-label="Obsadené pozície hráča">${slots}</div></div>`;
+   }).join('')||'<span class="muted">Zatiaľ nikto nie je pripojený.</span>';
+   list.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>runAction('live_remove_lobby_player',{p_session_id:id,p_player_id:b.dataset.remove},'Hráč odstránený.'));
+  }
+  const pc=host.querySelector('[data-placed-count]');if(pc)pc.textContent=placedCount;
+  const ac=host.querySelector('[data-active-count]');if(ac)ac.textContent=activePlayers.length;
+  const next=host.querySelector('[data-next]');if(next)next.disabled=!(allPlaced&&s.status==='active');
+  const timer=host.querySelector('[data-timer]');if(timer){timer.dataset.deadline=s.item_deadline_at||'';timer.dataset.paused=s.status==='paused'?remaining:'';timer.textContent=timerText;}
+  const st=host.querySelector('[data-session-status]');if(st)st.textContent='Stav: '+statusName[s.status];
+  if(['completed','cancelled'].includes(s.status)){host.innerHTML=`<div class="players">${players.filter(p=>!p.removed).map(p=>`<span class="player">${escapeHtml(p.nickname)}${p.is_guest?' (h)':''}</span>`).join('')||'<span class="muted">Žiadni účastníci.</span>'}</div>`;host.dataset.renderKey='final-'+s.status;}
+ }catch(e){host.textContent=err(e)}
+}
 async function runAction(fn,args,msg){try{await call(fn,args);if(fn==='live_cancel_session')selectedSession=null;note('sessionNotice',msg);await refreshAll();if(selectedSession)await showDetail(selectedSession)}catch(e){note('sessionNotice',err(e),'error')}}
 async function loadHistory(){
  const {data,error}=await db.from('live_sessions').select('id,session_code,set_name_snapshot,status,completed_at,created_at').in('status',['completed','cancelled']).order('created_at',{ascending:false}).limit(50);
