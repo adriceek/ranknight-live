@@ -1169,3 +1169,51 @@ button.primary, .primary-btn {
  #moderatorPanel #app .history-cancelled-main{gap:7px}
 }
 </style>
+
+<style id="ranknight-latest-button-adjustments">
+/* Navigacia: plusko ma rovnaky hranaty-pill styl ako ostatne zalozky. */
+#moderatorPanel #app .moderator-tabs .tab-btn:not(.active){
+  color:#8f2548!important;
+  background:rgba(255,255,255,.42)!important;
+  border:1px solid rgba(135,80,43,.16)!important;
+  box-shadow:none!important;
+}
+#moderatorPanel #app .moderator-tabs .tab-btn:not(.active):hover{
+  color:#8f2548!important;
+  background:rgba(205,133,63,.14)!important;
+}
+#moderatorPanel #app .moderator-tabs .tab-btn.active{
+  background:#CD853F!important;
+  color:#FFF8F1!important;
+  border-color:#CD853F!important;
+  box-shadow:0 3px 9px rgba(111,65,31,.13)!important;
+}
+#moderatorPanel #app .moderator-tabs .tab-new{
+  width:auto!important; min-width:0!important; height:auto!important; min-height:42px!important;
+  padding:10px 8px!important; border-radius:10px!important;
+  display:flex!important; align-items:center!important; justify-content:center!important;
+  background:rgba(255,255,255,.42)!important; background-image:none!important;
+  color:#8f2548!important; border:1px solid rgba(135,80,43,.16)!important;
+  font:600 25px/1 var(--font-regular)!important; box-shadow:none!important;
+}
+#moderatorPanel #app .moderator-tabs .tab-new:hover{
+  background:rgba(205,133,63,.14)!important; color:#8f2548!important;
+}
+/* Upravit/Zmazat: decentny terciarny vzhlad rovnaky ako Odhlasit sa. */
+#moderatorPanel #app .set-actions-main .set-edit-btn,
+#moderatorPanel #app .set-actions-main .set-delete-btn{
+  min-height:32px!important; padding:7px 13px!important;
+  border:0!important; border-radius:999px!important;
+  background:rgba(205,133,63,.16)!important; background-image:none!important;
+  color:#8f2548!important; box-shadow:none!important;
+  font:600 11px var(--font-regular)!important;
+}
+#moderatorPanel #app .set-actions-main .set-edit-btn:hover,
+#moderatorPanel #app .set-actions-main .set-delete-btn:hover{
+  background:rgba(205,133,63,.27)!important; background-image:none!important;
+  color:#8f2548!important; box-shadow:none!important;
+}
+@media(max-width:480px){
+  #moderatorPanel #app .moderator-tabs .tab-new{min-height:40px!important;padding:8px 7px!important}
+}
+</style>
