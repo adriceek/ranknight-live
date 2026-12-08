@@ -222,6 +222,7 @@ body{
 #rankGrid #confirmRank{grid-column:2;grid-row:8;min-width:0;width:100%;min-height:54px;margin:0;padding:7px 8px;font-size:12px;white-space:normal}
 #rankGrid #confirmRank:disabled{opacity:.42;cursor:not-allowed}
 @media(max-width:520px){#rankGrid.rank-grid{grid-template-rows:repeat(8,minmax(48px,auto));gap:6px}#rankGrid .rank{min-height:48px}#rankGrid #confirmRank{min-height:48px}.game-head-actions{gap:7px}}
+
 </style>
 </head>
 <body>
@@ -292,7 +293,13 @@ body{
 
 <section id="gameView" class="hidden">
   <div class="panel">
-    <div class="session-head"><div><div class="eyebrow">Ranknight Live · prebiehajúca hra</div><h2 class="section-title" id="gameSetName">Tvoje poradie</h2><p class="sub" id="gameProgress">Položka 1 z 15</p></div><div class="game-head-actions"><div style="text-align:right"><div class="small">ZOSTÁVAJÚCI ČAS</div><div class="timer" id="timer">05:00</div></div><button type="button" class="btn secondary refresh-page-btn" id="playerRefreshBtn">Obnoviť stránku</button></div></div>
+    <div class="player-live-panel">
+      <div class="player-live-metric"><span class="player-live-label">ČASOMIERA</span><strong class="timer" id="timer">05:00</strong></div>
+      <div class="player-live-metric"><span class="player-live-label">STAV HRY</span><strong class="player-live-status" id="playerGameStatus">Pokračuje</strong></div>
+      <div class="player-live-metric"><span class="player-live-label">ZARAĎUJEŠ SLOVO</span><strong class="player-live-item-no" id="playerItemNo">01/15</strong></div>
+      <button type="button" class="btn secondary refresh-page-btn" id="playerRefreshBtn">Obnoviť</button>
+    </div>
+    <div class="session-head player-session-title"><div><h2 class="section-title" id="gameSetName">Tvoje poradie</h2><p class="sub" id="gameProgress">Položka 1 z 15</p></div></div>
     <div class="players" id="gamePlayers"></div>
     <div style="height:1px;background:var(--line);margin:16px 0"></div>
     <p class="small" style="text-align:center;margin:0">Zaraď aktuálnu položku do svojho rebríčka výberom voľného miesta.</p>
@@ -348,6 +355,9 @@ body{
   function renderGame(data){
     if(lastRenderedItemNo!==data.current_item_no){selectedRank=null;lastRenderedItemNo=data.current_item_no;}
     $("gameSetName").textContent=data.set_name;$("gameProgress").textContent=`Položka ${data.current_item_no} z 15`;
+    $("playerItemNo").textContent=String(data.current_item_no).padStart(2,"0")+"/15";
+    $("playerGameStatus").textContent=data.status==="paused"?"Pauza":"Pokračuje";
+    $("playerGameStatus").classList.toggle("is-paused",data.status==="paused");
     $("currentItem").textContent=data.current_item||"Čaká sa na ďalšiu položku…";
     $("gamePlayers").innerHTML="";
     const placementMap=new Map((data.placement_roster||[]).map(p=>[p.id,!!p.placed_current_item]));
@@ -363,7 +373,7 @@ body{
     const grid=$("rankGrid");grid.innerHTML="";
     for(let n=1;n<=15;n++){
       const p=placed.get(n),b=document.createElement("button");b.type="button";b.className="rank"+(p?" filled":"")+(selectedRank===n?" selected":"");b.disabled=!!p||!!data.my_placed_current_item||data.status!=="active";
-      const strong=document.createElement("strong");strong.textContent=`${n}.`;b.append(strong);
+      const strong=document.createElement("strong");strong.textContent=String(n).padStart(2,"0");b.append(strong);
       if(p){const span=document.createElement("span");span.textContent=p.item;b.append(span);}
       if(!p)b.addEventListener("click",()=>selectRank(n));
       grid.append(b);
@@ -478,5 +488,28 @@ button.primary, .primary-btn {
 
 /* Ranknight Live – karta podľa Ranknight Online */
 #currentItem{min-height:118px!important;padding:42px 16px!important;margin:16px 0!important}
+
+/* Player live deck and readable two-column ranking */
+.player-live-panel{display:grid;grid-template-columns:1fr 1fr 1fr auto;align-items:center;gap:12px;padding:12px 14px;margin:0 0 18px;border:1px solid rgba(135,80,43,.22);border-radius:16px;background:linear-gradient(110deg,rgba(255,255,255,.92),rgba(248,232,197,.8));box-shadow:0 5px 16px rgba(111,75,22,.08)}
+.player-live-metric{display:flex;flex-direction:column;gap:3px;min-width:0}
+.player-live-label{font:700 9px var(--font-premium);letter-spacing:.07em;color:#8b6749}
+.player-live-panel .timer{font:700 21px var(--font-dynamic);line-height:1.2;color:#8f2548}
+.player-live-status{font:700 13px var(--font-regular);color:#23835a}.player-live-status.is-paused{color:#b94a4a}
+.player-live-item-no{font:700 20px var(--font-dynamic);color:#8f2548}
+.player-live-panel .refresh-page-btn{white-space:nowrap;min-height:38px!important}
+.player-session-title{margin-bottom:10px}
+#gameProgress{display:none}
+#rankGrid .rank{display:grid!important;grid-template-columns:52px minmax(0,1fr)!important;grid-template-rows:1fr!important;grid-auto-flow:unset!important;flex-direction:row!important;justify-content:start!important;align-items:center!important;gap:10px!important;text-align:left!important;padding:8px 13px!important}
+#rankGrid .rank strong{font:700 20px var(--font-premium)!important;color:#8f2548!important;text-align:left!important;white-space:nowrap}
+#rankGrid .rank span{font:600 13px var(--font-dynamic)!important;color:#553b2b!important;text-align:left!important;overflow-wrap:anywhere;line-height:1.25}
+#rankGrid .rank:not(.filled) strong{grid-column:1/-1;text-align:center!important}
+#rankGrid .rank.filled strong{grid-column:1;}
+#rankGrid .rank.filled span{grid-column:2;}
+#rankGrid #confirmRank{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#fff0b5 0%,#e8c15d 28%,#c9972e 58%,#f4df9b 100%)!important;color:#55330f!important;border:1px solid rgba(255,255,255,.82)!important;box-shadow:0 5px 14px rgba(153,108,27,.22),inset 0 1px 0 rgba(255,255,255,.9)!important;font:800 13px var(--font-premium)!important;transition:filter .2s ease,transform .2s ease,box-shadow .2s ease}
+#rankGrid #confirmRank:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.34;background-image:radial-gradient(circle at 15% 28%,#fff 0 1px,transparent 1.8px),radial-gradient(circle at 72% 68%,#fff 0 1px,transparent 1.8px),radial-gradient(circle at 48% 18%,rgba(255,255,255,.9) 0 1px,transparent 1.7px);background-size:27px 23px,39px 31px,47px 37px}
+#rankGrid #confirmRank:not(:disabled):hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 8px 20px rgba(153,108,27,.3),inset 0 1px 0 rgba(255,255,255,.95)!important}
+#rankGrid #confirmRank:disabled{opacity:.55!important;filter:saturate(.6)}
+@media(max-width:600px){.player-live-panel{grid-template-columns:1fr 1fr;gap:10px}.player-live-panel .refresh-page-btn{width:100%;grid-column:1/-1}.player-live-panel .timer{font-size:19px}#rankGrid .rank{grid-template-columns:43px minmax(0,1fr)!important;gap:7px!important;padding:7px 9px!important}#rankGrid .rank strong{font-size:16px!important}#rankGrid .rank span{font-size:11px!important}}
+
 
 </style>
