@@ -295,12 +295,11 @@ body{
   <div class="panel">
     <div class="player-live-panel">
       <div class="player-live-metric"><span class="player-live-label">ČASOMIERA</span><strong class="timer" id="timer">05:00</strong></div>
-      <div class="player-live-metric"><span class="player-live-label">STAV HRY</span><strong class="player-live-status" id="playerGameStatus">Pokračuje</strong></div>
-      <div class="player-live-metric"><span class="player-live-label">ZARAĎUJEŠ SLOVO</span><strong class="player-live-item-no" id="playerItemNo">01/15</strong></div>
-      <button type="button" class="btn secondary refresh-page-btn" id="playerRefreshBtn">Obnoviť</button>
+      <div class="player-live-metric"><span class="player-live-label">SLOVO</span><strong class="player-live-item-no" id="playerItemNo">01/15</strong></div>
+      <div class="player-live-metric player-live-roster-metric"><span class="player-live-label">HRÁČI</span><div class="player-live-roster" id="playerRosterStatus"></div></div>
+      <button type="button" class="btn secondary refresh-page-btn" id="playerRefreshBtn" title="Obnoviť stránku" aria-label="Obnoviť stránku">↻ Obnoviť</button>
     </div>
     <div class="session-head player-session-title"><div><h2 class="section-title" id="gameSetName">Tvoje poradie</h2><p class="sub" id="gameProgress">Položka 1 z 15</p></div></div>
-    <div class="players" id="gamePlayers"></div>
     <div style="height:1px;background:var(--line);margin:16px 0"></div>
     <p class="small" style="text-align:center;margin:0">Zaraď aktuálnu položku do svojho rebríčka výberom voľného miesta.</p>
     <div class="current-item" id="currentItem">Načítavam…</div>
@@ -327,7 +326,7 @@ body{
   const SUPABASE_ANON_KEY = "sb_publishable_RwUdbya4V7mWPh9JufZA1Q_-lwZV-DC";
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
   const $ = id => document.getElementById(id);
-  let currentSession = null, deviceToken = null, pollHandle = null, tickHandle = null, heartbeatHandle = null, lastState = null, selectedRank = null, lastRenderedItemNo = null;
+  let currentSession = null, deviceToken = null, pollHandle = null, tickHandle = null, heartbeatHandle = null, lastState = null, selectedRank = null, lastRenderedItemNo = null, pollBusy = false;
   let isGuest = false, endingGuestSession = false, guestNickname = localStorage.getItem("ranknight_live_guest_nickname") || "";
   const screens = ["authView","joinView","lobbyView","gameView","resultsView"];
   function show(id){screens.forEach(x=>$(x).classList.toggle("hidden",x!==id));$("logoutBtn").classList.toggle("hidden",id==="authView");$("logoutBtn").textContent=isGuest?"Ukončiť hosťa":"Odhlásiť sa";$("historyBtn").classList.toggle("hidden",id!=="joinView"||isGuest);$("historyOpenBtn").classList.toggle("hidden",isGuest);}
@@ -337,7 +336,7 @@ body{
   function stopPolling(){if(pollHandle)clearInterval(pollHandle);if(tickHandle)clearInterval(tickHandle);if(heartbeatHandle)clearInterval(heartbeatHandle);pollHandle=tickHandle=heartbeatHandle=null;}
   function errText(e){return e?.message||"Nastala neočakávaná chyba."}
   async function loadProfile(){const {data:{user}}=await db.auth.getUser();if(!user)return null;const {data,error}=await db.from("live_profiles").select("nickname").eq("user_id",user.id).maybeSingle();if(error)throw error;return data;}
-  async function resumeSavedSession(){const {data:{user}}=await db.auth.getUser();isGuest=!!user?.is_anonymous;if(isGuest)guestNickname=localStorage.getItem("ranknight_live_guest_nickname")||guestNickname;const id=localStorage.getItem("ranknight_live_session_id");if(!id)return false;deviceToken=getDeviceToken();const {data,error}=await db.rpc("live_reconnect_session",{p_session_id:id,p_device_token:deviceToken});if(error){localStorage.removeItem("ranknight_live_session_id");return false;}currentSession=id;await refreshState();return true;}
+  async function resumeSavedSession(){const {data:{user}}=await db.auth.getUser();isGuest=!!user?.is_anonymous;if(isGuest)guestNickname=localStorage.getItem("ranknight_live_guest_nickname")||guestNickname;const id=localStorage.getItem("ranknight_live_session_id");if(!id)return false;deviceToken=getDeviceToken();const {data,error}=await db.rpc("live_reconnect_session",{p_session_id:id,p_device_token:deviceToken});if(error){localStorage.removeItem("ranknight_live_session_id");return false;}currentSession=id;await startPolling();return true;}
   async function refreshState(){
     if(!currentSession)return;
     const {data,error}=await db.rpc("live_get_my_session_state",{p_session_id:currentSession,p_device_token:deviceToken});
@@ -356,16 +355,16 @@ body{
     if(lastRenderedItemNo!==data.current_item_no){selectedRank=null;lastRenderedItemNo=data.current_item_no;}
     $("gameSetName").textContent=data.set_name;$("gameProgress").textContent=`Položka ${data.current_item_no} z 15`;
     $("playerItemNo").textContent=String(data.current_item_no).padStart(2,"0")+"/15";
-    $("playerGameStatus").textContent=data.status==="paused"?"Pauza":"Pokračuje";
-    $("playerGameStatus").classList.toggle("is-paused",data.status==="paused");
     $("currentItem").textContent=data.current_item||"Čaká sa na ďalšiu položku…";
-    $("gamePlayers").innerHTML="";
     const placementMap=new Map((data.placement_roster||[]).map(p=>[p.id,!!p.placed_current_item]));
+    const rosterHost=$("playerRosterStatus");rosterHost.innerHTML="";
     (data.roster||[]).filter(p=>!p.removed).forEach(p=>{
-      const s=document.createElement("span");s.className="player"+(p.is_me?" me":"");
-      const name=document.createElement("span");name.textContent=p.nickname+(p.is_guest?" (h)":"")+(p.is_me?" · ty":"");s.append(name);
-      const mark=document.createElement("span");mark.className="player-state-mark "+(placementMap.get(p.id)?"placed":"waiting");mark.textContent=placementMap.get(p.id)?"✓":"×";mark.setAttribute("aria-label",placementMap.get(p.id)?"Odovzdal":"Neodovzdal");s.append(mark);
-      $("gamePlayers").append(s);
+      const chip=document.createElement("span");
+      const placed=!!placementMap.get(p.id);
+      chip.className="player-roster-chip "+(placed?"is-placed":"is-waiting");
+      chip.textContent=p.nickname+(p.is_guest?" (h)":"");
+      chip.title=placed?"Zaradil":"Ešte nezaradil";
+      rosterHost.append(chip);
     });
     const placed=new Map((data.my_placements||[]).map(p=>[Number(p.rank),p]));
     const autoPlaced=(data.my_placements||[]).filter(p=>p.source==="timeout_auto").sort((a,b)=>b.item_no-a.item_no)[0];
@@ -402,7 +401,7 @@ body{
   $("historyOpenBtn").addEventListener("click",loadMyHistory);$("historyBtn").addEventListener("click",loadMyHistory);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&currentSession)refreshState();});
   $("playerRefreshBtn")?.addEventListener("click",()=>{const b=$("playerRefreshBtn");b.disabled=true;b.textContent="Obnovujem…";window.location.reload();});
-  async function startPolling(){stopPolling();await refreshState();pollHandle=setInterval(refreshState,2000);heartbeatHandle=setInterval(async()=>{if(!currentSession||!deviceToken)return;await db.rpc("live_heartbeat",{p_session_id:currentSession,p_device_token:deviceToken});},10000);}
+  async function startPolling(){stopPolling();pollBusy=false;await refreshState();pollHandle=setInterval(async()=>{if(!currentSession||document.hidden||pollBusy)return;pollBusy=true;try{await refreshState();}catch(e){notice("gameNotice",errText(e),"error");}finally{pollBusy=false;}},2000);heartbeatHandle=setInterval(async()=>{if(!currentSession||!deviceToken)return;await db.rpc("live_heartbeat",{p_session_id:currentSession,p_device_token:deviceToken});},10000);}
   if(guestNickname)$("guestNickname").value=guestNickname;
   function setAuthArea(buttonId,areaId,open){const button=$(buttonId),area=$(areaId);button.setAttribute("aria-expanded",String(open));if(open){area.classList.add("is-open");area.style.maxHeight="0px";requestAnimationFrame(()=>{area.style.maxHeight=(area.scrollHeight+48)+"px";});}else{area.style.maxHeight=area.scrollHeight+"px";requestAnimationFrame(()=>{area.style.maxHeight="0px";area.classList.remove("is-open");});}}
   function toggleAuthArea(buttonId,areaId,otherButtonId,otherAreaId){const open=$(buttonId).getAttribute("aria-expanded")!=="true";setAuthArea(otherButtonId,otherAreaId,false);setAuthArea(buttonId,areaId,open);}
@@ -512,4 +511,15 @@ button.primary, .primary-btn {
 @media(max-width:600px){.player-live-panel{grid-template-columns:1fr 1fr;gap:10px}.player-live-panel .refresh-page-btn{width:100%;grid-column:1/-1}.player-live-panel .timer{font-size:19px}#rankGrid .rank{grid-template-columns:43px minmax(0,1fr)!important;gap:7px!important;padding:7px 9px!important}#rankGrid .rank strong{font-size:16px!important}#rankGrid .rank span{font-size:11px!important}}
 
 
+
+
+/* Compact live status panel: timer, item and per-player readiness */
+.player-live-panel{grid-template-columns:minmax(90px,.8fr) minmax(70px,.55fr) minmax(180px,2fr) auto!important;gap:12px!important;padding:10px 14px!important}
+.player-live-roster{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;min-height:25px}
+.player-roster-chip{display:inline-flex;align-items:center;border-radius:999px;padding:3px 7px;font:600 10px var(--font-dynamic);line-height:1.2;white-space:nowrap}
+.player-roster-chip.is-placed{color:#176b49;background:rgba(50,153,105,.12);border:1px solid rgba(35,131,90,.28)}
+.player-roster-chip.is-waiting{color:#a73542;background:rgba(185,74,74,.10);border:1px solid rgba(185,74,74,.25)}
+.player-live-panel .refresh-page-btn{background:rgba(255,255,255,.32)!important;color:#765a3e!important;border:1px solid rgba(135,80,43,.35)!important;box-shadow:none!important;opacity:1!important;font-weight:700!important}
+.player-live-panel .refresh-page-btn:hover{background:rgba(255,255,255,.72)!important;border-color:#b98727!important;transform:translateY(-1px)}
+@media(max-width:620px){.player-live-panel{grid-template-columns:1fr 1fr auto!important}.player-live-roster-metric{grid-column:1 / -1;grid-row:2}.player-live-panel .refresh-page-btn{grid-column:3;grid-row:1}}
 </style>

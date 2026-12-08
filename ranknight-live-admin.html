@@ -1048,11 +1048,12 @@ async function showDetail(id){
     const {data:nw,error:ne}=await db.rpc('live_get_moderator_next_item',{p_session_id:id});
     if(!ne)nextWord=nw||'';
    }
-   host.innerHTML=`${['active','paused'].includes(s.status)?`<div class="moderator-live-progress"><div class="current-item" data-current-item>${escapeHtml(currentItem||'Načítavam kartu…')}</div><div class="moderator-progress-meta"><span class="moderator-card-number" data-card-number>${s.current_item_no}/15</span><div class="moderator-timer" data-timer data-deadline="${s.item_deadline_at||''}" data-paused="${s.status==='paused'?remaining:''}">${timerText}</div><div class="moderator-placement-count">Zaradilo <strong data-placed-count>${placedCount}</strong>/<strong data-active-count>${activePlayers.length}</strong> hráčov</div></div><div class="moderator-next-item">Nasleduje: <strong data-next-item>${escapeHtml(nextWord|| (Number(s.current_item_no)>=15?'Koniec hry':'—'))}</strong></div></div>`:''}<div class="players" data-player-list></div><div class="muted" data-session-status>Stav: ${statusName[s.status]}</div>${['active','paused'].includes(s.status)?`<div class="progress-controls">${s.status==='active'?`<button class="btn dark pause-control" data-pause>Pauza</button>`:''}${s.status==='paused'?`<button class="btn dark" data-resume>Pokračovať</button>`:''}<button class="btn" data-adjust="60">+60 s</button><button class="btn" data-adjust="-60">−60 s</button><button class="btn" data-next ${allPlaced&&s.status==='active'?'':'disabled'}>Ďalšie slovo</button></div>`:''}${['lobby','active','paused'].includes(s.status)?`<div class="session-controls moderator-cancel-row"><button class="btn room-action cancel-action" data-cancel>Zrušiť hru</button></div>`:''}`;
+   host.innerHTML=`${['active','paused'].includes(s.status)?`<div class="moderator-live-panel"><div class="moderator-live-top"><div class="moderator-live-metric"><span>ČASOMIERA</span><strong class="moderator-timer" data-timer data-deadline="${s.item_deadline_at||''}" data-paused="${s.status==='paused'?remaining:''}">${timerText}</strong></div><div class="moderator-live-metric"><span>SLOVO</span><strong class="moderator-card-number" data-card-number>${String(s.current_item_no).padStart(2,'0')}/15</strong></div><div class="moderator-live-metric moderator-live-roster-wrap"><span>HRÁČI</span><div class="moderator-live-roster" data-player-status-list></div></div><button class="btn moderator-refresh-inline" data-reload title="Obnoviť stránku">↻ Obnoviť</button></div><div class="progress-controls">${s.status==='active'?`<button class="btn dark pause-control" data-pause>Pauza</button>`:''}${s.status==='paused'?`<button class="btn dark" data-resume>Pokračovať</button>`:''}<button class="btn" data-adjust="60">+60 s</button><button class="btn" data-adjust="-60">−60 s</button><button class="btn" data-next ${allPlaced&&s.status==='active'?'':'disabled'}>Ďalšie slovo</button></div><div class="moderator-live-foot">Zaradilo <strong data-placed-count>${placedCount}</strong>/<strong data-active-count>${activePlayers.length}</strong> · Nasleduje: <strong data-next-item>${escapeHtml(nextWord|| (Number(s.current_item_no)>=15?'Koniec hry':'—'))}</strong></div></div><div class="current-item" data-current-item>${escapeHtml(currentItem||'Načítavam kartu…')}</div>`:''}<div class="players" data-player-list></div><div class="muted" data-session-status>Stav: ${statusName[s.status]}</div>${['lobby','active','paused'].includes(s.status)?`<div class="session-controls moderator-cancel-row"><button class="btn room-action cancel-action" data-cancel>Zrušiť hru</button></div>`:''}`;
    host.querySelector('[data-pause]')?.addEventListener('click',()=>runAction('live_pause_session',{p_session_id:id},'Hra pozastavená.'));
    host.querySelector('[data-resume]')?.addEventListener('click',()=>runAction('live_resume_session',{p_session_id:id},'Hra pokračuje.'));
    host.querySelectorAll('[data-adjust]').forEach(b=>b.onclick=()=>runAction('live_adjust_time',{p_session_id:id,p_delta_seconds:Number(b.dataset.adjust)},'Čas upravený.'));
    host.querySelector('[data-next]')?.addEventListener('click',()=>runAction('live_moderator_advance_session',{p_session_id:id},'Prešlo sa na ďalšie slovo.'));
+   host.querySelector('[data-reload]')?.addEventListener('click',()=>window.location.reload());
    host.querySelector('[data-cancel]')?.addEventListener('click',()=>{if(confirm('Naozaj zrušiť túto hru? V histórii zostane označená ako zrušená.'))runAction('live_cancel_session',{p_session_id:id},'Hra zrušená.')});
   }
   const list=host.querySelector('[data-player-list]');
@@ -1064,6 +1065,8 @@ async function showDetail(id){
    }).join('')||'<span class="muted">Zatiaľ nikto nie je pripojený.</span>';
    list.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>runAction('live_remove_lobby_player',{p_session_id:id,p_player_id:b.dataset.remove},'Hráč odstránený.'));
   }
+  const rosterStatus=host.querySelector('[data-player-status-list]');
+  if(rosterStatus)rosterStatus.innerHTML=activePlayers.map(p=>`<span class="moderator-roster-chip ${p.placed_current_item?'is-placed':'is-waiting'}">${escapeHtml(p.nickname)}${p.is_guest?' (h)':''}</span>`).join('');
   const pc=host.querySelector('[data-placed-count]');if(pc)pc.textContent=placedCount;
   const ac=host.querySelector('[data-active-count]');if(ac)ac.textContent=activePlayers.length;
   const next=host.querySelector('[data-next]');if(next)next.disabled=!(allPlaced&&s.status==='active');
@@ -1891,4 +1894,24 @@ button.primary, .primary-btn {
  #moderatorPanel #app .progress-controls button{height:40px!important;font-size:11px!important;padding:0 4px!important}
 }
 
+
+
+/* Compact moderator live deck matching player status panel */
+#moderatorPanel #app .moderator-live-panel{width:100%;margin:8px 0 14px;padding:10px 12px;border:1px solid rgba(135,80,43,.22);border-radius:14px;background:linear-gradient(110deg,rgba(255,255,255,.92),rgba(248,232,197,.8));box-shadow:0 4px 13px rgba(111,75,22,.07)}
+#moderatorPanel #app .moderator-live-top{display:grid;grid-template-columns:minmax(76px,.7fr) minmax(65px,.55fr) minmax(160px,2fr) auto;align-items:center;gap:10px}
+#moderatorPanel #app .moderator-live-metric{display:flex;flex-direction:column;gap:2px;min-width:0}
+#moderatorPanel #app .moderator-live-metric>span{font:700 9px var(--font-premium);letter-spacing:.07em;color:#8b6749}
+#moderatorPanel #app .moderator-live-metric .moderator-timer,
+#moderatorPanel #app .moderator-live-metric .moderator-card-number{font:700 19px var(--font-dynamic);line-height:1.2;color:#8f2548}
+#moderatorPanel #app .moderator-live-roster{display:flex;flex-wrap:wrap;gap:4px 5px;align-items:center;min-height:23px}
+#moderatorPanel #app .moderator-roster-chip{display:inline-flex;padding:3px 7px;border-radius:999px;font:600 10px var(--font-dynamic);white-space:nowrap}
+#moderatorPanel #app .moderator-roster-chip.is-placed{color:#176b49;background:rgba(50,153,105,.12);border:1px solid rgba(35,131,90,.28)}
+#moderatorPanel #app .moderator-roster-chip.is-waiting{color:#a73542;background:rgba(185,74,74,.10);border:1px solid rgba(185,74,74,.25)}
+#moderatorPanel #app .moderator-refresh-inline{white-space:nowrap;min-height:34px!important;padding:6px 10px!important;background:rgba(255,255,255,.38)!important;color:#765a3e!important;border:1px solid rgba(135,80,43,.35)!important;box-shadow:none!important;font-size:10px!important}
+#moderatorPanel #app .moderator-refresh-inline:hover{background:rgba(255,255,255,.8)!important;border-color:#b98727!important}
+#moderatorPanel #app .moderator-live-panel .progress-controls{display:flex;flex-wrap:nowrap;gap:6px;width:100%;margin:8px 0 0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+#moderatorPanel #app .moderator-live-panel .progress-controls button{flex:1 1 0;min-width:0;height:34px;padding:0 5px;font-size:10px}
+#moderatorPanel #app .moderator-live-foot{margin-top:6px;text-align:right;font:500 10px var(--font-regular);color:#8b6749}
+#moderatorPanel #app .moderator-live-foot strong{font:700 10px var(--font-dynamic);color:#87502b}
+@media(max-width:560px){#moderatorPanel #app .moderator-live-top{grid-template-columns:1fr 1fr auto;gap:8px}#moderatorPanel #app .moderator-live-roster-wrap{grid-column:1/-1;grid-row:2}#moderatorPanel #app .moderator-refresh-inline{grid-column:3;grid-row:1}#moderatorPanel #app .moderator-live-panel .progress-controls{gap:4px}#moderatorPanel #app .moderator-live-panel .progress-controls button{font-size:9px;padding:0 3px}}
 </style>
