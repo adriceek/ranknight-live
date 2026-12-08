@@ -1543,5 +1543,73 @@ button.primary, .primary-btn {
 }
 </style>
 
+
+<style id="ranknight-admin-final-adjustments-20261208">
+/* Navigačný panel: nižší profil, bez zmeny veľkosti písma. */
+#moderatorPanel #app nav.moderator-tabs{
+  padding:4px!important;
+  gap:5px!important;
+}
+#moderatorPanel #app nav.moderator-tabs > button.tab-btn{
+  min-height:36px!important;
+  padding-top:7px!important;
+  padding-bottom:7px!important;
+  line-height:1.2!important;
+}
+#moderatorPanel #app nav.moderator-tabs > button.tab-btn.tab-new:not(.active){
+  height:36px!important;
+  min-height:36px!important;
+  padding:0!important;
+}
+
+/* História hier: všetky tlačidlá Odstrániť hru končia na rovnakej pravej hrane. */
+#moderatorPanel #app .history-card-head{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  align-items:center!important;
+  gap:9px!important;
+  width:100%!important;
+}
+#moderatorPanel #app .history-card-head > .history-expand{
+  width:100%!important;
+  min-width:0!important;
+}
+#moderatorPanel #app .history-card-head > .history-cancelled-main{
+  min-width:0!important;
+}
+
+/* Rovnaký decentný vzhľad ako Odhlásiť sa. */
+#moderatorPanel #app .history-card-head > button.history-delete{
+  justify-self:end!important;
+  flex:0 0 auto!important;
+  min-height:29px!important;
+  padding:6px 11px!important;
+  border:0!important;
+  border-radius:999px!important;
+  background:rgba(205,133,63,.16)!important;
+  background-color:rgba(205,133,63,.16)!important;
+  background-image:none!important;
+  color:#8f2548!important;
+  box-shadow:none!important;
+  filter:none!important;
+  font:500 10px var(--font-regular)!important;
+  white-space:nowrap!important;
+}
+#moderatorPanel #app .history-card-head > button.history-delete:hover{
+  background:rgba(205,133,63,.27)!important;
+  background-image:none!important;
+  color:#8f2548!important;
+  box-shadow:none!important;
+  filter:none!important;
+  transform:translateY(-1px)!important;
+}
+@media(max-width:620px){
+  #moderatorPanel #app .history-card-head{
+    grid-template-columns:minmax(0,1fr) auto!important;
+    align-items:center!important;
+  }
+}
+</style>
+
 </body>
 </html>
