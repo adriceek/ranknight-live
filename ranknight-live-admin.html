@@ -1092,7 +1092,7 @@ async function showDetail(id){
     const {data:nw,error:ne}=await db.rpc('live_get_moderator_next_item',{p_session_id:id});
     if(!ne)nextWord=nw||'';
    }
-   host.innerHTML=`${['active','paused'].includes(s.status)?`<div class="moderator-live-panel"><div class="moderator-live-top"><div class="moderator-live-metric"><span>ČASOMIERA</span><strong class="moderator-timer" data-timer data-deadline="${s.item_deadline_at||''}" data-paused="${s.status==='paused'?remaining:''}">${timerText}</strong></div><div class="moderator-word-pair"><div class="moderator-live-metric"><span>SLOVO</span><strong class="moderator-card-number" data-card-number>${String(s.current_item_no).padStart(2,'0')}/15</strong></div><div class="moderator-live-metric moderator-placed-metric"><span>ZARADILO</span><strong><span data-placed-count>${placedCount}</span>/<span data-active-count>${activePlayers.length}</span></strong></div></div><div class="moderator-live-summary"><span class="moderator-next-inline">NASLEDUJE: <strong data-next-item>${escapeHtml(nextWord|| (Number(s.current_item_no)>=15?'Koniec hry':'—'))}</strong></span></div></div><div class="progress-controls">${s.status==='active'?`<button class="btn deck-control" data-pause>Pauza</button>`:''}${s.status==='paused'?`<button class="btn deck-control" data-resume>Pokračovať</button>`:''}<button class="btn deck-control" data-adjust="60">+60 s</button><button class="btn deck-control" data-adjust="-60">−60 s</button><button class="btn deck-control" data-reload title="Obnoviť stránku">Obnoviť</button><button class="btn deck-control" data-next ${allPlaced&&s.status==='active'?'':'disabled'}>Ďalšie slovo</button></div></div><div class="current-item" data-current-item>${escapeHtml(currentItem||'Načítavam kartu…')}</div>`:''}<div class="players" data-player-list></div><div class="muted" data-session-status>Stav: ${statusName[s.status]}</div>${['lobby','active','paused'].includes(s.status)?`<div class="session-controls moderator-cancel-row"><button class="btn room-action cancel-action" data-cancel>Zrušiť hru</button></div>`:''}`;
+   host.innerHTML=`${['active','paused'].includes(s.status)?`<div class="moderator-live-panel"><div class="moderator-live-top"><div class="moderator-live-metric"><span>ČASOMIERA</span><strong class="moderator-timer" data-timer data-deadline="${s.item_deadline_at||''}" data-paused="${s.status==='paused'?remaining:''}">${timerText}</strong></div><div class="moderator-live-metric"><span>SLOVO</span><strong class="moderator-card-number" data-card-number>${String(s.current_item_no).padStart(2,'0')}/15</strong></div><div class="moderator-live-metric moderator-placed-metric"><span>ZARADILO</span><strong><span data-placed-count>${placedCount}</span>/<span data-active-count>${activePlayers.length}</span></strong></div><div class="moderator-live-metric moderator-next-metric"><span>NASLEDUJE</span><strong data-next-item>${escapeHtml(nextWord|| (Number(s.current_item_no)>=15?'Koniec hry':'—'))}</strong></div></div><div class="progress-controls">${s.status==='active'?`<button class="btn deck-control" data-pause>Pauza</button>`:''}${s.status==='paused'?`<button class="btn deck-control" data-resume>Pokračovať</button>`:''}<button class="btn deck-control" data-adjust="60">+60 s</button><button class="btn deck-control" data-adjust="-60">−60 s</button><button class="btn deck-control" data-reload title="Obnoviť stránku">Obnoviť</button><button class="btn deck-control" data-next ${allPlaced&&s.status==='active'?'':'disabled'}>Ďalšie slovo</button></div></div><div class="current-item" data-current-item>${escapeHtml(currentItem||'Načítavam kartu…')}</div>`:''}<div class="players" data-player-list></div>${['lobby','active','paused'].includes(s.status)?`<div class="session-controls moderator-cancel-row"><button class="btn room-action cancel-action" data-cancel>Zrušiť hru</button></div>`:''}`;
    host.querySelector('[data-pause]')?.addEventListener('click',()=>runAction('live_pause_session',{p_session_id:id},'Hra pozastavená.'));
    host.querySelector('[data-resume]')?.addEventListener('click',()=>runAction('live_resume_session',{p_session_id:id},'Hra pokračuje.'));
    host.querySelectorAll('[data-adjust]').forEach(b=>b.onclick=()=>runAction('live_adjust_time',{p_session_id:id,p_delta_seconds:Number(b.dataset.adjust)},'Čas upravený.'));
@@ -1865,6 +1865,35 @@ button.primary, .primary-btn {
 }
 </style>
 
+
+<style id="ranknight-admin-v5-metrics">
+#moderatorPanel #app .moderator-live-top{
+ display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ align-items:start!important;
+ gap:12px!important;
+}
+#moderatorPanel #app .moderator-live-metric{
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+ gap:3px!important;min-width:0!important;
+}
+#moderatorPanel #app .moderator-live-metric>span{
+ display:block!important;font:700 10px var(--font-premium)!important;
+ letter-spacing:.055em!important;line-height:1.2!important;color:#8b6749!important;
+}
+#moderatorPanel #app .moderator-live-metric>strong,
+#moderatorPanel #app .moderator-live-metric .moderator-timer,
+#moderatorPanel #app .moderator-live-metric .moderator-card-number,
+#moderatorPanel #app .moderator-live-metric [data-next-item]{
+ display:block!important;font:700 14px var(--font-dynamic)!important;
+ line-height:1.25!important;color:#8f2548!important;
+ white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+ max-width:100%!important;
+}
+@media(max-width:520px){
+ #moderatorPanel #app .moderator-live-top{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px 12px!important}
+}
+</style>
 </body>
 </html>
 
