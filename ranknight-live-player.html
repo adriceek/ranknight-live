@@ -418,6 +418,91 @@ body{
   }
 </style>
 
+
+<style id="ranknight-live-width-and-player-tabs">
+  /* LIVE only: the cream join block matches Ranknight Online's 760px width. */
+  #joinView > .join-panel{
+    width:min(760px,100%)!important;
+    max-width:760px!important;
+  }
+
+  /* Player navigation: compact segmented menu inspired by Online,
+     using the moderator interface's copper/orange palette. */
+  #joinView .player-home-top{
+    width:min(100%,720px)!important;
+    max-width:720px!important;
+    margin:22px auto 14px!important;
+    padding:6px!important;
+    display:flex!important;
+    align-items:center!important;
+    gap:10px!important;
+    border:1px solid rgba(135,80,43,.22)!important;
+    border-radius:17px!important;
+    background:linear-gradient(180deg,#F9F0E7 0%,#F2E3D4 100%)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 4px 12px rgba(111,65,31,.08)!important;
+  }
+  #joinView .player-nav{
+    flex:1 1 auto!important;
+    min-width:0!important;
+    display:grid!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:6px!important;
+    padding:0!important;
+    border:0!important;
+    background:transparent!important;
+  }
+  #joinView .player-nav .btn{
+    min-width:0!important;
+    min-height:36px!important;
+    margin:0!important;
+    padding:8px 7px!important;
+    border:1px solid rgba(135,80,43,.16)!important;
+    border-radius:999px!important;
+    background:linear-gradient(180deg,#FFF9F3 0%,#F5E9DE 100%)!important;
+    color:#7E3D2B!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9)!important;
+    font-family:var(--font-premium)!important;
+    font-size:9px!important;
+    font-weight:700!important;
+    line-height:1.15!important;
+    white-space:normal!important;
+  }
+  #joinView .player-nav #profileNavBtn{
+    background:linear-gradient(110deg,#C9823E 0%,#CD853F 65%,#B96D35 100%)!important;
+    border-color:rgba(135,80,43,.32)!important;
+    color:#fff!important;
+    box-shadow:0 3px 8px rgba(135,80,43,.16),inset 0 1px 0 rgba(255,255,255,.22)!important;
+  }
+  #joinView .player-nav .btn:hover{
+    filter:brightness(1.035)!important;
+    transform:translateY(-1px);
+  }
+  #joinView .player-account-summary{
+    flex:0 0 auto!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:flex-end!important;
+    justify-content:center!important;
+    padding:0 9px 0 2px!important;
+    color:#75472F!important;
+    font-size:8px!important;
+    line-height:1.3!important;
+    text-align:right!important;
+    white-space:nowrap!important;
+  }
+  #joinView .player-account-summary strong{
+    color:#542B20!important;
+    font-family:var(--font-dynamic)!important;
+    font-size:11px!important;
+    font-weight:700!important;
+  }
+  @media(max-width:620px){
+    #joinView .player-home-top{flex-direction:column!important;align-items:stretch!important}
+    #joinView .player-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+    #joinView .player-account-summary{align-items:center!important;text-align:center!important;padding:4px 0 2px!important}
+  }
+</style>
+
 </head>
 <body>
 <div class="wrap">
