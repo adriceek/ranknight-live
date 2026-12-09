@@ -503,6 +503,182 @@ body{
   }
 </style>
 
+
+<style id="ranknight-live-player-menu-refinement">
+  /* More breathing room below the join action */
+  #joinView .player-home-top{
+    margin-top:34px!important;
+  }
+
+  /* Orange, uppercase premium-style player menu.
+     Keep the logged-in-player summary exactly as it is. */
+  #joinView .player-nav{
+    gap:7px!important;
+  }
+  #joinView .player-nav .btn{
+    position:relative!important;
+    min-height:40px!important;
+    padding:10px 12px!important;
+    border:1px solid rgba(135,80,43,.34)!important;
+    border-radius:999px!important;
+    background:linear-gradient(110deg,#D99A57 0%,#CD853F 58%,#BD7535 100%)!important;
+    color:#fff!important;
+    box-shadow:0 3px 8px rgba(111,65,31,.14),inset 0 1px 0 rgba(255,255,255,.25)!important;
+    font-family:var(--font-premium)!important;
+    font-size:9px!important;
+    font-weight:800!important;
+    letter-spacing:.035em!important;
+    text-transform:uppercase!important;
+    transition:transform .18s ease,filter .18s ease,box-shadow .18s ease!important;
+  }
+  #joinView .player-nav .btn:hover,
+  #joinView .player-nav .btn:focus-visible{
+    transform:translateY(-2px)!important;
+    filter:brightness(1.09)!important;
+    box-shadow:0 6px 13px rgba(111,65,31,.24),inset 0 1px 0 rgba(255,255,255,.32)!important;
+    outline:none!important;
+  }
+  #joinView .player-nav .btn:active{
+    transform:translateY(0)!important;
+  }
+  /* Pictograms appear on hover/focus only. */
+  #joinView #profileNavBtn:hover::before,
+  #joinView #profileNavBtn:focus-visible::before{content:"♙";}
+  #joinView #gamesNavBtn:hover::before,
+  #joinView #gamesNavBtn:focus-visible::before{content:"▥";}
+  #joinView #badgesNavBtn:hover::before,
+  #joinView #badgesNavBtn:focus-visible::before{content:"⚔";}
+  #joinView #logoutBtn:hover::before,
+  #joinView #logoutBtn:focus-visible::before{content:"⇥";}
+  #joinView .player-nav .btn:hover::before,
+  #joinView .player-nav .btn:focus-visible::before{
+    display:inline-block;
+    margin-right:7px;
+    font-family:Arial,sans-serif;
+    font-size:14px;
+    line-height:0;
+    vertical-align:-1px;
+  }
+
+  /* Account panel matches the full player-menu strip width. */
+  #joinView .player-account-panels{
+    width:min(720px,100%)!important;
+    max-width:720px!important;
+    margin:26px auto 12px!important;
+  }
+  #joinView .player-info-card#profilePanel{
+    width:100%!important;
+    box-sizing:border-box!important;
+    padding:15px 17px!important;
+    border-radius:17px!important;
+    background:linear-gradient(110deg,#D99A57 0%,#CD853F 58%,#BD7535 100%)!important;
+    color:#542b20!important;
+  }
+
+  /* Each option stays on the left; its form opens in a right-hand column. */
+  #joinView .profile-accordions{
+    display:grid!important;
+    grid-template-columns:minmax(155px, .72fr) minmax(0,1.5fr)!important;
+    align-items:start!important;
+    gap:8px 12px!important;
+  }
+  #joinView .profile-accordion{
+    display:grid!important;
+    grid-template-columns:subgrid;
+    grid-column:1 / -1!important;
+    grid-template-columns:minmax(155px, .72fr) minmax(0,1.5fr)!important;
+    align-items:start!important;
+    gap:12px!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    overflow:visible!important;
+  }
+  #joinView .profile-accordion>summary{
+    grid-column:1!important;
+    align-self:start!important;
+    min-height:39px!important;
+    display:flex!important;
+    align-items:center!important;
+    box-sizing:border-box!important;
+    padding:10px 30px 10px 12px!important;
+    border:1px solid rgba(112,67,34,.2)!important;
+    border-radius:11px!important;
+    background:rgba(255,248,239,.94)!important;
+    color:#754321!important;
+    font-family:var(--font-premium)!important;
+    font-size:9px!important;
+    font-weight:800!important;
+    letter-spacing:.025em!important;
+    text-transform:uppercase!important;
+    transition:background .18s ease,transform .18s ease,box-shadow .18s ease!important;
+  }
+  #joinView .profile-accordion>summary:hover{
+    background:#fff!important;
+    transform:translateX(2px)!important;
+    box-shadow:0 3px 9px rgba(91,49,22,.12)!important;
+  }
+  #joinView .profile-accordion>summary::after{
+    content:"›"!important;
+    right:12px!important;
+    color:#A65F2B!important;
+    font-size:22px!important;
+    font-weight:500!important;
+    transition:transform .18s ease!important;
+  }
+  #joinView .profile-accordion[open]>summary{
+    background:#fff!important;
+    border-color:rgba(112,67,34,.36)!important;
+  }
+  #joinView .profile-accordion[open]>summary::after{
+    content:"‹"!important;
+    transform:translateY(-50%) rotate(180deg)!important;
+  }
+  #joinView .profile-accordion .profile-edit-form,
+  #joinView .profile-accordion .profile-danger-zone{
+    grid-column:2!important;
+    grid-row:1!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:11px 12px!important;
+    border:1px solid rgba(112,67,34,.15)!important;
+    border-radius:11px!important;
+    background:rgba(255,248,239,.92)!important;
+    box-shadow:0 3px 9px rgba(91,49,22,.07)!important;
+  }
+  #joinView .profile-accordion .profile-edit-form label{
+    color:#704326!important;
+    font-size:11px!important;
+  }
+  #joinView .profile-accordion .profile-edit-form input{
+    min-width:0!important;
+    box-sizing:border-box!important;
+  }
+  #joinView .profile-accordion .profile-edit-form .btn,
+  #joinView .profile-accordion .profile-danger-zone .btn{
+    min-height:35px!important;
+    padding:8px 12px!important;
+    font-size:9px!important;
+  }
+
+  @media(max-width:620px){
+    #joinView .player-home-top{margin-top:27px!important}
+    #joinView .player-account-panels{width:100%!important}
+    #joinView .profile-accordions{grid-template-columns:1fr!important}
+    #joinView .profile-accordion{
+      grid-template-columns:1fr!important;
+      gap:6px!important;
+    }
+    #joinView .profile-accordion>summary,
+    #joinView .profile-accordion .profile-edit-form,
+    #joinView .profile-accordion .profile-danger-zone{
+      grid-column:1!important;
+    }
+    #joinView .profile-accordion .profile-edit-form,
+    #joinView .profile-accordion .profile-danger-zone{grid-row:auto!important}
+  }
+</style>
+
 </head>
 <body>
 <div class="wrap">
