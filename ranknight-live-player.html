@@ -541,24 +541,6 @@ body{
   #joinView .player-nav .btn:active{
     transform:translateY(0)!important;
   }
-  /* Pictograms appear on hover/focus only. */
-  #joinView #profileNavBtn:hover::before,
-  #joinView #profileNavBtn:focus-visible::before{content:"♙";}
-  #joinView #gamesNavBtn:hover::before,
-  #joinView #gamesNavBtn:focus-visible::before{content:"▥";}
-  #joinView #badgesNavBtn:hover::before,
-  #joinView #badgesNavBtn:focus-visible::before{content:"⚔";}
-  #joinView #logoutBtn:hover::before,
-  #joinView #logoutBtn:focus-visible::before{content:"⇥";}
-  #joinView .player-nav .btn:hover::before,
-  #joinView .player-nav .btn:focus-visible::before{
-    display:inline-block;
-    margin-right:7px;
-    font-family:Arial,sans-serif;
-    font-size:14px;
-    line-height:0;
-    vertical-align:-1px;
-  }
 
   /* Account panel matches the full player-menu strip width. */
   #joinView .player-account-panels{
@@ -811,6 +793,113 @@ body{
   }
 </style>
 
+
+<style id="ranknight-live-player-copy-admin-tabs-exact">
+  #joinView #accountGreeting{
+    display:block!important;
+    width:min(760px,100%)!important;
+    box-sizing:border-box!important;
+    margin:20px auto 16px!important;
+    padding:0 12px!important;
+    color:#390d1b!important;
+    text-align:center!important;
+    font:400 12px/1.55 var(--font-regular)!important;
+  }
+  #joinView #accountGreeting .greeting-dynamic{
+    color:#390d1b!important;
+    font-family:var(--font-dynamic)!important;
+    font-weight:800!important;
+  }
+
+  /* Copied from .moderator-tabs and .tab-btn in ranknight-live-admin. */
+  #joinView .player-home-top{
+    width:min(760px,100%)!important;
+    max-width:760px!important;
+    box-sizing:border-box!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:10px!important;
+    margin:0 auto 14px!important;
+    padding:5px!important;
+    background:rgba(255,255,255,.10)!important;
+    border:1px solid rgba(214,173,78,.28)!important;
+    border-radius:13px!important;
+    backdrop-filter:blur(8px)!important;
+  }
+  #joinView .player-nav{
+    flex:1 1 auto!important;
+    min-width:0!important;
+    display:grid!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:5px!important;
+    padding:0!important;
+    margin:0!important;
+    background:transparent!important;
+    border:0!important;
+  }
+  #joinView .player-nav .btn{
+    position:relative!important;
+    overflow:hidden!important;
+    border:0!important;
+    border-radius:9px!important;
+    padding:13px 10px!important;
+    background:transparent!important;
+    color:#f5e9d0!important;
+    font:800 11px var(--font-premium)!important;
+    letter-spacing:.07em!important;
+    text-transform:uppercase!important;
+    cursor:pointer!important;
+    box-shadow:none!important;
+    transition:background .2s,color .2s,transform .2s!important;
+  }
+  #joinView .player-nav .btn:hover{
+    background:rgba(169,109,67,.22)!important;
+    color:#fff!important;
+    transform:translateY(-1px)!important;
+  }
+  #joinView .player-nav .btn.active{
+    background:linear-gradient(135deg,#a96d43,#87502b 55%,#633719)!important;
+    color:#fff!important;
+    box-shadow:0 5px 14px rgba(0,0,0,.16)!important;
+  }
+  #joinView .player-account-summary{
+    flex:0 0 auto!important;
+    margin-left:2px!important;
+  }
+  @media(max-width:620px){
+    #joinView .player-home-top{align-items:stretch!important;flex-direction:column!important}
+    #joinView .player-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+    #joinView .player-account-summary{align-items:center!important;text-align:center!important;padding:4px 0!important}
+    #joinView #accountGreeting{margin:16px auto 13px!important;font-size:11px!important}
+  }
+</style>
+
+
+<style id="ranknight-live-player-hover-pictograms">
+  #joinView .player-nav .btn{gap:7px!important}
+  #joinView .player-nav .player-menu-icon{
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:0!important;
+    max-width:0!important;
+    overflow:hidden!important;
+    opacity:0!important;
+    transform:translateX(-5px) scale(.8)!important;
+    font:700 16px/1 Arial,sans-serif!important;
+    color:#f1d98c!important;
+    transition:width .2s ease,max-width .2s ease,opacity .2s ease,transform .2s ease!important;
+  }
+  #joinView .player-nav .btn:hover .player-menu-icon,
+  #joinView .player-nav .btn:focus-visible .player-menu-icon{
+    width:19px!important;
+    max-width:19px!important;
+    opacity:1!important;
+    transform:translateX(0) scale(1)!important;
+  }
+</style>
+
 </head>
 <body>
 <div class="wrap">
@@ -872,10 +961,10 @@ body{
     <p class="account-greeting" id="accountGreeting">Vitaj späť —, rankovanie vecí Ti zatiaľ zabralo 00 hodín, 00 minút a 00 sekúnd čistého času.</p>
     <header class="top player-home-top" id="playerHomeTop">
   <nav class="player-nav" aria-label="Hráčske menu">
-    <button id="profileNavBtn" class="btn secondary" type="button">Profil</button>
-    <button id="gamesNavBtn" class="btn secondary" type="button">Moje hry</button>
-    <button id="badgesNavBtn" class="btn secondary" type="button">Odznaky</button>
-    <button id="logoutBtn" class="btn secondary hidden" type="button">Odhlásiť sa</button>
+    <button id="profileNavBtn" class="btn secondary" type="button"><span class="player-menu-icon" aria-hidden="true">♙</span><span>Profil</span></button>
+    <button id="gamesNavBtn" class="btn secondary" type="button"><span class="player-menu-icon" aria-hidden="true">▥</span><span>Moje hry</span></button>
+    <button id="badgesNavBtn" class="btn secondary" type="button"><span class="player-menu-icon" aria-hidden="true">⚔</span><span>Odznaky</span></button>
+    <button id="logoutBtn" class="btn secondary hidden" type="button"><span class="player-menu-icon" aria-hidden="true">⇥</span><span>Odhlásiť sa</span></button>
   </nav>
   <div class="player-account-summary" id="playerAccountSummary">
     <span>PRIHLÁSENÝ HRÁČ</span><strong id="accountNickname">—</strong>
@@ -1045,10 +1134,35 @@ body{
     const remainingSeconds=seconds%60;
     return `${String(hours).padStart(2,"0")} hodín, ${String(minutes).padStart(2,"0")} minút a ${String(remainingSeconds).padStart(2,"0")} sekúnd`;
   }
+
+  function renderAccountGreeting(nick, totalSeconds){
+    const seconds=Math.max(0,Math.floor(Number(totalSeconds)||0));
+    const hours=String(Math.floor(seconds/3600)).padStart(2,"0");
+    const minutes=String(Math.floor((seconds%3600)/60)).padStart(2,"0");
+    const secs=String(seconds%60).padStart(2,"0");
+    const el=$("accountGreeting");
+    el.replaceChildren();
+    const add=(value,cls)=>{
+      const node=document.createElement(cls?"span":"span");
+      if(cls) node.className=cls;
+      node.textContent=value;
+      el.append(node);
+    };
+    add("Vitaj späť ");
+    add(nick,"greeting-dynamic");
+    add(", rankovanie vecí Ti zatiaľ zabralo ");
+    add(hours,"greeting-dynamic");
+    add(" hodín, ");
+    add(minutes,"greeting-dynamic");
+    add(" minút a ");
+    add(secs,"greeting-dynamic");
+    add(" sekúnd čistého času.");
+  }
+
   async function refreshAccountSummary(){
     const nick=isGuest?guestNickname:(await loadProfile().catch(()=>null))?.nickname||"Hráč";
     $("accountNickname").textContent=nick;if($("newNickname")&&document.activeElement!==$("newNickname"))$("newNickname").value=nick;
-    if(isGuest){$("accountGreeting").textContent=`Vitaj späť ${nick}, rankovanie vecí Ti zatiaľ zabralo 00 hodín, 00 minút a 00 sekúnd čistého času.`;return;}
+    if(isGuest){renderAccountGreeting(nick,0);return;}
     const {data,error}=await db.rpc("live_get_my_profile_stats");
     if(error){
       $("accountGreeting").textContent=`Vitaj späť ${nick}, štatistiky čistého času sa nepodarilo načítať.`;
@@ -1056,9 +1170,16 @@ body{
       return;
     }
     const seconds=Number(data?.total_active_seconds??0);
-    $("accountGreeting").textContent=`Vitaj späť ${nick}, rankovanie vecí Ti zatiaľ zabralo ${formatRankingTime(seconds)} čistého času.`;
+    renderAccountGreeting(nick,seconds);
   }
-  $("profileNavBtn").addEventListener("click",async()=>{const p=$("profilePanel");p.hidden=!p.hidden;$("badgesPanel").hidden=true;if(!p.hidden){clearNotice("profileNotice");await refreshAccountSummary();}});
+
+  function setPlayerMenuActive(activeId){
+    ["profileNavBtn","gamesNavBtn","badgesNavBtn"].forEach(id=>{
+      $(id)?.classList.toggle("active",id===activeId);
+    });
+  }
+
+  $("profileNavBtn").addEventListener("click",async()=>{setPlayerMenuActive("profileNavBtn");const p=$("profilePanel");p.hidden=!p.hidden;$("badgesPanel").hidden=true;if(!p.hidden){clearNotice("profileNotice");await refreshAccountSummary();}});
   $("nicknameForm").addEventListener("submit",async e=>{e.preventDefault();clearNotice("profileNotice");if(isGuest){notice("profileNotice","Hosťovský profil nemá trvalé nastavenia účtu.","error");return;}const nickname=$("newNickname").value.trim();if(nickname.length<2||nickname.length>24){notice("profileNotice","Prezývka musí mať 2 až 24 znakov.","error");return;}const {data:{user}}=await db.auth.getUser();if(!user){notice("profileNotice","Prihlásenie vypršalo. Prihlás sa znova.","error");return;}const {error}=await db.rpc("live_update_my_nickname",{p_nickname:nickname});if(error){notice("profileNotice",errText(error),"error");return;}notice("profileNotice","Prezývka bola úspešne zmenená.","ok");await refreshAccountSummary();});
   $("passwordForm").addEventListener("submit",async e=>{e.preventDefault();clearNotice("profileNotice");if(isGuest){notice("profileNotice","Hosťovský profil nemá heslo.","error");return;}const password=$("newPassword").value,confirm=$("confirmNewPassword").value;if(password.length<8){notice("profileNotice","Heslo musí mať aspoň 8 znakov.","error");return;}if(password!==confirm){notice("profileNotice","Zadané heslá sa nezhodujú.","error");return;}const {error}=await db.auth.updateUser({password});if(error){notice("profileNotice",errText(error),"error");return;}$("passwordForm").reset();notice("profileNotice","Heslo bolo úspešne zmenené.","ok");});
   $("deleteProfileBtn").addEventListener("click",async()=>{
@@ -1089,8 +1210,8 @@ body{
       button.disabled=false;button.textContent="Odstrániť účet";
     }
   });
-  $("badgesNavBtn").addEventListener("click",()=>{const p=$("badgesPanel");p.hidden=!p.hidden;$("profilePanel").hidden=true;});
-  $("gamesNavBtn").addEventListener("click",async()=>{const host=$("historyContent");host.hidden=!host.hidden;if(!host.hidden)await loadMyHistory();});
+  $("badgesNavBtn").addEventListener("click",()=>setPlayerMenuActive("badgesNavBtn"));$("badgesNavBtn").addEventListener("click",()=>{const p=$("badgesPanel");p.hidden=!p.hidden;$("profilePanel").hidden=true;});
+  $("gamesNavBtn").addEventListener("click",()=>setPlayerMenuActive("gamesNavBtn"));$("gamesNavBtn").addEventListener("click",async()=>{const host=$("historyContent");host.hidden=!host.hidden;if(!host.hidden)await loadMyHistory();});
   const codeCells=[...document.querySelectorAll(".join-code-cell")];
   function syncJoinCode(){const code=codeCells.map(x=>x.value.toUpperCase()).join("");$("joinCode").value=code;}
   codeCells.forEach((cell,index)=>{
@@ -1231,3 +1352,4 @@ button.primary, .primary-btn {
 .player-live-panel .refresh-page-btn:hover{background:rgba(255,255,255,.72)!important;border-color:#b98727!important;transform:translateY(-1px)}
 @media(max-width:620px){.player-live-panel{grid-template-columns:1fr 1fr auto!important}.player-live-roster-metric{grid-column:1 / -1;grid-row:2}.player-live-panel .refresh-page-btn{grid-column:3;grid-row:1}}
 </style>
+
