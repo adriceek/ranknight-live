@@ -959,6 +959,62 @@ body{
   }
 </style>
 
+
+<style id="ranknight-live-player-full-button-watermark-icons">
+  #joinView .player-nav > .btn{
+    position:relative!important;
+    isolation:isolate!important;
+    overflow:hidden!important;
+  }
+  #joinView .player-nav > .btn > span:not(.player-menu-icon){
+    position:relative!important;
+    z-index:2!important;
+  }
+  #joinView .player-nav > .btn .player-menu-icon{
+    display:none!important;
+  }
+  #joinView #profileNavBtn::before,
+  #joinView #gamesNavBtn::before,
+  #joinView #badgesNavBtn::before,
+  #joinView #logoutBtn::before{
+    position:absolute!important;
+    inset:0!important;
+    z-index:1!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:auto!important;
+    height:auto!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    color:currentColor!important;
+    font-family:Arial,sans-serif!important;
+    font-size:30px!important;
+    font-weight:700!important;
+    line-height:1!important;
+    opacity:.15!important;
+    pointer-events:none!important;
+    transform:none!important;
+    transition:opacity .2s ease,font-size .2s ease!important;
+  }
+  #joinView #profileNavBtn::before{content:"♙"!important}
+  #joinView #gamesNavBtn::before{content:"▥"!important}
+  #joinView #badgesNavBtn::before{content:"⚔"!important}
+  #joinView #logoutBtn::before{content:"⇥"!important}
+  #joinView .player-nav > .btn:hover::before,
+  #joinView .player-nav > .btn:focus-visible::before{
+    opacity:.23!important;
+    font-size:34px!important;
+  }
+  #joinView .player-nav > .btn::after{
+    content:none!important;
+    display:none!important;
+  }
+</style>
+
 </head>
 <body>
 <div class="wrap">
