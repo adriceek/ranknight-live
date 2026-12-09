@@ -287,6 +287,87 @@ body{
   @media(max-width:680px){#joinView .player-account-panels{margin-top:20px}.account-greeting{font-size:11px}.profile-accordion>summary{font-size:10px;padding:11px 36px 11px 12px}}
 </style>
 
+
+<style id="ranknight-player-account-compact-orange">
+  /* Kompaktný hráčsky panel – úzky oranžový variant podľa moderátorského rozhrania */
+  #joinView .player-account-panels{
+    width:min(420px,100%)!important;
+    max-width:420px!important;
+    margin:22px auto 0!important;
+  }
+  #joinView .player-info-card#profilePanel{
+    padding:13px 14px!important;
+    border:1px solid rgba(255,255,255,.62)!important;
+    border-radius:15px!important;
+    background:linear-gradient(110deg,#D99A57 0%,#CD853F 56%,#BD7535 100%)!important;
+    color:#542b20!important;
+    box-shadow:0 5px 14px rgba(111,65,31,.13),inset 0 1px 0 rgba(255,255,255,.28)!important;
+  }
+  #joinView .account-greeting{
+    margin:0 0 10px!important;
+    color:#4f2d1b!important;
+    font-size:11px!important;
+    line-height:1.45!important;
+  }
+  #joinView .profile-accordions{gap:7px!important}
+  #joinView .profile-accordion{
+    border:1px solid rgba(112,67,34,.18)!important;
+    border-radius:10px!important;
+    background:rgba(255,248,239,.88)!important;
+    overflow:hidden!important;
+  }
+  #joinView .profile-accordion>summary{
+    padding:9px 34px 9px 11px!important;
+    color:#754321!important;
+    font-size:9px!important;
+    line-height:1.35!important;
+  }
+  #joinView .profile-accordion>summary::after{
+    right:11px!important;
+    color:#A65F2B!important;
+    font-size:15px!important;
+  }
+  #joinView .profile-accordion[open]>summary{
+    background:rgba(255,255,255,.58)!important;
+    border-bottom:1px solid rgba(112,55,22,.12)!important;
+  }
+  #joinView .profile-accordion .profile-edit-form{
+    margin:6px 9px!important;
+    padding:9px!important;
+  }
+  #joinView .profile-accordion .profile-edit-form label{
+    color:#704326!important;
+    font-size:11px!important;
+  }
+  #joinView .profile-accordion .profile-edit-form input{
+    padding:9px 10px!important;
+    font-size:12px!important;
+  }
+  #joinView .profile-accordion .profile-edit-form .btn{
+    min-height:36px!important;
+    padding:9px 14px!important;
+    font-size:9px!important;
+  }
+  #joinView .profile-accordion .profile-danger-zone{
+    margin:7px 9px!important;
+    padding:9px!important;
+    background:rgba(255,255,255,.68)!important;
+  }
+  #joinView .profile-accordion .profile-danger-zone p{
+    font-size:11px!important;
+    line-height:1.45!important;
+  }
+  #joinView .profile-delete-btn{
+    min-height:34px!important;
+    padding:8px 13px!important;
+    font-size:9px!important;
+  }
+  @media(max-width:680px){
+    #joinView .player-account-panels{width:min(390px,100%)!important;margin-top:18px!important}
+    #joinView .player-info-card#profilePanel{padding:12px!important}
+  }
+</style>
+
 </head>
 <body>
 <div class="wrap">
