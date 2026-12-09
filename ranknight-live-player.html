@@ -368,20 +368,60 @@ body{
   }
 </style>
 
+
+<style id="ranknight-player-nav-moved-below-join">
+  /* Navigácia hráča je súčasťou hlavného panelu, hneď pod tlačidlom Pripojiť sa. */
+  #joinView .player-home-top{
+    width:min(440px,100%)!important;
+    max-width:440px!important;
+    margin:22px auto 14px!important;
+    padding:10px 12px!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:10px!important;
+    border:1px solid rgba(255,255,255,.55)!important;
+    border-radius:15px!important;
+    background:linear-gradient(110deg,#D99A57 0%,#CD853F 58%,#BD7535 100%)!important;
+    box-shadow:0 5px 14px rgba(111,65,31,.14),inset 0 1px 0 rgba(255,255,255,.25)!important;
+  }
+  #joinView .player-nav{
+    display:flex!important;
+    flex-wrap:wrap!important;
+    justify-content:flex-start!important;
+    gap:5px!important;
+    padding:0!important;
+    border:0!important;
+    background:transparent!important;
+  }
+  #joinView .player-nav .btn{
+    min-height:34px!important;
+    padding:8px 11px!important;
+    font-size:9px!important;
+    border-radius:999px!important;
+  }
+  #joinView .player-account-summary{
+    flex:0 0 auto!important;
+    align-items:flex-end!important;
+    text-align:right!important;
+    color:#603719!important;
+    font-size:8px!important;
+  }
+  #joinView .player-account-summary strong{
+    color:#542b20!important;
+    font-size:11px!important;
+  }
+  @media(max-width:560px){
+    #joinView .player-home-top{flex-direction:column!important;align-items:stretch!important}
+    #joinView .player-nav{justify-content:center!important}
+    #joinView .player-account-summary{align-items:center!important;text-align:center!important}
+  }
+</style>
+
 </head>
 <body>
 <div class="wrap">
-<header class="top player-home-top" id="playerHomeTop">
-  <nav class="player-nav" aria-label="Hráčske menu">
-    <button id="profileNavBtn" class="btn secondary" type="button">Profil</button>
-    <button id="gamesNavBtn" class="btn secondary" type="button">Moje hry</button>
-    <button id="badgesNavBtn" class="btn secondary" type="button">Odznaky</button>
-    <button id="logoutBtn" class="btn secondary hidden" type="button">Odhlásiť sa</button>
-  </nav>
-  <div class="player-account-summary" id="playerAccountSummary">
-    <span>PRIHLÁSENÝ HRÁČ</span><strong id="accountNickname">—</strong>
-  </div>
-</header>
+
 
 <section id="authView" class="panel">
   <div class="hero">
@@ -436,6 +476,17 @@ body{
       <input id="joinCode" type="hidden" value="">
       <button class="btn join-submit" type="submit">Pripojiť sa</button>
     </form>
+    <header class="top player-home-top" id="playerHomeTop">
+  <nav class="player-nav" aria-label="Hráčske menu">
+    <button id="profileNavBtn" class="btn secondary" type="button">Profil</button>
+    <button id="gamesNavBtn" class="btn secondary" type="button">Moje hry</button>
+    <button id="badgesNavBtn" class="btn secondary" type="button">Odznaky</button>
+    <button id="logoutBtn" class="btn secondary hidden" type="button">Odhlásiť sa</button>
+  </nav>
+  <div class="player-account-summary" id="playerAccountSummary">
+    <span>PRIHLÁSENÝ HRÁČ</span><strong id="accountNickname">—</strong>
+  </div>
+</header>
     <div id="joinNotice" class="notice"></div>
     <div id="historyContent" class="history-content small" hidden></div>
 
