@@ -265,6 +265,27 @@ body{
 @media(max-width:380px){.join-code-cells{gap:5px}.join-code-cell{height:48px;font-size:18px!important}}
 </style>
 
+
+<style id="ranknight-player-account-layout-dec09">
+  #joinView{display:flex;flex-direction:column;gap:18px}
+  #joinView .join-panel{order:1}
+  #joinView .player-account-panels{order:2;width:min(920px,100%);margin:0 auto 18px}
+  .join-live-logo{display:block;width:min(100%,430px);height:auto;max-height:125px;object-fit:contain;margin:0 auto 18px}
+  .account-greeting{margin:0 0 16px!important;color:#553b2b;font:600 14px/1.65 var(--font-regular);text-align:left}
+  .account-greeting::first-letter{color:#B22222}
+  .profile-accordions{display:grid;gap:9px}
+  .profile-accordion{border:1px solid rgba(135,80,43,.22);border-radius:14px;background:rgba(255,255,255,.55);overflow:hidden}
+  .profile-accordion>summary{list-style:none;cursor:pointer;position:relative;padding:13px 42px 13px 16px;color:#17243A;font:700 11px var(--font-premium);letter-spacing:.01em}
+  .profile-accordion>summary::-webkit-details-marker{display:none}
+  .profile-accordion>summary::after{content:"＋";position:absolute;right:16px;top:50%;transform:translateY(-50%);font:700 18px var(--font-regular);color:#B22222}
+  .profile-accordion[open]>summary::after{content:"−"}
+  .profile-accordion[open]>summary{border-bottom:1px solid rgba(135,80,43,.14);background:rgba(255,255,255,.35)}
+  .profile-accordion .profile-edit-form{margin:12px;padding:14px;border:0;background:transparent;box-shadow:none}
+  .profile-accordion .profile-danger-zone{margin:12px;border:0;background:rgba(255,245,240,.78)}
+  .profile-accordion .profile-danger-zone p{margin:0 0 12px}
+  @media(max-width:680px){#joinView{gap:14px}.account-greeting{font-size:13px}.profile-accordion>summary{font-size:10px;padding:13px 38px 13px 13px}}
+</style>
+
 </head>
 <body>
 <div class="wrap">
@@ -320,36 +341,40 @@ body{
 <section id="joinView" class="hidden">
   <div class="player-account-panels">
     <div class="player-info-card profile-settings-card" id="profilePanel" hidden>
-      <strong>Profil hráča</strong>
-      <p>Prihlásený hráč: <b id="profileNickname">—</b></p>
-      <p>Čistý čas rankovania: <b id="profileRankingTime">Zatiaľ neevidovaný</b></p>
-      <div class="profile-edit-grid">
-        <form id="nicknameForm" class="profile-edit-form">
-          <h4>Zmena prezývky</h4>
-          <label for="newNickname">Nová prezývka</label>
-          <input id="newNickname" minlength="2" maxlength="24" autocomplete="nickname" required>
-          <button class="btn" type="submit">Uložiť prezývku</button>
-        </form>
-        <form id="passwordForm" class="profile-edit-form">
-          <h4>Zmena hesla</h4>
-          <label for="newPassword">Nové heslo</label>
-          <input id="newPassword" type="password" minlength="8" autocomplete="new-password" required>
-          <label for="confirmNewPassword">Potvrdiť nové heslo</label>
-          <input id="confirmNewPassword" type="password" minlength="8" autocomplete="new-password" required>
-          <button class="btn" type="submit">Zmeniť heslo</button>
-        </form>
+      <p class="account-greeting" id="accountGreeting">Vitaj späť —, rankovanie vecí Ti zatiaľ zabralo 00 hodín, 00 minút a 00 sekúnd čistého času.</p>
+      <div class="profile-accordions">
+        <details class="profile-accordion">
+          <summary>Zmena prezývky</summary>
+          <form id="nicknameForm" class="profile-edit-form">
+            <label for="newNickname">Nová prezývka</label>
+            <input id="newNickname" minlength="2" maxlength="24" autocomplete="nickname" required>
+            <button class="btn" type="submit">Uložiť prezývku</button>
+          </form>
+        </details>
+        <details class="profile-accordion">
+          <summary>Zmena hesla</summary>
+          <form id="passwordForm" class="profile-edit-form">
+            <label for="newPassword">Nové heslo</label>
+            <input id="newPassword" type="password" minlength="8" autocomplete="new-password" required>
+            <label for="confirmNewPassword">Potvrdiť nové heslo</label>
+            <input id="confirmNewPassword" type="password" minlength="8" autocomplete="new-password" required>
+            <button class="btn" type="submit">Zmeniť heslo</button>
+          </form>
+        </details>
+        <details class="profile-accordion profile-delete-accordion">
+          <summary>Odstránenie účtu</summary>
+          <div class="profile-danger-zone">
+            <p>Účet a osobné údaje budú trvalo odstránené. Výsledky už dokončených hier zostanú zachované anonymne pod menom „Odstránený hráč“. Túto akciu nie je možné vrátiť späť.</p>
+            <button id="deleteProfileBtn" class="btn profile-delete-btn" type="button">Odstrániť účet</button>
+          </div>
+        </details>
       </div>
       <div id="profileNotice" class="notice"></div>
-      <div class="profile-danger-zone">
-        <strong>Odstránenie účtu</strong>
-        <p>Účet a osobné údaje budú trvalo odstránené. Výsledky už dokončených hier zostanú zachované anonymne pod menom „Odstránený hráč“. Túto akciu nie je možné vrátiť späť.</p>
-        <button id="deleteProfileBtn" class="btn profile-delete-btn" type="button">Odstrániť účet</button>
-      </div>
     </div>
     <div class="player-info-card" id="badgesPanel" hidden><strong>Odznaky</strong><p>Prehľad získaných odznakov bude dostupný po sprístupnení odznakov v Ranknight Live.</p></div>
   </div>
   <div class="panel join-panel" style="width:min(760px,100%);max-width:760px;margin:auto">
-    <div class="join-brand-title">Ranknight</div>
+    <img class="join-live-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMTIxMSIgem9vbUFuZFBhbj0ibWFnbmlmeSIgdmlld0JveD0iMCAwIDkwOC4yNSAyNTYuNDk5OTkyIiBoZWlnaHQ9IjM0MiIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgbWVldCIgdmVyc2lvbj0iMS4wIj48ZGVmcz48Zy8+PGNsaXBQYXRoIGlkPSJjMzE2YTA4YmRkIj48cGF0aCBkPSJNIDUzLjc2NTYyNSA4Ny44MDA3ODEgTCAyNDAuOTI1NzgxIDg3LjgwMDc4MSBMIDI0MC45MjU3ODEgMTI4LjczODI4MSBMIDUzLjc2NTYyNSAxMjguNzM4MjgxIFogTSA1My43NjU2MjUgODcuODAwNzgxICIgY2xpcC1ydWxlPSJub256ZXJvIi8+PC9jbGlwUGF0aD48Y2xpcFBhdGggaWQ9ImVmYmQ2ZWUyNzMiPjxwYXRoIGQ9Ik0gMC43NjU2MjUgMC44MDA3ODEgTCAxODcuOTI1NzgxIDAuODAwNzgxIEwgMTg3LjkyNTc4MSA0MS43MzgyODEgTCAwLjc2NTYyNSA0MS43MzgyODEgWiBNIDAuNzY1NjI1IDAuODAwNzgxICIgY2xpcC1ydWxlPSJub256ZXJvIi8+PC9jbGlwUGF0aD48Y2xpcFBhdGggaWQ9IjhhNGE3OGE5YmEiPjxyZWN0IHg9IjAiIHdpZHRoPSIxODgiIHk9IjAiIGhlaWdodD0iNDIiLz48L2NsaXBQYXRoPjxjbGlwUGF0aCBpZD0iZDBlNDFkYTczMSI+PHBhdGggZD0iTSAzNDkuMzk4NDM4IDg3LjgwMDc4MSBMIDU1NC44MTY0MDYgODcuODAwNzgxIEwgNTU0LjgxNjQwNiAxMjguNzM4MjgxIEwgMzQ5LjM5ODQzOCAxMjguNzM4MjgxIFogTSAzNDkuMzk4NDM4IDg3LjgwMDc4MSAiIGNsaXAtcnVsZT0ibm9uemVybyIvPjwvY2xpcFBhdGg+PGNsaXBQYXRoIGlkPSI5MDgwNDBmMjM0Ij48cGF0aCBkPSJNIDAuMzk4NDM4IDAuODAwNzgxIEwgMjA1LjgxNjQwNiAwLjgwMDc4MSBMIDIwNS44MTY0MDYgNDEuNzM4MjgxIEwgMC4zOTg0MzggNDEuNzM4MjgxIFogTSAwLjM5ODQzOCAwLjgwMDc4MSAiIGNsaXAtcnVsZT0ibm9uemVybyIvPjwvY2xpcFBhdGg+PGNsaXBQYXRoIGlkPSIxYzk1ZGMxODgzIj48cmVjdCB4PSIwIiB3aWR0aD0iMjA2IiB5PSIwIiBoZWlnaHQ9IjQyIi8+PC9jbGlwUGF0aD48Y2xpcFBhdGggaWQ9IjRmMDUwMWViOWUiPjxwYXRoIGQ9Ik0gMjQwLjkyNTc4MSA4Ny44MDA3ODEgTCAzNDkuMzk4NDM4IDg3LjgwMDc4MSBMIDM0OS4zOTg0MzggMTI4LjczODI4MSBMIDI0MC45MjU3ODEgMTI4LjczODI4MSBaIE0gMjQwLjkyNTc4MSA4Ny44MDA3ODEgIiBjbGlwLXJ1bGU9Im5vbnplcm8iLz48L2NsaXBQYXRoPjxjbGlwUGF0aCBpZD0iOTEwNTUyOTU2YyI+PHBhdGggZD0iTSAwLjkyNTc4MSAwLjgwMDc4MSBMIDEwOS4zOTg0MzggMC44MDA3ODEgTCAxMDkuMzk4NDM4IDQxLjczODI4MSBMIDAuOTI1NzgxIDQxLjczODI4MSBaIE0gMC45MjU3ODEgMC44MDA3ODEgIiBjbGlwLXJ1bGU9Im5vbnplcm8iLz48L2NsaXBQYXRoPjxjbGlwUGF0aCBpZD0iNjVhMThlZjg5MiI+PHJlY3QgeD0iMCIgd2lkdGg9IjExMCIgeT0iMCIgaGVpZ2h0PSI0MiIvPjwvY2xpcFBhdGg+PGNsaXBQYXRoIGlkPSIxOGFmODEwZmMzIj48cGF0aCBkPSJNIDU1NC44MTY0MDYgODcuODAwNzgxIEwgNjk5LjA2MjUgODcuODAwNzgxIEwgNjk5LjA2MjUgMTI4LjczODI4MSBMIDU1NC44MTY0MDYgMTI4LjczODI4MSBaIE0gNTU0LjgxNjQwNiA4Ny44MDA3ODEgIiBjbGlwLXJ1bGU9Im5vbnplcm8iLz48L2NsaXBQYXRoPjxjbGlwUGF0aCBpZD0iMmQyMzM5ZDQwYiI+PHBhdGggZD0iTSAwLjgxNjQwNiAwLjgwMDc4MSBMIDE0NS4wNjI1IDAuODAwNzgxIEwgMTQ1LjA2MjUgNDEuNzM4MjgxIEwgMC44MTY0MDYgNDEuNzM4MjgxIFogTSAwLjgxNjQwNiAwLjgwMDc4MSAiIGNsaXAtcnVsZT0ibm9uemVybyIvPjwvY2xpcFBhdGg+PGNsaXBQYXRoIGlkPSJmNWY3YmUyN2I2Ij48cmVjdCB4PSIwIiB3aWR0aD0iMTQ2IiB5PSIwIiBoZWlnaHQ9IjQyIi8+PC9jbGlwUGF0aD48Y2xpcFBhdGggaWQ9IjgyZTUyYWE4YTciPjxwYXRoIGQ9Ik0gNjk5LjA2MjUgODcuODAwNzgxIEwgODc2LjA4OTg0NCA4Ny44MDA3ODEgTCA4NzYuMDg5ODQ0IDEyOC43MzgyODEgTCA2OTkuMDYyNSAxMjguNzM4MjgxIFogTSA2OTkuMDYyNSA4Ny44MDA3ODEgIiBjbGlwLXJ1bGU9Im5vbnplcm8iLz48L2NsaXBQYXRoPjxjbGlwUGF0aCBpZD0iMzkwZGU4OWE5ZSI+PHBhdGggZD0iTSAwLjA2MjUgMC44MDA3ODEgTCAxNzcuMDg5ODQ0IDAuODAwNzgxIEwgMTc3LjA4OTg0NCA0MS43MzgyODEgTCAwLjA2MjUgNDEuNzM4MjgxIFogTSAwLjA2MjUgMC44MDA3ODEgIiBjbGlwLXJ1bGU9Im5vbnplcm8iLz48L2NsaXBQYXRoPjxjbGlwUGF0aCBpZD0iYjY1ZTY1M2VlYyI+PHJlY3QgeD0iMCIgd2lkdGg9IjE3OCIgeT0iMCIgaGVpZ2h0PSI0MiIvPjwvY2xpcFBhdGg+PGNsaXBQYXRoIGlkPSI4YTAxYWQ1NDgzIj48cGF0aCBkPSJNIDcwNy42NTIzNDQgMTEyLjM3MTA5NCBMIDc1OC4yNDIxODggMTEyLjM3MTA5NCBMIDc1OC4yNDIxODggMTMyLjM0Mzc1IEwgNzA3LjY1MjM0NCAxMzIuMzQzNzUgWiBNIDcwNy42NTIzNDQgMTEyLjM3MTA5NCAiIGNsaXAtcnVsZT0ibm9uemVybyIvPjwvY2xpcFBhdGg+PGNsaXBQYXRoIGlkPSJlZGFjOTdhYTU4Ij48cGF0aCBkPSJNIDAuNjUyMzQ0IDAuMzcxMDk0IEwgNTEuMjQyMTg4IDAuMzcxMDk0IEwgNTEuMjQyMTg4IDIwLjM0Mzc1IEwgMC42NTIzNDQgMjAuMzQzNzUgWiBNIDAuNjUyMzQ0IDAuMzcxMDk0ICIgY2xpcC1ydWxlPSJub256ZXJvIi8+PC9jbGlwUGF0aD48Y2xpcFBhdGggaWQ9IjczYTEwN2U4ZjgiPjxyZWN0IHg9IjAiIHdpZHRoPSI1MiIgeT0iMCIgaGVpZ2h0PSIyMSIvPjwvY2xpcFBhdGg+PGNsaXBQYXRoIGlkPSI4NGY4YmI5ZjQwIj48cGF0aCBkPSJNIDE1My4xNzU3ODEgMTI4LjczODI4MSBMIDIwMy43NjU2MjUgMTI4LjczODI4MSBMIDIwMy43NjU2MjUgMTM1Ljk0OTIxOSBMIDE1My4xNzU3ODEgMTM1Ljk0OTIxOSBaIE0gMTUzLjE3NTc4MSAxMjguNzM4MjgxICIgY2xpcC1ydWxlPSJub256ZXJvIi8+PC9jbGlwUGF0aD48Y2xpcFBhdGggaWQ9IjljOGQyMzQwYzAiPjxwYXRoIGQ9Ik0gMC4xNzU3ODEgMC43MzgyODEgTCA1MC43NjU2MjUgMC43MzgyODEgTCA1MC43NjU2MjUgNy45NDkyMTkgTCAwLjE3NTc4MSA3Ljk0OTIxOSBaIE0gMC4xNzU3ODEgMC43MzgyODEgIiBjbGlwLXJ1bGU9Im5vbnplcm8iLz48L2NsaXBQYXRoPjxjbGlwUGF0aCBpZD0iZWM0MjIzNjg3OCI+PHJlY3QgeD0iMCIgd2lkdGg9IjUxIiB5PSIwIiBoZWlnaHQ9IjgiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjYzMxNmEwOGJkZCkiPjxnIHRyYW5zZm9ybT0ibWF0cml4KDEsIDAsIDAsIDEsIDUzLCA4NykiPjxnIGNsaXAtcGF0aD0idXJsKCM4YTRhNzhhOWJhKSI+PGcgY2xpcC1wYXRoPSJ1cmwoI2VmYmQ2ZWUyNzMpIj48cGF0aCBmaWxsPSIjZmY0OTdhIiBkPSJNIDAuNzY1NjI1IDAuODAwNzgxIEwgMTg3Ljg2MzI4MSAwLjgwMDc4MSBMIDE4Ny44NjMyODEgNDEuNzM4MjgxIEwgMC43NjU2MjUgNDEuNzM4MjgxIFogTSAwLjc2NTYyNSAwLjgwMDc4MSAiIGZpbGwtb3BhY2l0eT0iMSIgZmlsbC1ydWxlPSJub256ZXJvIi8+PC9nPjwvZz48L2c+PC9nPjxnIGNsaXAtcGF0aD0idXJsKCNkMGU0MWRhNzMxKSI+PGcgdHJhbnNmb3JtPSJtYXRyaXgoMSwgMCwgMCwgMSwgMzQ5LCA4NykiPjxnIGNsaXAtcGF0aD0idXJsKCMxYzk1ZGMxODgzKSI+PGcgY2xpcC1wYXRoPSJ1cmwoIzkwODA0MGYyMzQpIj48cGF0aCBmaWxsPSIjZmY5ODVlIiBkPSJNIDAuMzk4NDM4IDAuODAwNzgxIEwgMjA1Ljg4NjcxOSAwLjgwMDc4MSBMIDIwNS44ODY3MTkgNDEuNzM4MjgxIEwgMC4zOTg0MzggNDEuNzM4MjgxIFogTSAwLjM5ODQzOCAwLjgwMDc4MSAiIGZpbGwtb3BhY2l0eT0iMSIgZmlsbC1ydWxlPSJub256ZXJvIi8+PC9nPjwvZz48L2c+PC9nPjxnIGNsaXAtcGF0aD0idXJsKCM0ZjA1MDFlYjllKSI+PGcgdHJhbnNmb3JtPSJtYXRyaXgoMSwgMCwgMCwgMSwgMjQwLCA4NykiPjxnIGNsaXAtcGF0aD0idXJsKCM2NWExOGVmODkyKSI+PGcgY2xpcC1wYXRoPSJ1cmwoIzkxMDU1Mjk1NmMpIj48cGF0aCBmaWxsPSIjMTNlNmVkIiBkPSJNIDAuOTI1NzgxIDAuODAwNzgxIEwgMTA5LjM0NzY1NiAwLjgwMDc4MSBMIDEwOS4zNDc2NTYgNDEuNzM4MjgxIEwgMC45MjU3ODEgNDEuNzM4MjgxIFogTSAwLjkyNTc4MSAwLjgwMDc4MSAiIGZpbGwtb3BhY2l0eT0iMSIgZmlsbC1ydWxlPSJub256ZXJvIi8+PC9nPjwvZz48L2c+PC9nPjxnIGNsaXAtcGF0aD0idXJsKCMxOGFmODEwZmMzKSI+PGcgdHJhbnNmb3JtPSJtYXRyaXgoMSwgMCwgMCwgMSwgNTU0LCA4NykiPjxnIGNsaXAtcGF0aD0idXJsKCNmNWY3YmUyN2I2KSI+PGcgY2xpcC1wYXRoPSJ1cmwoIzJkMjMzOWQ0MGIpIj48cGF0aCBmaWxsPSIjODNmZmExIiBkPSJNIDAuODE2NDA2IDAuODAwNzgxIEwgMTQ1LjA1ODU5NCAwLjgwMDc4MSBMIDE0NS4wNTg1OTQgNDEuNzM4MjgxIEwgMC44MTY0MDYgNDEuNzM4MjgxIFogTSAwLjgxNjQwNiAwLjgwMDc4MSAiIGZpbGwtb3BhY2l0eT0iMSIgZmlsbC1ydWxlPSJub256ZXJvIi8+PC9nPjwvZz48L2c+PC9nPjxnIGNsaXAtcGF0aD0idXJsKCM4MmU1MmFhOGE3KSI+PGcgdHJhbnNmb3JtPSJtYXRyaXgoMSwgMCwgMCwgMSwgNjk5LCA4NykiPjxnIGNsaXAtcGF0aD0idXJsKCNiNjVlNjUzZWVjKSI+PGcgY2xpcC1wYXRoPSJ1cmwoIzM5MGRlODlhOWUpIj48cGF0aCBmaWxsPSIjYWRhNWVlIiBkPSJNIDAuMDYyNSAwLjgwMDc4MSBMIDE3Ny4wODU5MzggMC44MDA3ODEgTCAxNzcuMDg1OTM4IDQxLjczODI4MSBMIDAuMDYyNSA0MS43MzgyODEgWiBNIDAuMDYyNSAwLjgwMDc4MSAiIGZpbGwtb3BhY2l0eT0iMSIgZmlsbC1ydWxlPSJub256ZXJvIi8+PC9nPjwvZz48L2c+PC9nPjxnIGZpbGw9IiMwMDAwMDAiIGZpbGwtb3BhY2l0eT0iMSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjcuMTk5NDE4LCAxNjUuOTc5MDc4KSI+PGc+PHBhdGggZD0iTSAxMDUuNjA5Mzc1IC02OS4yOTY4NzUgQyAxMDUuNjA5Mzc1IC02My4xOTE0MDYgMTAzLjk2MDkzOCAtNTcuNjcxODc1IDEwMC42NzE4NzUgLTUyLjczNDM3NSBDIDk3LjM3ODkwNiAtNDcuNzk2ODc1IDkyLjU4MjAzMSAtNDQuMTY0MDYyIDg2LjI4MTI1IC00MS44NDM3NSBMIDEwOC41MTU2MjUgMCBMIDcyLjQ4NDM3NSAwIEwgNTQuNzY1NjI1IC0zNi40Njg3NSBMIDQyLjg1OTM3NSAtMzYuNDY4NzUgTCA0Mi44NTkzNzUgMCBMIDEwLjc1IDAgTCAxMC43NSAtOTkuOTM3NSBMIDcxLjkwNjI1IC05OS45Mzc1IEMgNzkuMDcwMzEyIC05OS45Mzc1IDg1LjE5NTMxMiAtOTguNTU0Njg4IDkwLjI4MTI1IC05NS43OTY4NzUgQyA5NS4zNjMyODEgLTkzLjAzNTE1NiA5OS4xODc1IC04OS4zMDQ2ODggMTAxLjc1IC04NC42MDkzNzUgQyAxMDQuMzIwMzEyIC03OS45MjE4NzUgMTA1LjYwOTM3NSAtNzQuODE2NDA2IDEwNS42MDkzNzUgLTY5LjI5Njg3NSBaIE0gNzIuOTIxODc1IC02Ny45ODQzNzUgQyA3Mi45MjE4NzUgLTcwLjU5NzY1NiA3Mi4wNDY4NzUgLTcyLjc3MzQzOCA3MC4yOTY4NzUgLTc0LjUxNTYyNSBDIDY4LjU1NDY4OCAtNzYuMjY1NjI1IDY2LjQyOTY4OCAtNzcuMTQwNjI1IDYzLjkyMTg3NSAtNzcuMTQwNjI1IEwgNDIuODU5Mzc1IC03Ny4xNDA2MjUgTCA0Mi44NTkzNzUgLTU4LjY4NzUgTCA2My45MjE4NzUgLTU4LjY4NzUgQyA2Ni40Mjk2ODggLTU4LjY4NzUgNjguNTU0Njg4IC01OS41ODIwMzEgNzAuMjk2ODc1IC02MS4zNzUgQyA3Mi4wNDY4NzUgLTYzLjE2NDA2MiA3Mi45MjE4NzUgLTY1LjM2NzE4OCA3Mi45MjE4NzUgLTY3Ljk4NDM3NSBaIE0gNzIuOTIxODc1IC02Ny45ODQzNzUgIi8+PC9nPjwvZz48L2c+PGcgZmlsbD0iIzAwMDAwMCIgZmlsbC1vcGFjaXR5PSIxIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjIuNzgxNDQxLCAxNjUuOTc5MDc4KSI+PGc+PHBhdGggZD0iTSA3Ny43MTg3NSAwIEwgNzMuNSAtMTQuMDkzNzUgTCAzOC41IC0xNC4wOTM3NSBMIDM0LjI4MTI1IDAgTCAxLjQ1MzEyNSAwIEwgMzcuOTIxODc1IC05OS45Mzc1IEwgNzUuMjUgLTk5LjkzNzUgTCAxMTEuNzAzMTI1IDAgWiBNIDQ1LjE3MTg3NSAtMzYuNDY4NzUgTCA2Ni44MjgxMjUgLTM2LjQ2ODc1IEwgNTYuMzU5Mzc1IC03Mi4wNDY4NzUgTCA1NS43ODEyNSAtNzIuMDQ2ODc1IFogTSA0NS4xNzE4NzUgLTM2LjQ2ODc1ICIvPjwvZz48L2c+PC9nPjxnIGZpbGw9IiMwMDAwMDAiIGZpbGwtb3BhY2l0eT0iMSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjE4LjM2MzQ2MywgMTY1Ljk3OTA3OCkiPjxnPjxwYXRoIGQ9Ik0gODIuMjE4NzUgMCBMIDQwLjIzNDM3NSAtNDguNTE1NjI1IEwgNDAuMjM0Mzc1IDAgTCAxMC43NSAwIEwgMTAuNzUgLTk5LjkzNzUgTCAzOC43ODEyNSAtOTkuOTM3NSBMIDgwLjc2NTYyNSAtNTAuNzAzMTI1IEwgODAuNzY1NjI1IC05OS45Mzc1IEwgMTEwLjI1IC05OS45Mzc1IEwgMTEwLjI1IDAgWiBNIDgyLjIxODc1IDAgIi8+PC9nPjwvZz48L2c+PGcgZmlsbD0iIzAwMDAwMCIgZmlsbC1vcGFjaXR5PSIxIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMjEuOTM0OTg0LCAxNjUuOTc5MDc4KSI+PGc+PHBhdGggZD0iTSA3OC40Mzc1IC05OS45Mzc1IEwgMTE4LjI1IC05OS45Mzc1IEwgODIuMzU5Mzc1IC01OC44MjgxMjUgTCAxMTguOTY4NzUgMCBMIDgxLjA2MjUgMCBMIDYwLjI4MTI1IC0zNi42MDkzNzUgTCA0Mi44NTkzNzUgLTIyLjM3NSBMIDQyLjg1OTM3NSAwIEwgMTAuNzUgMCBMIDEwLjc1IC05OS45Mzc1IEwgNDIuODU5Mzc1IC05OS45Mzc1IEwgNDIuODU5Mzc1IC01Ny4yMzQzNzUgWiBNIDc4LjQzNzUgLTk5LjkzNzUgIi8+PC9nPjwvZz48L2c+PGcgZmlsbD0iIzAwMDAwMCIgZmlsbC1vcGFjaXR5PSIxIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MjUuNTA2NTA1LCAxNjUuOTc5MDc4KSI+PGc+PHBhdGggZD0iTSA4Mi4yMTg3NSAwIEwgNDAuMjM0Mzc1IC00OC41MTU2MjUgTCA0MC4yMzQzNzUgMCBMIDEwLjc1IDAgTCAxMC43NSAtOTkuOTM3NSBMIDM4Ljc4MTI1IC05OS45Mzc1IEwgODAuNzY1NjI1IC01MC43MDMxMjUgTCA4MC43NjU2MjUgLTk5LjkzNzUgTCAxMTAuMjUgLTk5LjkzNzUgTCAxMTAuMjUgMCBaIE0gODIuMjE4NzUgMCAiLz48L2c+PC9nPjwvZz48ZyBmaWxsPSIjMDAwMDAwIiBmaWxsLW9wYWNpdHk9IjEiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUyOS4wNzgwMjYsIDE2NS45NzkwNzgpIj48Zz48cGF0aCBkPSJNIDEyLjIwMzEyNSAwIEwgMTIuMjAzMTI1IC05OS45Mzc1IEwgNDQuMzEyNSAtOTkuOTM3NSBMIDQ0LjMxMjUgMCBaIE0gMTIuMjAzMTI1IDAgIi8+PC9nPjwvZz48L2c+PGcgZmlsbD0iIzAwMDAwMCIgZmlsbC1vcGFjaXR5PSIxIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NjguMTUyNDU5LCAxNjUuOTc5MDc4KSI+PGc+PHBhdGggZD0iTSA2MS4wMTU2MjUgLTEwMS42ODc1IEMgNzAuNTk3NjU2IC0xMDEuNjg3NSA3OS4yMTA5MzggLTEwMC4yMzQzNzUgODYuODU5Mzc1IC05Ny4zMjgxMjUgQyA5NC41MTU2MjUgLTk0LjQyMTg3NSAxMDAuNTkzNzUgLTkwLjEzMjgxMiAxMDUuMDkzNzUgLTg0LjQ2ODc1IEMgMTA5LjYwMTU2MiAtNzguODAwNzgxIDExMS44NTkzNzUgLTcxLjg5ODQzOCAxMTEuODU5Mzc1IC02My43NjU2MjUgTCA4MS4yMDMxMjUgLTYzLjc2NTYyNSBDIDgxLjIwMzEyNSAtNjcuOTI5Njg4IDc5LjM1OTM3NSAtNzEuMjk2ODc1IDc1LjY3MTg3NSAtNzMuODU5Mzc1IEMgNzEuOTkyMTg4IC03Ni40Mjk2ODggNjcuNTM5MDYyIC03Ny43MTg3NSA2Mi4zMTI1IC03Ny43MTg3NSBDIDU0Ljc1NzgxMiAtNzcuNzE4NzUgNDkuMDQ2ODc1IC03NS43MDcwMzEgNDUuMTcxODc1IC03MS42ODc1IEMgNDEuMjk2ODc1IC02Ny42NjQwNjIgMzkuMzU5Mzc1IC02MS45NzY1NjIgMzkuMzU5Mzc1IC01NC42MjUgTCAzOS4zNTkzNzUgLTQ1LjMyODEyNSBDIDM5LjM1OTM3NSAtMzcuOTYwOTM4IDQxLjI5Njg3NSAtMzIuMjY5NTMxIDQ1LjE3MTg3NSAtMjguMjUgQyA0OS4wNDY4NzUgLTI0LjIyNjU2MiA1NC43NTc4MTIgLTIyLjIxODc1IDYyLjMxMjUgLTIyLjIxODc1IEMgNjcuNTM5MDYyIC0yMi4yMTg3NSA3MS45OTIxODggLTIzLjQ1MzEyNSA3NS42NzE4NzUgLTI1LjkyMTg3NSBDIDc5LjM1OTM3NSAtMjguMzk4NDM4IDgxLjIwMzEyNSAtMzEuNTcwMzEyIDgxLjIwMzEyNSAtMzUuNDM3NSBMIDU4LjU0Njg3NSAtMzUuNDM3NSBMIDU4LjU0Njg3NSAtNTUuNzgxMjUgTCAxMTEuODU5Mzc1IC01NS43ODEyNSBMIDExMS44NTkzNzUgMCBMIDk1LjI5Njg3NSAwIEwgOTIuMDkzNzUgLTkuODc1IEMgODIuOTg4MjgxIC0yLjEyNSA3MS4wNzgxMjUgMS43NSA1Ni4zNTkzNzUgMS43NSBDIDM5Ljc5Njg3NSAxLjc1IDI3LjM0NzY1NiAtMi41ODIwMzEgMTkuMDE1NjI1IC0xMS4yNSBDIDEwLjY5MTQwNiAtMTkuOTI1NzgxIDYuNTMxMjUgLTMyLjgzMjAzMSA2LjUzMTI1IC00OS45Njg3NSBDIDYuNTMxMjUgLTY2LjkxNDA2MiAxMS4yNSAtNzkuNzY5NTMxIDIwLjY4NzUgLTg4LjUzMTI1IEMgMzAuMTMyODEyIC05Ny4zMDA3ODEgNDMuNTc4MTI1IC0xMDEuNjg3NSA2MS4wMTU2MjUgLTEwMS42ODc1IFogTSA2MS4wMTU2MjUgLTEwMS42ODc1ICIvPjwvZz48L2c+PC9nPjxnIGZpbGw9IiMwMDAwMDAiIGZpbGwtb3BhY2l0eT0iMSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjcxLjcyMzk4LCAxNjUuOTc5MDc4KSI+PGc+PHBhdGggZD0iTSA3OC4xNTYyNSAwIEwgNzguMTU2MjUgLTM3LjkyMTg3NSBMIDQyLjg1OTM3NSAtMzcuOTIxODc1IEwgNDIuODU5Mzc1IDAgTCAxMC43NSAwIEwgMTAuNzUgLTk5LjkzNzUgTCA0Mi44NTkzNzUgLTk5LjkzNzUgTCA0Mi44NTkzNzUgLTYzLjQ4NDM3NSBMIDc4LjE1NjI1IC02My40ODQzNzUgTCA3OC4xNTYyNSAtOTkuOTM3NSBMIDExMC4yNSAtOTkuOTM3NSBMIDExMC4yNSAwIFogTSA3OC4xNTYyNSAwICIvPjwvZz48L2c+PC9nPjxnIGZpbGw9IiMwMDAwMDAiIGZpbGwtb3BhY2l0eT0iMSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzc1LjI5NTUwMiwgMTY1Ljk3OTA3OCkiPjxnPjxwYXRoIGQ9Ik0gNjguMjgxMjUgLTc0LjM3NSBMIDY4LjI4MTI1IDAgTCAzNi4xNzE4NzUgMCBMIDM2LjE3MTg3NSAtNzQuMzc1IEwgMy4zNDM3NSAtNzQuMzc1IEwgMy4zNDM3NSAtOTkuOTM3NSBMIDEwMC45NTMxMjUgLTk5LjkzNzUgTCAxMDAuOTUzMTI1IC03NC4zNzUgWiBNIDY4LjI4MTI1IC03NC4zNzUgIi8+PC9nPjwvZz48L2c+PGcgY2xpcC1wYXRoPSJ1cmwoIzhhMDFhZDU0ODMpIj48ZyB0cmFuc2Zvcm09Im1hdHJpeCgxLCAwLCAwLCAxLCA3MDcsIDExMikiPjxnIGNsaXAtcGF0aD0idXJsKCM3M2ExMDdlOGY4KSI+PGcgY2xpcC1wYXRoPSJ1cmwoI2VkYWM5N2FhNTgpIj48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNIDAuNjUyMzQ0IDAuMzcxMDk0IEwgNTEuMjA3MDMxIDAuMzcxMDk0IEwgNTEuMjA3MDMxIDIwLjM0Mzc1IEwgMC42NTIzNDQgMjAuMzQzNzUgWiBNIDAuNjUyMzQ0IDAuMzcxMDk0ICIgZmlsbC1vcGFjaXR5PSIxIiBmaWxsLXJ1bGU9Im5vbnplcm8iLz48L2c+PC9nPjwvZz48L2c+PGcgY2xpcC1wYXRoPSJ1cmwoIzg0ZjhiYjlmNDApIj48ZyB0cmFuc2Zvcm09Im1hdHJpeCgxLCAwLCAwLCAxLCAxNTMsIDEyOCkiPjxnIGNsaXAtcGF0aD0idXJsKCNlYzQyMjM2ODc4KSI+PGcgY2xpcC1wYXRoPSJ1cmwoIzljOGQyMzQwYzApIj48cGF0aCBmaWxsPSIjMDAwMDAwIiBkPSJNIDAuMTc1NzgxIDAuNzM4MjgxIEwgNTAuNzYxNzE5IDAuNzM4MjgxIEwgNTAuNzYxNzE5IDcuOTQ5MjE5IEwgMC4xNzU3ODEgNy45NDkyMTkgWiBNIDAuMTc1NzgxIDAuNzM4MjgxICIgZmlsbC1vcGFjaXR5PSIxIiBmaWxsLXJ1bGU9Im5vbnplcm8iLz48L2c+PC9nPjwvZz48L2c+PGcgZmlsbD0iI2ZmNDk3YSIgZmlsbC1vcGFjaXR5PSIxIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNDMuNzYxMTIzLCAyMjIuNDIxODA5KSI+PGc+PHBhdGggZD0iTSA1LjAxNTYyNSAtNDYuNjg3NSBMIDIwLjAxNTYyNSAtNDYuNjg3NSBMIDIwLjAxNTYyNSAtMTEuOTM3NSBMIDQzLjk2ODc1IC0xMS45Mzc1IEwgNDMuOTY4NzUgMCBMIDUuMDE1NjI1IDAgWiBNIDUuMDE1NjI1IC00Ni42ODc1ICIvPjwvZz48L2c+PC9nPjxnIGZpbGw9IiNmZjQ5N2EiIGZpbGwtb3BhY2l0eT0iMSI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDA0LjQ5NzQ5NSwgMjIyLjQyMTgwOSkiPjxnPjxwYXRoIGQ9Ik0gNS43MDMxMjUgMCBMIDUuNzAzMTI1IC00Ni42ODc1IEwgMjAuNzAzMTI1IC00Ni42ODc1IEwgMjAuNzAzMTI1IDAgWiBNIDUuNzAzMTI1IDAgIi8+PC9nPjwvZz48L2c+PGcgZmlsbD0iI2ZmNDk3YSIgZmlsbC1vcGFjaXR5PSIxIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NDYuMzY4ODAyLCAyMjIuNDIxODA5KSI+PGc+PHBhdGggZD0iTSAxNy43MTg3NSAwIEwgMS4xNTYyNSAtNDYuNjg3NSBMIDE3LjE3MTg3NSAtNDYuNjg3NSBMIDI2LjUzMTI1IC0xNS40Njg3NSBMIDI2Ljc5Njg3NSAtMTUuNDY4NzUgTCAzNi4yMzQzNzUgLTQ2LjY4NzUgTCA1MS41NzgxMjUgLTQ2LjY4NzUgTCAzNS4wNzgxMjUgMCBaIE0gMTcuNzE4NzUgMCAiLz48L2c+PC9nPjwvZz48ZyBmaWxsPSIjZmY0OTdhIiBmaWxsLW9wYWNpdHk9IjEiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUxNC42Mzc2MjgsIDIyMi40MjE4MDkpIj48Zz48cGF0aCBkPSJNIDUuMDE1NjI1IC00Ni42ODc1IEwgNDUuMzkwNjI1IC00Ni42ODc1IEwgNDUuMzkwNjI1IC0zNS40ODQzNzUgTCAyMC4wMTU2MjUgLTM1LjQ4NDM3NSBMIDIwLjAxNTYyNSAtMjkuMDQ2ODc1IEwgNDEuNzM0Mzc1IC0yOS4wNDY4NzUgTCA0MS43MzQzNzUgLTE4LjMyODEyNSBMIDIwLjAxNTYyNSAtMTguMzI4MTI1IEwgMjAuMDE1NjI1IC0xMS4yMDMxMjUgTCA0NS44NzUgLTExLjIwMzEyNSBMIDQ1Ljg3NSAwIEwgNS4wMTU2MjUgMCBaIE0gNS4wMTU2MjUgLTQ2LjY4NzUgIi8+PC9nPjwvZz48L2c+PC9zdmc+" alt="Ranknight Live logo">
     <p class="sub join-instruction">Zadaj kód miestnosti, ktorý ti poskytne moderátor.</p>
     <form id="joinForm">
       <div class="join-code-cells" id="joinCodeCells" aria-label="Šesťmiestny kód miestnosti">
@@ -486,26 +511,24 @@ body{
   async function endGuestSession(showAuth){endingGuestSession=true;isGuest=false;guestNickname="";localStorage.removeItem("ranknight_live_guest_nickname");await db.auth.signOut();endingGuestSession=false;if(showAuth){show("authView");notice("authNotice","Moderátor túto hru zrušil.");}}
   async function loadMyHistory(){const host=$("historyContent");host.textContent="Načítavam históriu…";const {data,error}=await db.rpc("live_get_my_history");if(error){host.textContent="Históriu sa nepodarilo načítať: "+errText(error);return;}if(!data.length){host.textContent="Zatiaľ nemáš žiadnu dokončenú hru.";return;}host.innerHTML="";data.forEach(g=>{const d=document.createElement("details");d.style.cssText="border:1px solid #eaddec;border-radius:12px;padding:10px;margin:9px 0;background:#fff";const sum=document.createElement("summary");sum.style.cursor="pointer";sum.textContent=g.set_name+" · "+new Date(g.completed_at).toLocaleDateString("sk-SK")+" · "+g.my_total_points+" bodov";d.append(sum);const h=document.createElement("h4");h.textContent="Moje umiestnenia";d.append(h);const ol=document.createElement("ol");(g.my_placements||[]).forEach(x=>{const li=document.createElement("li");li.textContent=x.item+" — "+x.points+" bodov";ol.append(li);});d.append(ol);const h2=document.createElement("h4");h2.textContent="Kolektívne poradie";d.append(h2);const all=document.createElement("ol");(g.overall||[]).forEach(x=>{const li=document.createElement("li");li.textContent=x.item+" — "+x.total_points+" bodov";all.append(li);});d.append(all);host.append(d);});}
   function formatRankingTime(totalSeconds){
-    const seconds=Math.max(0,Number(totalSeconds)||0);
-    if(seconds===0)return "0 minút";
+    const seconds=Math.max(0,Math.floor(Number(totalSeconds)||0));
     const hours=Math.floor(seconds/3600);
     const minutes=Math.floor((seconds%3600)/60);
-    if(hours===0)return `${minutes} min`;
-    if(minutes===0)return `${hours} h`;
-    return `${hours} h ${minutes} min`;
+    const remainingSeconds=seconds%60;
+    return `${String(hours).padStart(2,"0")} hodín, ${String(minutes).padStart(2,"0")} minút a ${String(remainingSeconds).padStart(2,"0")} sekúnd`;
   }
   async function refreshAccountSummary(){
     const nick=isGuest?guestNickname:(await loadProfile().catch(()=>null))?.nickname||"Hráč";
-    $("accountNickname").textContent=nick;$("profileNickname").textContent=nick;if($("newNickname")&&document.activeElement!==$("newNickname"))$("newNickname").value=nick;
-    if(isGuest){$("profileRankingTime").textContent="Hosťovské hry sa neevidujú";return;}
+    $("accountNickname").textContent=nick;if($("newNickname")&&document.activeElement!==$("newNickname"))$("newNickname").value=nick;
+    if(isGuest){$("accountGreeting").textContent=`Vitaj späť ${nick}, rankovanie vecí Ti zatiaľ zabralo 00 hodín, 00 minút a 00 sekúnd čistého času.`;return;}
     const {data,error}=await db.rpc("live_get_my_profile_stats");
     if(error){
-      $("profileRankingTime").textContent="Štatistiky sa nepodarilo načítať";
+      $("accountGreeting").textContent=`Vitaj späť ${nick}, štatistiky čistého času sa nepodarilo načítať.`;
       console.error("Načítanie štatistík profilu zlyhalo:",error);
       return;
     }
     const seconds=Number(data?.total_active_seconds??0);
-    $("profileRankingTime").textContent=seconds>0?formatRankingTime(seconds):"Zatiaľ neevidovaný";
+    $("accountGreeting").textContent=`Vitaj späť ${nick}, rankovanie vecí Ti zatiaľ zabralo ${formatRankingTime(seconds)} čistého času.`;
   }
   $("profileNavBtn").addEventListener("click",async()=>{const p=$("profilePanel");p.hidden=!p.hidden;$("badgesPanel").hidden=true;if(!p.hidden){clearNotice("profileNotice");await refreshAccountSummary();}});
   $("nicknameForm").addEventListener("submit",async e=>{e.preventDefault();clearNotice("profileNotice");if(isGuest){notice("profileNotice","Hosťovský profil nemá trvalé nastavenia účtu.","error");return;}const nickname=$("newNickname").value.trim();if(nickname.length<2||nickname.length>24){notice("profileNotice","Prezývka musí mať 2 až 24 znakov.","error");return;}const {data:{user}}=await db.auth.getUser();if(!user){notice("profileNotice","Prihlásenie vypršalo. Prihlás sa znova.","error");return;}const {error}=await db.rpc("live_update_my_nickname",{p_nickname:nickname});if(error){notice("profileNotice",errText(error),"error");return;}notice("profileNotice","Prezývka bola úspešne zmenená.","ok");await refreshAccountSummary();});
