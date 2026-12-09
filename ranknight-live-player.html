@@ -1067,6 +1067,60 @@ body{
   }
 </style>
 
+
+<style id="ranknight-live-player-symbols-golden-ratio">
+  /* Piktogramy navigácie: poloha v zlatom reze, 67 % transparentnosť. */
+  #joinView .player-nav > .btn{
+    position:relative!important;
+    isolation:isolate!important;
+    overflow:hidden!important;
+  }
+  #joinView .player-nav > .btn > span:not(.player-menu-icon){
+    position:relative!important;
+    z-index:2!important;
+  }
+  #joinView .player-nav > .btn::before{
+    position:absolute!important;
+    top:50%!important;
+    left:61.8%!important;
+    right:auto!important;
+    bottom:auto!important;
+    z-index:1!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:38px!important;
+    height:38px!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    color:#fff1cf!important;
+    font-family:Arial,sans-serif!important;
+    font-size:32px!important;
+    font-weight:700!important;
+    line-height:1!important;
+    opacity:.33!important;
+    pointer-events:none!important;
+    transform:translate(-50%,-50%) scale(1)!important;
+    transform-origin:center!important;
+    transition:opacity .2s ease,transform .2s ease!important;
+  }
+  #joinView #profileNavBtn::before{content:"♙"!important}
+  #joinView #gamesNavBtn::before{content:"▥"!important}
+  #joinView #badgesNavBtn::before{content:"⚔"!important}
+  #joinView #logoutBtn::before{content:"⇥"!important}
+  #joinView .player-nav > .btn:hover::before,
+  #joinView .player-nav > .btn:focus-visible::before{
+    opacity:.55!important;
+    transform:translate(-50%,-50%) scale(1.12)!important;
+  }
+  #joinView .player-nav > .btn .player-menu-icon{
+    display:none!important;
+  }
+</style>
+
 </head>
 <body>
 <div class="wrap">
