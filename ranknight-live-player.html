@@ -277,7 +277,6 @@ body{
   </nav>
   <div class="player-account-summary" id="playerAccountSummary">
     <span>PRIHLÁSENÝ HRÁČ</span><strong id="accountNickname">—</strong>
-    <small>ODOHRANÉ HRY <b id="accountGamesCount">0</b></small>
   </div>
 </header>
 
@@ -344,7 +343,7 @@ body{
       <div id="profileNotice" class="notice"></div>
       <div class="profile-danger-zone">
         <strong>Odstránenie profilu</strong>
-        <p>Trvalé vymazanie účtu a súvisiacich údajov. Túto operáciu bude možné zapnúť po overení databázových väzieb a nasadení zabezpečenej serverovej funkcie.</p>
+        <p>Trvalé vymazanie účtu a súvisiacich údajov bude dostupné po dokončení zabezpečenej serverovej funkcie. Tlačidlo zatiaľ zostáva vypnuté, aby nedošlo k neúplnému odstráneniu údajov.</p>
         <button id="deleteProfileBtn" class="btn profile-delete-btn" type="button" disabled>Vymazať profil</button>
       </div>
     </div>
@@ -487,12 +486,29 @@ body{
   }
   async function endGuestSession(showAuth){endingGuestSession=true;isGuest=false;guestNickname="";localStorage.removeItem("ranknight_live_guest_nickname");await db.auth.signOut();endingGuestSession=false;if(showAuth){show("authView");notice("authNotice","Moderátor túto hru zrušil.");}}
   async function loadMyHistory(){const host=$("historyContent");host.textContent="Načítavam históriu…";const {data,error}=await db.rpc("live_get_my_history");if(error){host.textContent="Históriu sa nepodarilo načítať: "+errText(error);return;}if(!data.length){host.textContent="Zatiaľ nemáš žiadnu dokončenú hru.";return;}host.innerHTML="";data.forEach(g=>{const d=document.createElement("details");d.style.cssText="border:1px solid #eaddec;border-radius:12px;padding:10px;margin:9px 0;background:#fff";const sum=document.createElement("summary");sum.style.cursor="pointer";sum.textContent=g.set_name+" · "+new Date(g.completed_at).toLocaleDateString("sk-SK")+" · "+g.my_total_points+" bodov";d.append(sum);const h=document.createElement("h4");h.textContent="Moje umiestnenia";d.append(h);const ol=document.createElement("ol");(g.my_placements||[]).forEach(x=>{const li=document.createElement("li");li.textContent=x.item+" — "+x.points+" bodov";ol.append(li);});d.append(ol);const h2=document.createElement("h4");h2.textContent="Kolektívne poradie";d.append(h2);const all=document.createElement("ol");(g.overall||[]).forEach(x=>{const li=document.createElement("li");li.textContent=x.item+" — "+x.total_points+" bodov";all.append(li);});d.append(all);host.append(d);});}
+  function formatRankingTime(totalSeconds){
+    const seconds=Math.max(0,Number(totalSeconds)||0);
+    if(seconds===0)return "0 minút";
+    const hours=Math.floor(seconds/3600);
+    const minutes=Math.floor((seconds%3600)/60);
+    if(hours===0)return `${minutes} min`;
+    if(minutes===0)return `${hours} h`;
+    return `${hours} h ${minutes} min`;
+  }
   async function refreshAccountSummary(){
     const nick=isGuest?guestNickname:(await loadProfile().catch(()=>null))?.nickname||"Hráč";
     $("accountNickname").textContent=nick;$("profileNickname").textContent=nick;if($("newNickname")&&document.activeElement!==$("newNickname"))$("newNickname").value=nick;
-    const {data,error}=await db.rpc("live_get_my_history");
-    const count=error?0:(data||[]).length;
-    $("accountGamesCount").textContent=String(count);$("profileGamesCount").textContent=String(count);
+    if(isGuest){$("profileGamesCount").textContent="0";$("profileRankingTime").textContent="Hosťovské hry sa neevidujú";return;}
+    const {data,error}=await db.rpc("live_get_my_profile_stats");
+    if(error){
+      $("profileGamesCount").textContent="—";
+      $("profileRankingTime").textContent="Štatistiky sa nepodarilo načítať";
+      console.error("Načítanie štatistík profilu zlyhalo:",error);
+      return;
+    }
+    $("profileGamesCount").textContent=String(data?.completed_games??0);
+    const seconds=Number(data?.total_active_seconds??0);
+    $("profileRankingTime").textContent=seconds>0?formatRankingTime(seconds):"Zatiaľ neevidovaný";
   }
   $("profileNavBtn").addEventListener("click",async()=>{const p=$("profilePanel");p.hidden=!p.hidden;$("badgesPanel").hidden=true;if(!p.hidden){clearNotice("profileNotice");await refreshAccountSummary();}});
   $("nicknameForm").addEventListener("submit",async e=>{e.preventDefault();clearNotice("profileNotice");if(isGuest){notice("profileNotice","Hosťovský profil nemá trvalé nastavenia účtu.","error");return;}const nickname=$("newNickname").value.trim();if(nickname.length<2||nickname.length>24){notice("profileNotice","Prezývka musí mať 2 až 24 znakov.","error");return;}const {data:{user}}=await db.auth.getUser();if(!user){notice("profileNotice","Prihlásenie vypršalo. Prihlás sa znova.","error");return;}const {error}=await db.from("live_profiles").update({nickname}).eq("user_id",user.id);if(error){notice("profileNotice",errText(error),"error");return;}notice("profileNotice","Prezývka bola úspešne zmenená.","ok");await refreshAccountSummary();});
