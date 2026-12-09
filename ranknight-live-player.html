@@ -1015,6 +1015,58 @@ body{
   }
 </style>
 
+
+<style id="ranknight-live-icons-right-corner-final">
+  #joinView .player-nav > .btn{
+    position:relative!important;
+    isolation:isolate!important;
+    overflow:hidden!important;
+  }
+  #joinView .player-nav > .btn::before{
+    position:absolute!important;
+    top:50%!important;
+    right:9px!important;
+    left:auto!important;
+    bottom:auto!important;
+    z-index:0!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:42px!important;
+    height:42px!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    color:currentColor!important;
+    font-family:Arial,sans-serif!important;
+    font-size:36px!important;
+    font-weight:700!important;
+    line-height:1!important;
+    opacity:.17!important;
+    pointer-events:none!important;
+    transform:translateY(-50%)!important;
+    transition:opacity .2s ease,font-size .2s ease!important;
+  }
+  #joinView #profileNavBtn::before{content:"♙"!important}
+  #joinView #gamesNavBtn::before{content:"▥"!important}
+  #joinView #badgesNavBtn::before{content:"⚔"!important}
+  #joinView #logoutBtn::before{content:"⇥"!important}
+  #joinView .player-nav > .btn:hover::before,
+  #joinView .player-nav > .btn:focus-visible::before{
+    opacity:.27!important;
+    font-size:39px!important;
+  }
+  #joinView .player-nav > .btn > span,
+  #joinView .player-nav > .btn{
+    text-shadow:none!important;
+  }
+  #joinView .player-nav > .btn .player-menu-icon{
+    display:none!important;
+  }
+</style>
+
 </head>
 <body>
 <div class="wrap">
