@@ -900,6 +900,65 @@ body{
   }
 </style>
 
+
+<style id="ranknight-live-player-admin-tabs-final-correction">
+  #joinView .player-home-top{
+    width:min(760px,100%)!important;max-width:760px!important;box-sizing:border-box!important;
+    display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;
+    margin:0 auto 14px!important;padding:3px!important;
+    background:rgba(205,133,63,.12)!important;border:1px solid rgba(205,133,63,.18)!important;
+    border-radius:13px!important;box-shadow:none!important;backdrop-filter:blur(8px)!important;
+  }
+  #joinView .player-nav{
+    flex:1 1 auto!important;min-width:0!important;display:grid!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important;
+    padding:0!important;margin:0!important;background:transparent!important;border:0!important;
+  }
+  #joinView .player-nav > .btn{
+    position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;
+    gap:0!important;min-width:0!important;min-height:36px!important;margin:0!important;padding:7px 8px!important;
+    overflow:hidden!important;border:1px solid rgba(135,80,43,.16)!important;border-radius:10px!important;
+    background:rgba(255,255,255,.42)!important;background-image:none!important;color:#8f2548!important;
+    font:600 10px var(--font-premium)!important;letter-spacing:.045em!important;text-transform:uppercase!important;
+    white-space:nowrap!important;box-shadow:none!important;filter:none!important;transform:none!important;
+    transition:background .2s,color .2s,transform .2s!important;
+  }
+  #joinView .player-nav > .btn:hover,#joinView .player-nav > .btn:focus-visible{
+    background:rgba(205,133,63,.14)!important;background-image:none!important;color:#8f2548!important;
+    transform:translateY(-1px)!important;box-shadow:none!important;outline:none!important;
+  }
+  #joinView .player-nav > .btn.active,#joinView .player-nav > #profileNavBtn{
+    background:#CD853F!important;background-image:none!important;color:#FFF8F1!important;
+    border-color:#CD853F!important;box-shadow:0 3px 9px rgba(111,65,31,.13)!important;
+  }
+  #joinView .player-nav > .btn.active:hover,#joinView .player-nav > #profileNavBtn:hover{
+    background:#CD853F!important;color:#fff!important;filter:brightness(1.04)!important;
+  }
+  /* Existing icon glyphs appear only on hover/focus, not as extra text. */
+  #joinView .player-nav .player-menu-icon{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;
+    width:0!important;max-width:0!important;margin-right:0!important;overflow:hidden!important;opacity:0!important;
+    transform:translateX(-4px)!important;color:currentColor!important;font:700 14px/1 Arial,sans-serif!important;
+    transition:width .18s ease,max-width .18s ease,margin .18s ease,opacity .18s ease,transform .18s ease!important;
+  }
+  #joinView .player-nav > .btn:hover .player-menu-icon,#joinView .player-nav > .btn:focus-visible .player-menu-icon{
+    width:16px!important;max-width:16px!important;margin-right:5px!important;opacity:1!important;transform:translateX(0)!important;
+  }
+  #joinView .player-account-summary{flex:0 0 auto!important;margin-left:2px!important}
+  #joinView #accountGreeting{color:#390d1b!important;font:400 12px/1.55 var(--font-regular)!important}
+  #joinView #accountGreeting .greeting-dynamic{color:#390d1b!important;font-family:var(--font-dynamic)!important;font-weight:800!important}
+  @media(max-width:620px){
+    #joinView .player-home-top{align-items:stretch!important;flex-direction:column!important}
+    #joinView .player-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+    #joinView .player-account-summary{align-items:center!important;text-align:center!important;padding:4px 0!important}
+  }
+</style>
+<style id="ranknight-live-player-remove-old-button-decoration">
+  #joinView .player-nav > .btn::before,#joinView .player-nav > .btn::after{
+    content:none!important;display:none!important;animation:none!important;background:none!important;box-shadow:none!important;
+  }
+</style>
+
 </head>
 <body>
 <div class="wrap">
