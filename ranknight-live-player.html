@@ -322,7 +322,6 @@ body{
     <div class="player-info-card profile-settings-card" id="profilePanel" hidden>
       <strong>Profil hráča</strong>
       <p>Prihlásený hráč: <b id="profileNickname">—</b></p>
-      <p>Odohrané hry: <b id="profileGamesCount">0</b></p>
       <p>Čistý čas rankovania: <b id="profileRankingTime">Zatiaľ neevidovaný</b></p>
       <div class="profile-edit-grid">
         <form id="nicknameForm" class="profile-edit-form">
@@ -342,9 +341,9 @@ body{
       </div>
       <div id="profileNotice" class="notice"></div>
       <div class="profile-danger-zone">
-        <strong>Odstránenie profilu</strong>
-        <p>Trvalé vymazanie účtu a súvisiacich údajov bude dostupné po dokončení zabezpečenej serverovej funkcie. Tlačidlo zatiaľ zostáva vypnuté, aby nedošlo k neúplnému odstráneniu údajov.</p>
-        <button id="deleteProfileBtn" class="btn profile-delete-btn" type="button" disabled>Vymazať profil</button>
+        <strong>Odstránenie účtu</strong>
+        <p>Účet a osobné údaje budú trvalo odstránené. Výsledky už dokončených hier zostanú zachované anonymne pod menom „Odstránený hráč“. Túto akciu nie je možné vrátiť späť.</p>
+        <button id="deleteProfileBtn" class="btn profile-delete-btn" type="button">Odstrániť účet</button>
       </div>
     </div>
     <div class="player-info-card" id="badgesPanel" hidden><strong>Odznaky</strong><p>Prehľad získaných odznakov bude dostupný po sprístupnení odznakov v Ranknight Live.</p></div>
@@ -498,21 +497,47 @@ body{
   async function refreshAccountSummary(){
     const nick=isGuest?guestNickname:(await loadProfile().catch(()=>null))?.nickname||"Hráč";
     $("accountNickname").textContent=nick;$("profileNickname").textContent=nick;if($("newNickname")&&document.activeElement!==$("newNickname"))$("newNickname").value=nick;
-    if(isGuest){$("profileGamesCount").textContent="0";$("profileRankingTime").textContent="Hosťovské hry sa neevidujú";return;}
+    if(isGuest){$("profileRankingTime").textContent="Hosťovské hry sa neevidujú";return;}
     const {data,error}=await db.rpc("live_get_my_profile_stats");
     if(error){
-      $("profileGamesCount").textContent="—";
       $("profileRankingTime").textContent="Štatistiky sa nepodarilo načítať";
       console.error("Načítanie štatistík profilu zlyhalo:",error);
       return;
     }
-    $("profileGamesCount").textContent=String(data?.completed_games??0);
     const seconds=Number(data?.total_active_seconds??0);
     $("profileRankingTime").textContent=seconds>0?formatRankingTime(seconds):"Zatiaľ neevidovaný";
   }
   $("profileNavBtn").addEventListener("click",async()=>{const p=$("profilePanel");p.hidden=!p.hidden;$("badgesPanel").hidden=true;if(!p.hidden){clearNotice("profileNotice");await refreshAccountSummary();}});
   $("nicknameForm").addEventListener("submit",async e=>{e.preventDefault();clearNotice("profileNotice");if(isGuest){notice("profileNotice","Hosťovský profil nemá trvalé nastavenia účtu.","error");return;}const nickname=$("newNickname").value.trim();if(nickname.length<2||nickname.length>24){notice("profileNotice","Prezývka musí mať 2 až 24 znakov.","error");return;}const {data:{user}}=await db.auth.getUser();if(!user){notice("profileNotice","Prihlásenie vypršalo. Prihlás sa znova.","error");return;}const {error}=await db.rpc("live_update_my_nickname",{p_nickname:nickname});if(error){notice("profileNotice",errText(error),"error");return;}notice("profileNotice","Prezývka bola úspešne zmenená.","ok");await refreshAccountSummary();});
   $("passwordForm").addEventListener("submit",async e=>{e.preventDefault();clearNotice("profileNotice");if(isGuest){notice("profileNotice","Hosťovský profil nemá heslo.","error");return;}const password=$("newPassword").value,confirm=$("confirmNewPassword").value;if(password.length<8){notice("profileNotice","Heslo musí mať aspoň 8 znakov.","error");return;}if(password!==confirm){notice("profileNotice","Zadané heslá sa nezhodujú.","error");return;}const {error}=await db.auth.updateUser({password});if(error){notice("profileNotice",errText(error),"error");return;}$("passwordForm").reset();notice("profileNotice","Heslo bolo úspešne zmenené.","ok");});
+  $("deleteProfileBtn").addEventListener("click",async()=>{
+    clearNotice("profileNotice");
+    if(isGuest){notice("profileNotice","Hosťovský účet nie je možné odstrániť týmto spôsobom.","error");return;}
+    const firstConfirm=window.confirm("Naozaj chceš trvalo odstrániť svoj účet? Výsledky dokončených hier zostanú anonymizované ako „Odstránený hráč“. Túto akciu nie je možné vrátiť späť.");
+    if(!firstConfirm)return;
+    const confirmation=window.prompt("Pre potvrdenie napíš presne: VYMAZAŤ");
+    if(confirmation!=="VYMAZAŤ"){notice("profileNotice","Odstránenie účtu bolo zrušené.","error");return;}
+    const button=$("deleteProfileBtn");
+    button.disabled=true;button.textContent="Odstraňujem účet…";
+    try{
+      const {data,error}=await db.functions.invoke("delete-account");
+      if(error)throw error;
+      if(!data?.success)throw new Error(data?.error||"Odstránenie účtu sa nepodarilo potvrdiť.");
+      stopPolling();
+      currentSession=null;
+      ["ranknight_live_session_id","ranknight_live_device_token","ranknight_live_guest_nickname"].forEach(key=>localStorage.removeItem(key));
+      endingGuestSession=true;
+      await db.auth.signOut();
+      endingGuestSession=false;
+      isGuest=false;guestNickname="";
+      show("authView");
+      notice("authNotice","Účet bol odstránený. Výsledky dokončených hier zostali anonymizované.","ok");
+    }catch(error){
+      endingGuestSession=false;
+      notice("profileNotice","Účet sa nepodarilo úplne odstrániť: "+errText(error),"error");
+      button.disabled=false;button.textContent="Odstrániť účet";
+    }
+  });
   $("badgesNavBtn").addEventListener("click",()=>{const p=$("badgesPanel");p.hidden=!p.hidden;$("profilePanel").hidden=true;});
   $("gamesNavBtn").addEventListener("click",async()=>{const host=$("historyContent");host.hidden=!host.hidden;if(!host.hidden)await loadMyHistory();});
   const codeCells=[...document.querySelectorAll(".join-code-cell")];
