@@ -274,7 +274,7 @@ body{
 #joinView #historyContent .history-slot-list .slot-item{flex:1;font:600 12px var(--font-dynamic);letter-spacing:.005em}
 #joinView #historyContent .collective-item-group{display:flex;align-items:center;gap:8px;flex:1;min-width:0;flex-wrap:wrap}
 #joinView #historyContent .collective-item-group .slot-item{flex:0 1 auto}
-#joinView #historyContent .collective-average{flex:0 0 auto;margin-left:auto;color:#8f2548;font:700 11px var(--font-dynamic);white-space:nowrap}
+#joinView #historyContent .collective-average{flex:0 0 auto;margin-left:auto;color:#8f2548;font:800 16px var(--font-dynamic);white-space:nowrap}
 #joinView #historyContent .collective-tags{display:inline-flex;gap:5px;align-items:center;flex-wrap:wrap}
 #joinView #historyContent .history-vote-tag{font:700 9px var(--font-premium);white-space:nowrap}
 #joinView #historyContent .history-slot-list .slot-points{color:#8f2548;font:600 11px var(--font-dynamic)}
@@ -1737,7 +1737,7 @@ body{
         const playerCount=Number(g.player_count??g.players_count??g.completed_players??g.total_players??0);
         const total=Number(x.total_points??x.points_total??x.sum_points??x.score_total??NaN);
         const mean=x.average_points??x.avg_points??x.mean_points??x.average_score??x.avg_score??x.mean_score??(playerCount>0&&Number.isFinite(total)?total/playerCount:null);
-        avg.textContent=mean==null||!Number.isFinite(Number(mean))?"Priemer nedostupný":Number(mean).toFixed(1)+" b.";
+        avg.textContent=mean==null||!Number.isFinite(Number(mean))?"Priemer nedostupný":Number(mean).toFixed(1);
         li.append(n,group,avg);all.append(li);
       });d.append(all);host.append(d);
     });
@@ -1951,12 +1951,12 @@ button.primary, .primary-btn {
 #joinView #historyContent .collective-history-list li{display:grid;grid-template-columns:42px minmax(100px,1fr) auto;gap:8px 12px;align-items:center}
 #joinView #historyContent .collective-history-list li.top-three{background:linear-gradient(110deg,rgba(244,222,164,.62),rgba(255,250,235,.96) 68%,rgba(226,188,104,.28));border-color:rgba(190,151,70,.42);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
 #joinView #historyContent .collective-history-list .slot-number{font-size:14px}
-#joinView #historyContent .collective-average{color:#8f2548;font:700 11px var(--font-dynamic);white-space:nowrap}
+#joinView #historyContent .collective-average{color:#8f2548;font:800 16px var(--font-dynamic);white-space:nowrap}
 #joinView #historyContent .collective-tags{grid-column:2/4;display:flex;flex-wrap:wrap;gap:5px}
 #joinView #historyContent .history-vote-tag{display:inline-flex;align-items:center;padding:3px 7px;border-radius:20px;font:700 8px var(--font-premium);letter-spacing:.02em;white-space:nowrap}
 #joinView #historyContent .top-tag{background:#e8f1df;color:#58743d;border:1px solid #cbdcbb}
 #joinView #historyContent .flop-tag{background:#f7e5e1;color:#a24a4b;border:1px solid #e8c7c0}
-@media(max-width:480px){#joinView #historyContent .collective-history-list li{grid-template-columns:34px minmax(70px,1fr) auto;gap:7px;padding:8px}#joinView #historyContent .collective-average{font-size:10px}}
+@media(max-width:480px){#joinView #historyContent .collective-history-list li{grid-template-columns:34px minmax(70px,1fr) auto;gap:7px;padding:8px}#joinView #historyContent .collective-average{font-size:14px}}
 </style>
 
 </body>
