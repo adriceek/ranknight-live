@@ -1121,6 +1121,320 @@ body{
   }
 </style>
 
+
+<style id="ranknight-live-player-final-requested-refinements">
+  /* Greeting: larger, clearer, with the player name and time figures emphasized. */
+  #joinView #accountGreeting{
+    width:min(820px,100%)!important;
+    margin:22px auto 19px!important;
+    padding:0 16px!important;
+    font:500 clamp(15px,1.65vw,18px)/1.7 var(--font-regular)!important;
+    color:#542b20!important;
+    text-align:center!important;
+  }
+  #joinView #accountGreeting .greeting-dynamic{
+    color:#542b20!important;
+    font-family:var(--font-dynamic)!important;
+    font-weight:800!important;
+  }
+  #joinView #accountGreeting .greeting-name,
+  #joinView #accountGreeting .greeting-time{
+    font-weight:900!important;
+  }
+
+  /* Three actual menu choices; the logout action now lives beneath the moderator link. */
+  #joinView .player-nav{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  #joinView .player-nav > .btn{
+    background:linear-gradient(110deg,#5b241c 0%,#783b25 72%,#98552f 100%)!important;
+    color:#fff5e7!important;
+    border:1px solid rgba(214,173,78,.3)!important;
+    box-shadow:0 4px 11px rgba(64,29,18,.2),inset 0 1px 0 rgba(255,255,255,.13)!important;
+    transition:background .22s ease,transform .22s ease,box-shadow .22s ease,filter .22s ease!important;
+  }
+  #joinView .player-nav > .btn::before{
+    /* Keep the menu pictogram at the golden-ratio point. */
+    left:61.8%!important;
+    right:auto!important;
+    color:#f8df9b!important;
+    opacity:.28!important;
+  }
+  #joinView .player-nav > .btn:hover,
+  #joinView .player-nav > .btn:focus-visible{
+    background-image:linear-gradient(90deg,rgba(214,173,78,.30) 0%,rgba(214,173,78,.13) 38.2%,rgba(255,255,255,.035) 61.8%,transparent 100%),linear-gradient(110deg,#5b241c 0%,#783b25 72%,#98552f 100%)!important;
+    transform:translateY(-2px)!important;
+    filter:brightness(1.12)!important;
+    box-shadow:0 8px 18px rgba(64,29,18,.27),inset 0 0 0 1px rgba(246,211,125,.42),inset 0 1px 0 rgba(255,255,255,.2)!important;
+  }
+  #joinView .player-nav > .btn:hover::before,
+  #joinView .player-nav > .btn:focus-visible::before{opacity:.62!important;transform:translate(-50%,-50%) scale(1.13)!important}
+  #joinView .player-nav > .btn.active{
+    background:linear-gradient(110deg,#b87932 0%,#d19a43 58%,#a9672f 100%)!important;
+    color:#fff!important;
+    box-shadow:0 5px 14px rgba(116,66,24,.25),inset 0 1px 0 rgba(255,255,255,.34)!important;
+  }
+  #joinView .player-nav > .btn.active::before{opacity:.42!important}
+
+  /* Clear, attractive opened menu content and expandable history entries. */
+  #joinView .player-info-card{
+    border:1px solid rgba(183,129,52,.35)!important;
+    border-radius:18px!important;
+    background:linear-gradient(145deg,#fffaf1 0%,#f7e8d1 100%)!important;
+    box-shadow:0 10px 24px rgba(76,39,19,.13),inset 0 1px 0 #fff!important;
+  }
+  #joinView .profile-accordion{
+    border:1px solid rgba(183,129,52,.28)!important;
+    border-radius:13px!important;
+    background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(250,237,216,.9))!important;
+    box-shadow:0 3px 9px rgba(76,39,19,.06)!important;
+    transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease!important;
+  }
+  #joinView .profile-accordion[open]{
+    border-color:rgba(184,130,48,.65)!important;
+    box-shadow:0 7px 16px rgba(76,39,19,.11)!important;
+  }
+  #joinView .profile-accordion>summary{font-size:11px!important;padding:13px 42px 13px 15px!important}
+  #joinView .profile-accordion[open]>summary{color:#8a4b24!important;background:linear-gradient(90deg,rgba(214,173,78,.19),rgba(255,255,255,.55))!important}
+  #joinView .profile-accordion>summary::after{color:#a86b2e!important;font-size:19px!important}
+  #joinView .profile-accordion .btn{
+    border-radius:999px!important;
+    background:linear-gradient(110deg,#a84b2a,#c77b36 72%,#d5a34d)!important;
+    color:#fff9ed!important;
+    box-shadow:0 4px 11px rgba(111,55,24,.2)!important;
+  }
+  #joinView #historyContent details{
+    border:1px solid rgba(183,129,52,.34)!important;
+    border-radius:14px!important;
+    padding:13px 15px!important;
+    margin:10px 0!important;
+    background:linear-gradient(145deg,#fffdf8,#f7ead8)!important;
+    box-shadow:0 5px 14px rgba(76,39,19,.08)!important;
+  }
+  #joinView #historyContent details>summary{
+    color:#71391f!important;
+    font:700 11px/1.5 var(--font-premium)!important;
+    cursor:pointer;
+  }
+  #joinView #historyContent details[open]>summary{color:#a35c2b!important;margin-bottom:12px}
+  #joinView #historyContent h4{color:#8b4526!important;font:700 10px var(--font-premium)!important}
+  #joinView #historyContent li{padding:3px 0;color:#59402e;font-size:13px}
+
+  /* Sign-out sits below the moderator link, outside the three-item menu strip. */
+  .player-footer{display:flex;flex-direction:column;align-items:center;gap:9px;margin:17px auto 0!important}
+  .player-footer>a{font:700 11px var(--font-premium)!important;letter-spacing:.08em!important}
+  .player-footer .player-logout{
+    min-height:34px!important;
+    padding:8px 17px!important;
+    border:1px solid rgba(255,239,210,.35)!important;
+    border-radius:999px!important;
+    background:rgba(255,248,238,.16)!important;
+    color:#fff5e7!important;
+    font:700 9px var(--font-premium)!important;
+    box-shadow:0 3px 10px rgba(57,24,14,.12)!important;
+    cursor:pointer;
+  }
+  .player-footer .player-logout:hover{background:rgba(255,248,238,.28)!important;transform:translateY(-1px)!important}
+  @media(max-width:620px){
+    #joinView #accountGreeting{font-size:14px!important;line-height:1.65!important;margin:17px auto 15px!important}
+    #joinView .player-nav{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important}
+    #joinView .player-nav>.btn{padding:11px 5px!important;font-size:8px!important;white-space:normal!important}
+    #joinView .player-nav>.btn::before{font-size:26px!important;width:30px!important;height:30px!important}
+  }
+  @media(max-width:380px){#joinView .player-nav>.btn{font-size:7px!important;padding:10px 3px!important}}
+</style>
+
+
+<style id="ranknight-live-player-visual-consistency-fix">
+  /* Keep the greeting restrained and use one consistent text colour. */
+  #joinView #accountGreeting{
+    font-size:13px!important;
+    line-height:1.55!important;
+    color:#6b4935!important;
+    font-weight:500!important;
+  }
+  #joinView #accountGreeting .greeting-dynamic,
+  #joinView #accountGreeting .greeting-name,
+  #joinView #accountGreeting .greeting-time{
+    color:#6b4935!important;
+    font-family:var(--font-regular)!important;
+    font-size:inherit!important;
+    font-weight:700!important;
+  }
+
+  /* All three menu tabs share the same orange / golden finish. */
+  #joinView .player-nav > .btn,
+  #joinView .player-nav > .btn.active,
+  #joinView .player-nav > #profileNavBtn{
+    background:linear-gradient(112deg,#c77b36 0%,#d99745 48%,#bd7134 100%)!important;
+    color:#fff9ed!important;
+    border:1px solid rgba(255,226,164,.62)!important;
+    box-shadow:0 4px 11px rgba(120,67,26,.19),inset 0 1px 0 rgba(255,255,255,.36)!important;
+  }
+  #joinView .player-nav > .btn:hover,
+  #joinView .player-nav > .btn:focus-visible{
+    background-image:linear-gradient(90deg,rgba(255,229,157,.28) 0%,rgba(255,226,153,.16) 38.2%,rgba(255,255,255,.11) 61.8%,rgba(255,255,255,.025) 100%),linear-gradient(112deg,#c77b36 0%,#d99745 48%,#bd7134 100%)!important;
+    filter:brightness(1.08)!important;
+    box-shadow:0 7px 16px rgba(120,67,26,.25),inset 0 0 0 1px rgba(255,240,197,.55),inset 0 1px 0 rgba(255,255,255,.4)!important;
+  }
+  #joinView .player-nav > .btn.active{
+    background:linear-gradient(112deg,#d18b3e 0%,#e0a84e 48%,#c47a35 100%)!important;
+  }
+
+  /* Enlarge the subtle pictograms placed at the golden-ratio point on the right. */
+  #joinView .player-nav > .btn::before{
+    left:61.8%!important;
+    font-size:42px!important;
+    width:48px!important;
+    height:48px!important;
+    line-height:1!important;
+    color:#fff0c4!important;
+    opacity:.48!important;
+    text-shadow:0 1px 5px rgba(105,57,20,.32)!important;
+    transform:translate(-50%,-50%) scale(1)!important;
+  }
+  #joinView .player-nav > .btn:hover::before,
+  #joinView .player-nav > .btn:focus-visible::before{
+    opacity:.78!important;
+    transform:translate(-50%,-50%) scale(1.12)!important;
+  }
+  #joinView .player-nav > .btn.active::before{opacity:.58!important}
+
+  /* Profile uses the same framed card treatment as the Badges panel. */
+  #joinView #profilePanel,
+  #joinView #badgesPanel{
+    border:1px solid rgba(183,129,52,.35)!important;
+    border-radius:18px!important;
+    background:linear-gradient(145deg,#fffaf1 0%,#f7e8d1 100%)!important;
+    box-shadow:0 10px 24px rgba(76,39,19,.13),inset 0 1px 0 #fff!important;
+  }
+
+  /* Logout keeps its pill shape but matches the moderator link typography. */
+  .player-footer .player-logout{
+    font:700 11px var(--font-premium)!important;
+    letter-spacing:.08em!important;
+    text-transform:uppercase!important;
+    min-height:34px!important;
+    padding:8px 17px!important;
+    border:1px solid rgba(255,239,210,.48)!important;
+    background:rgba(255,248,238,.18)!important;
+    color:#fff5e7!important;
+  }
+  @media(max-width:620px){
+    #joinView #accountGreeting{font-size:12px!important}
+    #joinView .player-nav > .btn::before{font-size:34px!important;width:40px!important;height:40px!important}
+  }
+</style>
+
+
+<style id="ranknight-live-player-visible-watermark-icons-v5">
+  /* Veľké watermark symboly – trvalo viditeľné, umiestnené v pravej časti tlačidiel. */
+  #joinView .player-nav > #profileNavBtn,
+  #joinView .player-nav > #gamesNavBtn,
+  #joinView .player-nav > #badgesNavBtn{
+    position:relative!important; isolation:isolate!important; overflow:hidden!important;
+  }
+  #joinView .player-nav > #profileNavBtn::before,
+  #joinView .player-nav > #gamesNavBtn::before,
+  #joinView .player-nav > #badgesNavBtn::before{
+    content:""!important; position:absolute!important;
+    top:50%!important; left:61.8%!important; right:auto!important; bottom:auto!important;
+    z-index:1!important; display:block!important;
+    width:48px!important; height:48px!important; margin:0!important; padding:0!important;
+    border:0!important; background-color:transparent!important; background-repeat:no-repeat!important;
+    background-position:center!important; background-size:contain!important; box-shadow:none!important;
+    opacity:.30!important; pointer-events:none!important;
+    transform:translate(-50%,-50%)!important; transform-origin:center!important;
+    transition:opacity .2s ease,transform .2s ease!important;
+  }
+  #joinView .player-nav > #profileNavBtn::before{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='21' r='11' fill='none' stroke='%23fff4d8' stroke-width='4'/%3E%3Cpath d='M10 58c1-14 10-22 22-22s21 8 22 22' fill='none' stroke='%23fff4d8' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E")!important;
+  }
+  #joinView .player-nav > #gamesNavBtn::before{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='9' width='44' height='46' rx='5' fill='none' stroke='%23fff4d8' stroke-width='4'/%3E%3Cpath d='M19 21h26M19 31h26M19 41h18' fill='none' stroke='%23fff4d8' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E")!important;
+  }
+  #joinView .player-nav > #badgesNavBtn::before{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M20 8h24v13c0 11-5 18-12 18s-12-7-12-18z' fill='none' stroke='%23fff4d8' stroke-width='4'/%3E%3Cpath d='M20 14H9v7c0 9 6 14 15 14M44 14h11v7c0 9-6 14-15 14M32 39v9M21 56h22M25 48h14' fill='none' stroke='%23fff4d8' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
+  }
+  #joinView .player-nav > #profileNavBtn > span,
+  #joinView .player-nav > #gamesNavBtn > span,
+  #joinView .player-nav > #badgesNavBtn > span{position:relative!important;z-index:2!important}
+  #joinView .player-nav > #profileNavBtn:hover::before,
+  #joinView .player-nav > #gamesNavBtn:hover::before,
+  #joinView .player-nav > #badgesNavBtn:hover::before,
+  #joinView .player-nav > #profileNavBtn:focus-visible::before,
+  #joinView .player-nav > #gamesNavBtn:focus-visible::before,
+  #joinView .player-nav > #badgesNavBtn:focus-visible::before{
+    opacity:.62!important; transform:translate(-50%,-50%) scale(1.12)!important;
+  }
+  @media(max-width:620px){
+    #joinView .player-nav > #profileNavBtn::before,
+    #joinView .player-nav > #gamesNavBtn::before,
+    #joinView .player-nav > #badgesNavBtn::before{width:39px!important;height:39px!important;opacity:.27!important}
+  }
+</style>
+
+<style id="ranknight-live-player-watermark-icons-v6">
+/* Large, subtle watermark icons aligned toward the right edge. */
+#joinView .player-nav > #profileNavBtn,
+#joinView .player-nav > #gamesNavBtn,
+#joinView .player-nav > #badgesNavBtn{
+  position:relative!important; isolation:isolate!important; overflow:hidden!important;
+}
+#joinView .player-nav .player-menu-icon{display:none!important}
+#joinView .player-nav > #profileNavBtn::before,
+#joinView .player-nav > #gamesNavBtn::before,
+#joinView .player-nav > #badgesNavBtn::before{
+  content:""!important; position:absolute!important;
+  left:auto!important; right:8%!important; top:50%!important;
+  width:48px!important; height:48px!important; margin:0!important; padding:0!important;
+  display:block!important; z-index:1!important; pointer-events:none!important;
+  background-color:transparent!important; background-repeat:no-repeat!important;
+  background-position:center!important; background-size:contain!important;
+  border:0!important; box-shadow:none!important; opacity:.30!important;
+  transform:translateY(-50%)!important; transform-origin:center!important;
+  transition:opacity .2s ease,transform .2s ease!important;
+}
+/* Profile: user silhouette. */
+#joinView .player-nav > #profileNavBtn::before{
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='20' r='11' fill='none' stroke='%23fff4d8' stroke-width='5'/%3E%3Cpath d='M9 57c1-14 10-22 23-22s22 8 23 22' fill='none' stroke='%23fff4d8' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E")!important;
+}
+/* My games: dice with five pips. */
+#joinView .player-nav > #gamesNavBtn::before{
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='7' y='7' width='50' height='50' rx='10' fill='none' stroke='%23fff4d8' stroke-width='5'/%3E%3Cg fill='%23fff4d8'%3E%3Ccircle cx='19' cy='19' r='4.2'/%3E%3Ccircle cx='45' cy='19' r='4.2'/%3E%3Ccircle cx='32' cy='32' r='4.2'/%3E%3Ccircle cx='19' cy='45' r='4.2'/%3E%3Ccircle cx='45' cy='45' r='4.2'/%3E%3C/g%3E%3C/svg%3E")!important;
+}
+/* Badges: shield crossed by two swords. */
+#joinView .player-nav > #badgesNavBtn::before{
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 6 53 14v16c0 14-9 23-21 29C20 53 11 44 11 30V14z' fill='none' stroke='%23fff4d8' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='m17 14 31 35M47 14 16 49M13 10l8 2-7 7zM51 10l-8 2 7 7zM12 47l8 2-7 7zM52 47l-8 2 7 7z' fill='none' stroke='%23fff4d8' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
+}
+#joinView .player-nav > #profileNavBtn > span,
+#joinView .player-nav > #gamesNavBtn > span,
+#joinView .player-nav > #badgesNavBtn > span{position:relative!important;z-index:2!important}
+/* Hover is softer and more translucent, not brighter or more saturated. */
+#joinView .player-nav > #profileNavBtn:hover,
+#joinView .player-nav > #gamesNavBtn:hover,
+#joinView .player-nav > #badgesNavBtn:hover,
+#joinView .player-nav > #profileNavBtn:focus-visible,
+#joinView .player-nav > #gamesNavBtn:focus-visible,
+#joinView .player-nav > #badgesNavBtn:focus-visible{
+ background-image:linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.16)),linear-gradient(112deg,#c77b36 0%,#d99745 48%,#bd7134 100%)!important;
+ filter:none!important;
+}
+#joinView .player-nav > #profileNavBtn:hover::before,
+#joinView .player-nav > #gamesNavBtn:hover::before,
+#joinView .player-nav > #badgesNavBtn:hover::before,
+#joinView .player-nav > #profileNavBtn:focus-visible::before,
+#joinView .player-nav > #gamesNavBtn:focus-visible::before,
+#joinView .player-nav > #badgesNavBtn:focus-visible::before{
+ opacity:.42!important; transform:translateY(-50%) scale(1.09)!important;
+}
+@media(max-width:620px){
+ #joinView .player-nav > #profileNavBtn::before,
+ #joinView .player-nav > #gamesNavBtn::before,
+ #joinView .player-nav > #badgesNavBtn::before{
+  width:38px!important;height:38px!important;right:6%!important;opacity:.28!important;
+ }
+}
+</style>
+
 </head>
 <body>
 <div class="wrap">
@@ -1185,7 +1499,6 @@ body{
     <button id="profileNavBtn" class="btn secondary" type="button"><span class="player-menu-icon" aria-hidden="true">♙</span><span>Profil</span></button>
     <button id="gamesNavBtn" class="btn secondary" type="button"><span class="player-menu-icon" aria-hidden="true">▥</span><span>Moje hry</span></button>
     <button id="badgesNavBtn" class="btn secondary" type="button"><span class="player-menu-icon" aria-hidden="true">⚔</span><span>Odznaky</span></button>
-    <button id="logoutBtn" class="btn secondary hidden" type="button"><span class="player-menu-icon" aria-hidden="true">⇥</span><span>Odhlásiť sa</span></button>
   </nav>
   <div class="player-account-summary" id="playerAccountSummary">
     <span>PRIHLÁSENÝ HRÁČ</span><strong id="accountNickname">—</strong>
@@ -1197,6 +1510,7 @@ body{
     <div class="player-account-panels">
 
     <div class="player-info-card profile-settings-card" id="profilePanel" hidden>
+      <strong class="account-panel-title">Profil</strong>
       <div class="profile-accordions">
         <details class="profile-accordion">
           <summary>Zmena prezývky</summary>
@@ -1268,7 +1582,10 @@ body{
   </div>
 </section>
 
-<div class="footer"><a href="ranknight-live-admin.html">Som moderátor</a></div>
+<div class="footer player-footer">
+  <a href="ranknight-live-admin.html">Som moderátor</a>
+  <button id="logoutBtn" class="player-logout hidden" type="button">Odhlásiť sa</button>
+</div>
 </div>
 <script>
 (() => {
@@ -1347,7 +1664,7 @@ body{
     players.forEach(pl=>{const d=document.createElement("details");d.style.cssText="border:1px solid #eaddec;border-radius:12px;padding:10px;margin:8px 0";const sum=document.createElement("summary");sum.style.cursor="pointer";sum.textContent=pl.nickname+(pl.is_guest?" · hosť":"")+" · "+pl.total_points+" bodov";d.append(sum);const l=document.createElement("ol");pl.placements.forEach(x=>{const li=document.createElement("li");li.textContent=`${x.item} — ${x.rank} bodov`;l.append(li);});d.append(l);host.append(d);});
   }
   async function endGuestSession(showAuth){endingGuestSession=true;isGuest=false;guestNickname="";localStorage.removeItem("ranknight_live_guest_nickname");await db.auth.signOut();endingGuestSession=false;if(showAuth){show("authView");notice("authNotice","Moderátor túto hru zrušil.");}}
-  async function loadMyHistory(){const host=$("historyContent");host.textContent="Načítavam históriu…";const {data,error}=await db.rpc("live_get_my_history");if(error){host.textContent="Históriu sa nepodarilo načítať: "+errText(error);return;}if(!data.length){host.textContent="Zatiaľ nemáš žiadnu dokončenú hru.";return;}host.innerHTML="";data.forEach(g=>{const d=document.createElement("details");d.style.cssText="border:1px solid #eaddec;border-radius:12px;padding:10px;margin:9px 0;background:#fff";const sum=document.createElement("summary");sum.style.cursor="pointer";sum.textContent=g.set_name+" · "+new Date(g.completed_at).toLocaleDateString("sk-SK")+" · "+g.my_total_points+" bodov";d.append(sum);const h=document.createElement("h4");h.textContent="Moje umiestnenia";d.append(h);const ol=document.createElement("ol");(g.my_placements||[]).forEach(x=>{const li=document.createElement("li");li.textContent=x.item+" — "+x.points+" bodov";ol.append(li);});d.append(ol);const h2=document.createElement("h4");h2.textContent="Kolektívne poradie";d.append(h2);const all=document.createElement("ol");(g.overall||[]).forEach(x=>{const li=document.createElement("li");li.textContent=x.item+" — "+x.total_points+" bodov";all.append(li);});d.append(all);host.append(d);});}
+  async function loadMyHistory(){const host=$("historyContent");host.innerHTML="";const title=document.createElement("strong");title.className="account-panel-title";title.textContent="Moje hry";host.append(title);const status=document.createElement("p");status.textContent="Načítavam históriu…";host.append(status);const {data,error}=await db.rpc("live_get_my_history");if(error){status.textContent="Históriu sa nepodarilo načítať: "+errText(error);return;}if(!data.length){status.textContent="Zatiaľ nemáš žiadnu dokončenú hru.";return;}status.remove();data.forEach(g=>{const d=document.createElement("details");d.style.cssText="border:1px solid #eaddec;border-radius:12px;padding:10px;margin:9px 0;background:#fff";const sum=document.createElement("summary");sum.style.cursor="pointer";sum.textContent=g.set_name+" · "+new Date(g.completed_at).toLocaleDateString("sk-SK")+" · "+g.my_total_points+" bodov";d.append(sum);const h=document.createElement("h4");h.textContent="Moje umiestnenia";d.append(h);const ol=document.createElement("ol");(g.my_placements||[]).forEach(x=>{const li=document.createElement("li");li.textContent=x.item+" — "+x.points+" bodov";ol.append(li);});d.append(ol);const h2=document.createElement("h4");h2.textContent="Kolektívne poradie";d.append(h2);const all=document.createElement("ol");(g.overall||[]).forEach(x=>{const li=document.createElement("li");li.textContent=x.item+" — "+x.total_points+" bodov";all.append(li);});d.append(all);host.append(d);});}
   function formatRankingTime(totalSeconds){
     const seconds=Math.max(0,Math.floor(Number(totalSeconds)||0));
     const hours=Math.floor(seconds/3600);
@@ -1370,13 +1687,13 @@ body{
       el.append(node);
     };
     add("Vitaj späť ");
-    add(nick,"greeting-dynamic");
+    add(nick,"greeting-dynamic greeting-name");
     add(", rankovanie vecí Ti zatiaľ zabralo ");
-    add(hours,"greeting-dynamic");
+    add(hours,"greeting-dynamic greeting-time");
     add(" hodín, ");
-    add(minutes,"greeting-dynamic");
+    add(minutes,"greeting-dynamic greeting-time");
     add(" minút a ");
-    add(secs,"greeting-dynamic");
+    add(secs,"greeting-dynamic greeting-time");
     add(" sekúnd čistého času.");
   }
 
@@ -1400,7 +1717,14 @@ body{
     });
   }
 
-  $("profileNavBtn").addEventListener("click",async()=>{setPlayerMenuActive("profileNavBtn");const p=$("profilePanel");p.hidden=!p.hidden;$("badgesPanel").hidden=true;if(!p.hidden){clearNotice("profileNotice");await refreshAccountSummary();}});
+  $("profileNavBtn").addEventListener("click",async()=>{
+    const p=$("profilePanel"), open=p.hidden;
+    p.hidden=!open;
+    $("historyContent").hidden=true;
+    $("badgesPanel").hidden=true;
+    setPlayerMenuActive(open?"profileNavBtn":null);
+    if(open){clearNotice("profileNotice");await refreshAccountSummary();}
+  });
   $("nicknameForm").addEventListener("submit",async e=>{e.preventDefault();clearNotice("profileNotice");if(isGuest){notice("profileNotice","Hosťovský profil nemá trvalé nastavenia účtu.","error");return;}const nickname=$("newNickname").value.trim();if(nickname.length<2||nickname.length>24){notice("profileNotice","Prezývka musí mať 2 až 24 znakov.","error");return;}const {data:{user}}=await db.auth.getUser();if(!user){notice("profileNotice","Prihlásenie vypršalo. Prihlás sa znova.","error");return;}const {error}=await db.rpc("live_update_my_nickname",{p_nickname:nickname});if(error){notice("profileNotice",errText(error),"error");return;}notice("profileNotice","Prezývka bola úspešne zmenená.","ok");await refreshAccountSummary();});
   $("passwordForm").addEventListener("submit",async e=>{e.preventDefault();clearNotice("profileNotice");if(isGuest){notice("profileNotice","Hosťovský profil nemá heslo.","error");return;}const password=$("newPassword").value,confirm=$("confirmNewPassword").value;if(password.length<8){notice("profileNotice","Heslo musí mať aspoň 8 znakov.","error");return;}if(password!==confirm){notice("profileNotice","Zadané heslá sa nezhodujú.","error");return;}const {error}=await db.auth.updateUser({password});if(error){notice("profileNotice",errText(error),"error");return;}$("passwordForm").reset();notice("profileNotice","Heslo bolo úspešne zmenené.","ok");});
   $("deleteProfileBtn").addEventListener("click",async()=>{
@@ -1431,8 +1755,21 @@ body{
       button.disabled=false;button.textContent="Odstrániť účet";
     }
   });
-  $("badgesNavBtn").addEventListener("click",()=>setPlayerMenuActive("badgesNavBtn"));$("badgesNavBtn").addEventListener("click",()=>{const p=$("badgesPanel");p.hidden=!p.hidden;$("profilePanel").hidden=true;});
-  $("gamesNavBtn").addEventListener("click",()=>setPlayerMenuActive("gamesNavBtn"));$("gamesNavBtn").addEventListener("click",async()=>{const host=$("historyContent");host.hidden=!host.hidden;if(!host.hidden)await loadMyHistory();});
+  $("badgesNavBtn").addEventListener("click",()=>{
+    const p=$("badgesPanel"), open=p.hidden;
+    p.hidden=!open;
+    $("profilePanel").hidden=true;
+    $("historyContent").hidden=true;
+    setPlayerMenuActive(open?"badgesNavBtn":null);
+  });
+  $("gamesNavBtn").addEventListener("click",async()=>{
+    const host=$("historyContent"), open=host.hidden;
+    host.hidden=!open;
+    $("profilePanel").hidden=true;
+    $("badgesPanel").hidden=true;
+    setPlayerMenuActive(open?"gamesNavBtn":null);
+    if(open)await loadMyHistory();
+  });
   const codeCells=[...document.querySelectorAll(".join-code-cell")];
   function syncJoinCode(){const code=codeCells.map(x=>x.value.toUpperCase()).join("");$("joinCode").value=code;}
   codeCells.forEach((cell,index)=>{
@@ -1488,6 +1825,44 @@ button.primary, .primary-btn {
 @keyframes liveLuxuryShine{0%,16%{left:-80%;opacity:0}28%{opacity:.9}62%{left:140%;opacity:.62}76%,100%{left:140%;opacity:0}}
 #currentItem{min-height:132px!important;padding:43px 18px!important;margin:16px 0!important}
 @media(prefers-reduced-motion:reduce){#currentItem::after{animation:none;display:none}}
+</style>
+
+<style id="ranknight-live-player-profile-frame-specificity-fix">
+/* Match the Badges card exactly. This selector deliberately overrides the older,
+   more-specific orange #profilePanel rule earlier in the stylesheet. */
+#joinView .player-info-card#profilePanel,
+#joinView .player-info-card#badgesPanel{
+  box-sizing:border-box!important;
+  border:1px solid rgba(202,177,125,.52)!important;
+  border-radius:18px!important;
+  background:linear-gradient(145deg,#fffdf7 0%,#fff8e9 56%,#fff3dc 100%)!important;
+  box-shadow:0 5px 16px rgba(111,82,43,.08),inset 0 1px 0 rgba(255,255,255,.96)!important;
+}
+</style>
+
+
+<style id="ranknight-live-player-profile-full-width-and-panel-headings-v9">
+  /* The Profile card fills the available account-panel width. */
+  #joinView .player-account-panels{
+    width:min(760px,100%)!important;
+    max-width:760px!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+  #joinView #profilePanel{
+    display:block!important;
+    width:100%!important;
+    max-width:none!important;
+    box-sizing:border-box!important;
+  }
+  #joinView .account-panel-title{
+    display:block!important;
+    margin:0 0 10px!important;
+    color:#8f2548!important;
+    font:700 13px var(--font-premium)!important;
+    text-align:center!important;
+  }
+  #joinView #historyContent .account-panel-title{margin:0 0 10px!important}
 </style>
 </body>
 </html>
@@ -1574,3 +1949,382 @@ button.primary, .primary-btn {
 @media(max-width:620px){.player-live-panel{grid-template-columns:1fr 1fr auto!important}.player-live-roster-metric{grid-column:1 / -1;grid-row:2}.player-live-panel .refresh-page-btn{grid-column:3;grid-row:1}}
 </style>
 
+<style id="ranknight-live-player-visual-fix-final">
+/* FINAL OVERRIDES: intentionally placed after every existing stylesheet. */
+#joinView #accountGreeting{
+  color:#6b4935!important;font:500 12px/1.5 var(--font-regular)!important;
+  margin:15px auto 12px!important;letter-spacing:0!important;
+}
+#joinView #accountGreeting .greeting-dynamic,
+#joinView #accountGreeting .greeting-name,
+#joinView #accountGreeting .greeting-time{
+  color:inherit!important;font:inherit!important;font-weight:600!important;
+}
+#joinView .player-home-top{grid-template-columns:1fr!important}
+#joinView .player-nav{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  flex:1 1 100%!important;width:100%!important;gap:6px!important;
+}
+#joinView .player-nav>.btn,
+#joinView .player-nav>.btn.active,
+#joinView .player-nav>#profileNavBtn,
+#joinView .player-nav>#gamesNavBtn,
+#joinView .player-nav>#badgesNavBtn{
+  position:relative!important;overflow:hidden!important;
+  background:linear-gradient(112deg,#c77b36 0%,#d99745 48%,#bd7134 100%)!important;
+  color:#fff9ed!important;border:1px solid rgba(255,226,164,.72)!important;
+  box-shadow:0 4px 11px rgba(120,67,26,.19),inset 0 1px 0 rgba(255,255,255,.36)!important;
+}
+#joinView .player-nav>.btn:hover,
+#joinView .player-nav>.btn:focus-visible{
+  background:linear-gradient(112deg,#d28a3d 0%,#e4aa50 48%,#c47a35 100%)!important;
+  filter:brightness(1.07)!important;
+}
+#joinView .player-nav .player-menu-icon{
+  position:absolute!important;left:61.8%!important;top:50%!important;
+  transform:translate(-50%,-50%)!important;z-index:1!important;
+  display:block!important;font-size:30px!important;line-height:1!important;
+  color:rgba(255,244,211,.62)!important;opacity:1!important;
+  text-shadow:0 1px 5px rgba(105,57,20,.32)!important;pointer-events:none!important;
+}
+#joinView .player-nav>.btn>span:not(.player-menu-icon){position:relative!important;z-index:2!important}
+#joinView .player-nav>.btn:hover .player-menu-icon,
+#joinView .player-nav>.btn:focus-visible .player-menu-icon{
+  color:rgba(255,250,226,.9)!important;font-size:38px!important;
+  text-shadow:0 2px 9px rgba(105,57,20,.42)!important;
+}
+#joinView #profilePanel,
+#joinView #badgesPanel{
+  border:1px solid rgba(183,129,52,.42)!important;border-radius:18px!important;
+  background:linear-gradient(145deg,#fffaf1 0%,#f7e8d1 100%)!important;
+  box-shadow:0 10px 24px rgba(76,39,19,.13),inset 0 1px 0 #fff!important;
+}
+.player-footer .player-logout{
+  font:700 11px var(--font-premium)!important;letter-spacing:.08em!important;
+  text-transform:uppercase!important;min-height:34px!important;padding:8px 17px!important;
+  border:1px solid rgba(255,239,210,.48)!important;border-radius:999px!important;
+  background:rgba(255,248,238,.18)!important;color:#fff5e7!important;
+  box-shadow:0 3px 10px rgba(57,24,14,.12)!important;
+}
+/* Moderator and sign-out are matching inline text links, not separate buttons. */
+#joinView .player-footer{
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ justify-content:center!important;gap:22px!important;margin:17px auto 0!important;
+}
+#joinView .player-footer>a,
+#joinView .player-footer #logoutBtn{
+ display:inline!important;margin:0!important;padding:0!important;min-height:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;color:#fff0d9!important;
+ font:700 11px var(--font-premium)!important;letter-spacing:.08em!important;
+ line-height:1.4!important;text-transform:uppercase!important;text-decoration:none!important;
+ cursor:pointer!important;
+}
+#joinView .player-footer>a:hover,
+#joinView .player-footer #logoutBtn:hover{
+ color:#fff!important;text-decoration:underline!important;
+ background:transparent!important;transform:none!important;box-shadow:none!important;
+}
+#joinView .player-footer #logoutBtn.hidden{display:none!important}
+@media(max-width:620px){
+ #joinView #accountGreeting{font-size:11px!important;line-height:1.45!important}
+ #joinView .player-nav{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #joinView .player-nav .player-menu-icon{font-size:25px!important}
+ #joinView .player-nav>.btn:hover .player-menu-icon{font-size:30px!important}
+ #joinView .player-footer{gap:16px!important}
+ #joinView .player-footer>a,#joinView .player-footer #logoutBtn{font-size:10px!important}
+}
+</style>
+
+
+<style id="ranknight-live-player-profile-soft-frame">
+/* Profile panel: match the soft ivory-yellow frame used by Badges. */
+#joinView #profilePanel,
+#joinView #badgesPanel{
+  box-sizing:border-box!important;
+  border:1px solid rgba(202,177,125,.52)!important;
+  border-radius:18px!important;
+  background:linear-gradient(145deg,#fffdf7 0%,#fff8e9 56%,#fff3dc 100%)!important;
+  box-shadow:0 5px 16px rgba(111,82,43,.08),inset 0 1px 0 rgba(255,255,255,.96)!important;
+}
+#joinView #profilePanel{padding:15px 17px!important}
+
+/* Smaller, left-aligned account setting tabs with a restrained outline. */
+#joinView .profile-accordions{
+  justify-items:start!important;
+  column-gap:12px!important;
+  row-gap:8px!important;
+}
+#joinView .profile-accordion>summary{
+  width:min(100%,205px)!important;
+  min-height:34px!important;
+  justify-self:start!important;
+  align-self:start!important;
+  padding:8px 27px 8px 11px!important;
+  border:1px solid rgba(190,169,132,.34)!important;
+  border-radius:9px!important;
+  background:rgba(255,255,255,.58)!important;
+  color:#78634e!important;
+  font-size:8px!important;
+  letter-spacing:.015em!important;
+  text-align:left!important;
+  box-shadow:0 1px 4px rgba(100,77,47,.035)!important;
+  transition:background .18s ease,border-color .18s ease,box-shadow .18s ease!important;
+}
+#joinView .profile-accordion>summary:hover{
+  background:rgba(255,255,255,.82)!important;
+  border-color:rgba(190,169,132,.48)!important;
+  transform:none!important;
+  box-shadow:0 2px 7px rgba(100,77,47,.07)!important;
+}
+#joinView .profile-accordion[open]>summary{
+  background:rgba(255,255,255,.88)!important;
+  border-color:rgba(190,169,132,.52)!important;
+  color:#725b43!important;
+}
+#joinView .profile-accordion>summary::after{
+  color:#aa9068!important;font-size:17px!important;right:10px!important;
+}
+#joinView .profile-accordion .profile-edit-form,
+#joinView .profile-accordion .profile-danger-zone{
+  border:1px solid rgba(198,180,148,.34)!important;
+  border-radius:10px!important;
+  background:rgba(255,255,255,.64)!important;
+  box-shadow:0 2px 7px rgba(100,77,47,.045)!important;
+}
+#joinView .profile-accordion .profile-edit-form label{color:#78634e!important}
+#joinView .profile-accordion .profile-danger-zone{
+  border-color:rgba(196,145,137,.32)!important;
+  background:rgba(255,249,246,.72)!important;
+}
+#joinView .profile-accordion .profile-danger-zone p{color:#80675d!important}
+#joinView .profile-accordion .profile-delete-btn{
+  background:linear-gradient(110deg,#b96a63,#c98275)!important;
+  box-shadow:0 2px 7px rgba(139,73,67,.12)!important;
+}
+@media(max-width:620px){
+  #joinView .profile-accordion>summary{width:min(100%,205px)!important}
+}
+</style>
+
+<style id="ranknight-live-player-single-panel-visibility-fix-v10">
+/* Respect the hidden attribute when switching between Profile, Games and Badges.
+   The v9 display:block override must never keep a closed panel on screen. */
+#joinView #profilePanel[hidden],
+#joinView #badgesPanel[hidden],
+#joinView #historyContent[hidden]{
+  display:none!important;
+}
+#joinView #profilePanel:not([hidden]),
+#joinView #badgesPanel:not([hidden]){
+  display:block!important;
+}
+#joinView #historyContent:not([hidden]){
+  display:block!important;
+}
+</style>
+
+
+<style id="ranknight-live-player-profile-width-and-footer-text-v11">
+/* Profile settings: each accordion row and its expanded form use the full card width. */
+#joinView #profilePanel .profile-accordions{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  width:100%!important;
+  max-width:none!important;
+  justify-items:stretch!important;
+  box-sizing:border-box!important;
+}
+#joinView #profilePanel .profile-accordion{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+#joinView #profilePanel .profile-accordion>summary{
+  box-sizing:border-box!important;
+}
+#joinView #profilePanel .profile-accordion .profile-edit-form,
+#joinView #profilePanel .profile-accordion .profile-danger-zone{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  box-sizing:border-box!important;
+}
+#joinView #profilePanel .profile-accordion .profile-edit-form input{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+
+/* Sign-out is a plain text link beside the moderator link, not a button. */
+#joinView .player-footer{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:22px!important;
+}
+#joinView .player-footer>a,
+#joinView .player-footer #logoutBtn{
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  display:inline-block!important;
+  width:auto!important;
+  min-width:0!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  background:none!important;
+  box-shadow:none!important;
+  color:#fff0d9!important;
+  font:700 11px var(--font-premium)!important;
+  letter-spacing:.08em!important;
+  line-height:1.4!important;
+  text-transform:uppercase!important;
+  text-decoration:none!important;
+  vertical-align:middle!important;
+  cursor:pointer!important;
+}
+#joinView .player-footer>a:hover,
+#joinView .player-footer #logoutBtn:hover{
+  color:#fff!important;
+  text-decoration:underline!important;
+  background:none!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+#joinView .player-footer #logoutBtn.hidden{
+  display:none!important;
+}
+@media(max-width:620px){
+  #joinView .player-footer{gap:16px!important}
+  #joinView .player-footer>a,
+  #joinView .player-footer #logoutBtn{font-size:10px!important}
+}
+</style>
+
+
+<style id="ranknight-live-player-profile-inline-forms-and-footer-v12">
+/* Keep each accordion label in the left quarter and its expanded content
+   in the right three quarters of the original profile row. */
+#joinView #profilePanel .profile-accordions{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  width:100%!important;
+  max-width:none!important;
+  justify-items:stretch!important;
+  box-sizing:border-box!important;
+}
+#joinView #profilePanel .profile-accordion{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,3fr)!important;
+  grid-template-rows:auto!important;
+  align-items:start!important;
+  column-gap:10px!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+#joinView #profilePanel .profile-accordion>summary{
+  grid-column:1!important;
+  grid-row:1!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  align-self:start!important;
+}
+#joinView #profilePanel .profile-accordion .profile-edit-form,
+#joinView #profilePanel .profile-accordion .profile-danger-zone{
+  grid-column:2!important;
+  grid-row:1!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+}
+#joinView #profilePanel .profile-accordion .profile-edit-form{
+  padding:10px!important;
+}
+#joinView #profilePanel .profile-accordion .profile-edit-form input{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+#joinView #profilePanel .profile-accordion .profile-danger-zone{
+  padding:10px!important;
+}
+@media(max-width:620px){
+  #joinView #profilePanel .profile-accordion{
+    grid-template-columns:minmax(0,1fr)!important;
+    row-gap:7px!important;
+  }
+  #joinView #profilePanel .profile-accordion>summary{
+    grid-column:1!important;
+    grid-row:1!important;
+    width:min(100%,205px)!important;
+  }
+  #joinView #profilePanel .profile-accordion .profile-edit-form,
+  #joinView #profilePanel .profile-accordion .profile-danger-zone{
+    grid-column:1!important;
+    grid-row:2!important;
+  }
+}
+
+/* The footer is a sibling of #joinView, not its child: style it globally.
+   Show moderator and logout as matching text links on one horizontal line. */
+.player-footer{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:22px!important;
+}
+.player-footer>a,
+.player-footer #logoutBtn{
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  display:inline-block!important;
+  width:auto!important;
+  min-width:0!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:#fff0d9!important;
+  font:700 11px var(--font-premium)!important;
+  letter-spacing:.08em!important;
+  line-height:1.4!important;
+  text-transform:uppercase!important;
+  text-decoration:none!important;
+  vertical-align:middle!important;
+  cursor:pointer!important;
+}
+.player-footer>a:hover,
+.player-footer #logoutBtn:hover{
+  color:#fff!important;
+  text-decoration:underline!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+.player-footer #logoutBtn.hidden{display:none!important}
+@media(max-width:620px){
+  .player-footer{gap:16px!important}
+  .player-footer>a,.player-footer #logoutBtn{font-size:10px!important}
+}
+</style>
